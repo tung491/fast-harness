@@ -1,0 +1,6 @@
+[2026-12-01T20:36:44Z] activation: source /Users/tung491/orca/projects/fast_harness/experiments/env.sh; python3=/opt/homebrew/bin/python3 Python 3.14.6
+fixture written: /Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture
+{"n_runs": 1, "errors": 0, "out": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/live_003"}
+{"n_runs": 60, "errors": 0, "out": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic"}
+{"selftest_pass": true, "n_checks": 38, "n_failed": 0, "crossover_recovered_err_pct": 0.36749469469425616}
+[2026-12-01T20:36:45Z] selftest rc=0

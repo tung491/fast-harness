@@ -1,0 +1,246 @@
+[
+  {
+    "task_id": "SYNTH-A",
+    "arm": "baseline",
+    "n_runs": 15,
+    "n_levels": 5,
+    "levels_tested": "30@30;100@100;300@300;1000@1000;native@3033",
+    "fit_a_tok": 4767.207353450574,
+    "fit_b_nongen_s": 31.849520117187502,
+    "predicted_crossover_tok_s": 149.67909519233115,
+    "measured_crossover_tok_s": 150.08787366880912,
+    "measured_crossover_status": "measured: bracketed by 100 and 300",
+    "discrepancy_pct": -0.27235942950328323,
+    "max_level_fit_residual_pct": 0.8986375798374482,
+    "ols_total_a_tok": 4772.289996592866,
+    "ols_total_b_s": 31.89095670809816,
+    "ols_total_crossover_tok_s": 149.64398968253673,
+    "synthetic": true,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/100/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/100/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/100/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/1000/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/1000/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/1000/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/30/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/30/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/30/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/300/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/300/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/300/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/native/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/native/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-A/native/rep3",
+    "level_medians": [
+      {
+        "level": "30",
+        "speed": 30.0,
+        "gen": 158.778193359375,
+        "nongen": 32.013647460937506,
+        "total": 190.7206845703125,
+        "n": 3
+      },
+      {
+        "level": "100",
+        "speed": 100.0,
+        "gen": 48.0749501953125,
+        "nongen": 31.913830078125002,
+        "total": 80.2426845703125,
+        "n": 3
+      },
+      {
+        "level": "300",
+        "speed": 300.0,
+        "gen": 15.773841796875,
+        "nongen": 31.727247070312497,
+        "total": 47.72923828125,
+        "n": 3
+      },
+      {
+        "level": "1000",
+        "speed": 1000.0,
+        "gen": 4.7545341796875,
+        "nongen": 31.5370810546875,
+        "total": 36.291615234375,
+        "n": 3
+      },
+      {
+        "level": "native",
+        "speed": 3033.39436903953,
+        "gen": 1.5823857421875,
+        "nongen": 31.832572265625,
+        "total": 33.44146875,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "SYNTH-A",
+    "arm": "fix-synthetic",
+    "n_runs": 15,
+    "n_levels": 5,
+    "levels_tested": "30@30;100@100;300@300;1000@1000;native@3065",
+    "fit_a_tok": 4831.513075315122,
+    "fit_b_nongen_s": 22.86565703125,
+    "predicted_crossover_tok_s": 211.2999888309353,
+    "measured_crossover_tok_s": 211.08464123880344,
+    "measured_crossover_status": "measured: bracketed by 100 and 300",
+    "discrepancy_pct": 0.10201954574621214,
+    "max_level_fit_residual_pct": 1.100260650914015,
+    "ols_total_a_tok": 4827.93443344387,
+    "ols_total_b_s": 22.96242211158922,
+    "ols_total_crossover_tok_s": 210.25370973418322,
+    "synthetic": true,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/100/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/100/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/100/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/1000/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/1000/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/1000/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/30/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/30/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/30/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/300/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/300/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/300/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/native/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/native/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-A/native/rep3",
+    "level_medians": [
+      {
+        "level": "30",
+        "speed": 30.0,
+        "gen": 162.22707421875,
+        "nongen": 22.8325751953125,
+        "total": 185.0596494140625,
+        "n": 3
+      },
+      {
+        "level": "100",
+        "speed": 100.0,
+        "gen": 49.3494345703125,
+        "nongen": 22.5945673828125,
+        "total": 71.9726748046875,
+        "n": 3
+      },
+      {
+        "level": "300",
+        "speed": 300.0,
+        "gen": 15.9651796875,
+        "nongen": 23.057504882812495,
+        "total": 39.2257470703125,
+        "n": 3
+      },
+      {
+        "level": "1000",
+        "speed": 1000.0,
+        "gen": 4.865091796875,
+        "nongen": 23.0152294921875,
+        "total": 27.8803212890625,
+        "n": 3
+      },
+      {
+        "level": "native",
+        "speed": 3064.8818119916496,
+        "gen": 1.56612890625,
+        "nongen": 22.9392744140625,
+        "total": 24.5054033203125,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "SYNTH-B",
+    "arm": "baseline",
+    "n_runs": 15,
+    "n_levels": 5,
+    "levels_tested": "30@30;100@100;300@300;1000@1000;native@2972",
+    "fit_a_tok": 15993.747198250474,
+    "fit_b_nongen_s": 39.94041080729166,
+    "predicted_crossover_tok_s": 400.44022770368196,
+    "measured_crossover_tok_s": 386.80162004901445,
+    "measured_crossover_status": "measured: bracketed by 300 and 1000",
+    "discrepancy_pct": 3.5259954839225496,
+    "max_level_fit_residual_pct": 1.5812652342600702,
+    "ols_total_a_tok": 15974.396729261272,
+    "ols_total_b_s": 40.483298517895605,
+    "ols_total_crossover_tok_s": 394.5922717290392,
+    "synthetic": true,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/100/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/100/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/100/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/1000/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/1000/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/1000/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/30/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/30/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/30/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/300/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/300/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/300/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/native/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/native/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/baseline/SYNTH-B/native/rep3",
+    "level_medians": [
+      {
+        "level": "30",
+        "speed": 30.0,
+        "gen": 529.6904736328125,
+        "nongen": 40.22409179687497,
+        "total": 569.0447021484375,
+        "n": 3
+      },
+      {
+        "level": "100",
+        "speed": 100.0,
+        "gen": 163.48935546875,
+        "nongen": 40.6639111328125,
+        "total": 203.0892626953125,
+        "n": 3
+      },
+      {
+        "level": "300",
+        "speed": 300.0,
+        "gen": 52.12255859375,
+        "nongen": 40.60189453125,
+        "total": 92.7070556640625,
+        "n": 3
+      },
+      {
+        "level": "1000",
+        "speed": 1000.0,
+        "gen": 15.8602294921875,
+        "nongen": 40.342797851562494,
+        "total": 56.3344970703125,
+        "n": 3
+      },
+      {
+        "level": "native",
+        "speed": 2971.5315883928174,
+        "gen": 5.3844287109375,
+        "nongen": 39.158579101562495,
+        "total": 44.64427734375,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "SYNTH-B",
+    "arm": "fix-synthetic",
+    "n_runs": 15,
+    "n_levels": 5,
+    "levels_tested": "30@30;100@100;300@300;1000@1000;native@3002",
+    "fit_a_tok": 15989.679214594991,
+    "fit_b_nongen_s": 28.3401845703125,
+    "predicted_crossover_tok_s": 564.2051898047564,
+    "measured_crossover_tok_s": 562.0488330469691,
+    "measured_crossover_status": "measured: bracketed by 300 and 1000",
+    "discrepancy_pct": 0.38366003645934194,
+    "max_level_fit_residual_pct": 2.2138704873445305,
+    "ols_total_a_tok": 15975.047344187362,
+    "ols_total_b_s": 28.941852468147914,
+    "ols_total_crossover_tok_s": 551.9704504668031,
+    "synthetic": true,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/100/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/100/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/100/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/1000/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/1000/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/1000/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/30/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/30/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/30/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/300/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/300/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/300/rep3;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/native/rep1;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/native/rep2;/Users/tung491/orca/projects/fast_harness/results/analysis_selftest/synthetic_fixture/fix-synthetic/SYNTH-B/native/rep3",
+    "level_medians": [
+      {
+        "level": "30",
+        "speed": 30.0,
+        "gen": 528.1406689453125,
+        "nongen": 28.768149414062464,
+        "total": 556.5985595703125,
+        "n": 3
+      },
+      {
+        "level": "100",
+        "speed": 100.0,
+        "gen": 164.599228515625,
+        "nongen": 28.196479492187507,
+        "total": 192.4986474609375,
+        "n": 3
+      },
+      {
+        "level": "300",
+        "speed": 300.0,
+        "gen": 52.0543310546875,
+        "nongen": 28.1769873046875,
+        "total": 80.86537109375,
+        "n": 3
+      },
+      {
+        "level": "1000",
+        "speed": 1000.0,
+        "gen": 16.0967529296875,
+        "nongen": 28.27318359375,
+        "total": 44.3699365234375,
+        "n": 3
+      },
+      {
+        "level": "native",
+        "speed": 3002.2337175913963,
+        "gen": 5.329365234375,
+        "nongen": 28.170312499999998,
+        "total": 33.499677734375,
+        "n": 3
+      }
+    ]
+  }
+]

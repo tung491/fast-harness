@@ -1,0 +1,39 @@
+{
+  "task_id": "sqlite-with-gcov",
+  "pi_version": "1.7.0",
+  "model": "gpt-oss-120b",
+  "provider": "cerebras",
+  "date_utc": "2026-11-30T05:21:15.064941+00:00",
+  "pacing": "native",
+  "pi_exit_code": 124,
+  "agent_timed_out": true,
+  "wall_s_pi_process": 900.0798871517181,
+  "agent_span_s": 899.6546267089843,
+  "turns": 26,
+  "llm_requests": 25,
+  "tool_calls": 24,
+  "input_tokens": 82205,
+  "output_tokens": 3518,
+  "api_spend_usd": 0.14184225,
+  "rate_limit_wait_ms": 733734.1945800781,
+  "n_rate_limited_turns": 1,
+  "between_turn_gap_ms": 14.35107421875,
+  "bucket_totals_ms": {
+    "generation": 1879.256591796875,
+    "ttft_roundtrip": 17812.579345703125,
+    "tool_execution": 146108.13891601562,
+    "harness_overhead": 105.535888671875
+  },
+  "bucket_share": {
+    "generation": 0.011327270464916545,
+    "ttft_roundtrip": 0.10736580880295997,
+    "tool_execution": 0.8806708002789827,
+    "harness_overhead": 0.0006361204531407929
+  },
+  "bucket_check_pass": true,
+  "verifier_exit_code": 0,
+  "verifier_reward": "0",
+  "task_pass": false,
+  "verifier_wall_s": 61.105480909347534,
+  "verifier_output": "/Users/tung491/orca/projects/fast_harness/experiments/runs/pilot/live_003/verifier.log"
+}

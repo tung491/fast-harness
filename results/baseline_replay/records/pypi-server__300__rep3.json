@@ -1,0 +1,80 @@
+{
+  "schema": "fh-replay-record/1",
+  "task_id": "pypi-server",
+  "target_tps": 300.0,
+  "repeat": 3,
+  "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/300/rep3",
+  "recording_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3/recording",
+  "driver_start_utc": "2026-12-01T06:44:00Z",
+  "driver_end_utc": "2026-12-01T06:44:50Z",
+  "load_avg_1m_before": "4.92",
+  "exit_code": "0",
+  "valid": true,
+  "flags": [],
+  "host_sleep_checked": true,
+  "host_sleep_events": [],
+  "n_host_sleep_events": 0,
+  "replay_ttft": "recorded: per-request TTFT measured at the proxy during the live recording (FH_PROXY_TTFT=recorded)",
+  "ttft_target_ms_median": 474.227,
+  "ttft_target_ms_sum": 9001.495,
+  "ttft_served_minus_target_ms": {
+    "median": 0.6150000000000091,
+    "max": 4.886000000000081
+  },
+  "pacing": {
+    "target_tps": 300.0,
+    "served_tps_token_weighted": 299.50367174201267,
+    "pacing_err_pct": 0.165442752662448,
+    "gen_target_ms_sum": 16273.332,
+    "gen_served_ms_sum": 16300.301,
+    "tokens_paced": 4882,
+    "n_paced_requests": 19,
+    "per_request_err_pct_ge100tok": {
+      "n": 16,
+      "median": 0.20881512314403494,
+      "max": 0.9804444444444393
+    }
+  },
+  "requests": {
+    "replay": 19,
+    "recorded": 19,
+    "n_exhausted": 0,
+    "match": true
+  },
+  "request_body_divergence": {
+    "n_diverged": 12,
+    "first_divergent_index": 8,
+    "diverged": true
+  },
+  "buckets": {
+    "check_pass": true,
+    "harness_check_pass": true,
+    "n_turns": 19,
+    "turns_negative": 0,
+    "turns_sum_err_gt_1ms": 0,
+    "max_abs_sum_err_ms": 0.0,
+    "min_bucket_ms": 0.0,
+    "totals_ms": {
+      "generation": 16319.34521484375,
+      "ttft_roundtrip": 9102.109130859375,
+      "tool_execution": 10807.702392578125,
+      "harness_overhead": 77.04150390625
+    },
+    "share": {
+      "generation": 0.44949198773119703,
+      "ttft_roundtrip": 0.25070400018591865,
+      "tool_execution": 0.2976820189347081,
+      "harness_overhead": 0.0021219931481762364
+    }
+  },
+  "task_pass": true,
+  "verifier_reward": "1",
+  "agent_timed_out": false,
+  "turns": 19,
+  "llm_requests_pi": 19,
+  "wall_s_pi_process": 36.77892303466797,
+  "active_s_pi_process": 36.77892303466797,
+  "rate_limit_wait_s_replayed": 0.0,
+  "verifier_wall_s": 12.429742097854614,
+  "driver_wall_s": 50.0
+}

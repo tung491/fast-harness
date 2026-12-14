@@ -1,0 +1,203 @@
+{"t": 1800000000000.0, "seq": 0, "type": "session_start", "synthetic": true}
+{"t": 1800000000000.0, "seq": 1, "type": "agent_start"}
+{"t": 1800000000001.0, "seq": 2, "type": "turn_start", "turnIndex": 0}
+{"t": 1800000000017.5293, "seq": 3, "type": "before_provider_request"}
+{"t": 1800000000017.5293, "seq": 4, "type": "message_start", "role": "assistant"}
+{"t": 1800000000412.9468, "seq": 5, "type": "after_provider_response", "status": 200}
+{"t": 1800000000412.9468, "seq": 6, "type": "first_token"}
+{"t": 1800000001198.3794, "seq": 7, "type": "last_token"}
+{"t": 1800000001297.234, "seq": 8, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000001313.7632, "seq": 9, "type": "tool_execution_start", "toolCallId": "c0", "toolName": "bash"}
+{"t": 1800000002730.2478, "seq": 10, "type": "tool_execution_end", "toolCallId": "c0", "toolName": "bash"}
+{"t": 1800000002746.777, "seq": 11, "type": "turn_end", "turnIndex": 0}
+{"t": 1800000002747.777, "seq": 12, "type": "turn_start", "turnIndex": 1}
+{"t": 1800000002764.3064, "seq": 13, "type": "before_provider_request"}
+{"t": 1800000002764.3064, "seq": 14, "type": "message_start", "role": "assistant"}
+{"t": 1800000003159.7239, "seq": 15, "type": "after_provider_response", "status": 200}
+{"t": 1800000003159.7239, "seq": 16, "type": "first_token"}
+{"t": 1800000003945.1565, "seq": 17, "type": "last_token"}
+{"t": 1800000004044.011, "seq": 18, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000004060.5403, "seq": 19, "type": "tool_execution_start", "toolCallId": "c1", "toolName": "bash"}
+{"t": 1800000005477.025, "seq": 20, "type": "tool_execution_end", "toolCallId": "c1", "toolName": "bash"}
+{"t": 1800000005493.5542, "seq": 21, "type": "turn_end", "turnIndex": 1}
+{"t": 1800000005494.5542, "seq": 22, "type": "turn_start", "turnIndex": 2}
+{"t": 1800000005511.0835, "seq": 23, "type": "before_provider_request"}
+{"t": 1800000005511.0835, "seq": 24, "type": "message_start", "role": "assistant"}
+{"t": 1800000005906.501, "seq": 25, "type": "after_provider_response", "status": 200}
+{"t": 1800000005906.501, "seq": 26, "type": "first_token"}
+{"t": 1800000006691.9336, "seq": 27, "type": "last_token"}
+{"t": 1800000006790.788, "seq": 28, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000006807.3174, "seq": 29, "type": "tool_execution_start", "toolCallId": "c2", "toolName": "bash"}
+{"t": 1800000008223.802, "seq": 30, "type": "tool_execution_end", "toolCallId": "c2", "toolName": "bash"}
+{"t": 1800000008240.3313, "seq": 31, "type": "turn_end", "turnIndex": 2}
+{"t": 1800000008241.3313, "seq": 32, "type": "turn_start", "turnIndex": 3}
+{"t": 1800000008257.8606, "seq": 33, "type": "before_provider_request"}
+{"t": 1800000008257.8606, "seq": 34, "type": "message_start", "role": "assistant"}
+{"t": 1800000008653.278, "seq": 35, "type": "after_provider_response", "status": 200}
+{"t": 1800000008653.278, "seq": 36, "type": "first_token"}
+{"t": 1800000009438.7107, "seq": 37, "type": "last_token"}
+{"t": 1800000009537.5652, "seq": 38, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000009554.0945, "seq": 39, "type": "tool_execution_start", "toolCallId": "c3", "toolName": "bash"}
+{"t": 1800000010970.579, "seq": 40, "type": "tool_execution_end", "toolCallId": "c3", "toolName": "bash"}
+{"t": 1800000010987.1084, "seq": 41, "type": "turn_end", "turnIndex": 3}
+{"t": 1800000010988.1084, "seq": 42, "type": "turn_start", "turnIndex": 4}
+{"t": 1800000011004.6377, "seq": 43, "type": "before_provider_request"}
+{"t": 1800000011004.6377, "seq": 44, "type": "message_start", "role": "assistant"}
+{"t": 1800000011400.0552, "seq": 45, "type": "after_provider_response", "status": 200}
+{"t": 1800000011400.0552, "seq": 46, "type": "first_token"}
+{"t": 1800000012185.4878, "seq": 47, "type": "last_token"}
+{"t": 1800000012284.3423, "seq": 48, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000012300.8716, "seq": 49, "type": "tool_execution_start", "toolCallId": "c4", "toolName": "bash"}
+{"t": 1800000013717.3562, "seq": 50, "type": "tool_execution_end", "toolCallId": "c4", "toolName": "bash"}
+{"t": 1800000013733.8855, "seq": 51, "type": "turn_end", "turnIndex": 4}
+{"t": 1800000013734.8855, "seq": 52, "type": "turn_start", "turnIndex": 5}
+{"t": 1800000013751.4148, "seq": 53, "type": "before_provider_request"}
+{"t": 1800000013751.4148, "seq": 54, "type": "message_start", "role": "assistant"}
+{"t": 1800000014146.8323, "seq": 55, "type": "after_provider_response", "status": 200}
+{"t": 1800000014146.8323, "seq": 56, "type": "first_token"}
+{"t": 1800000014932.265, "seq": 57, "type": "last_token"}
+{"t": 1800000015031.1194, "seq": 58, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000015047.6487, "seq": 59, "type": "tool_execution_start", "toolCallId": "c5", "toolName": "bash"}
+{"t": 1800000016464.1333, "seq": 60, "type": "tool_execution_end", "toolCallId": "c5", "toolName": "bash"}
+{"t": 1800000016480.6626, "seq": 61, "type": "turn_end", "turnIndex": 5}
+{"t": 1800000016481.6626, "seq": 62, "type": "turn_start", "turnIndex": 6}
+{"t": 1800000016498.192, "seq": 63, "type": "before_provider_request"}
+{"t": 1800000016498.192, "seq": 64, "type": "message_start", "role": "assistant"}
+{"t": 1800000016893.6094, "seq": 65, "type": "after_provider_response", "status": 200}
+{"t": 1800000016893.6094, "seq": 66, "type": "first_token"}
+{"t": 1800000017679.042, "seq": 67, "type": "last_token"}
+{"t": 1800000017777.8965, "seq": 68, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000017794.4258, "seq": 69, "type": "tool_execution_start", "toolCallId": "c6", "toolName": "bash"}
+{"t": 1800000019210.9104, "seq": 70, "type": "tool_execution_end", "toolCallId": "c6", "toolName": "bash"}
+{"t": 1800000019227.4397, "seq": 71, "type": "turn_end", "turnIndex": 6}
+{"t": 1800000019228.4397, "seq": 72, "type": "turn_start", "turnIndex": 7}
+{"t": 1800000019244.969, "seq": 73, "type": "before_provider_request"}
+{"t": 1800000019244.969, "seq": 74, "type": "message_start", "role": "assistant"}
+{"t": 1800000019640.3865, "seq": 75, "type": "after_provider_response", "status": 200}
+{"t": 1800000019640.3865, "seq": 76, "type": "first_token"}
+{"t": 1800000020425.819, "seq": 77, "type": "last_token"}
+{"t": 1800000020524.6736, "seq": 78, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000020541.203, "seq": 79, "type": "tool_execution_start", "toolCallId": "c7", "toolName": "bash"}
+{"t": 1800000021957.6875, "seq": 80, "type": "tool_execution_end", "toolCallId": "c7", "toolName": "bash"}
+{"t": 1800000021974.2168, "seq": 81, "type": "turn_end", "turnIndex": 7}
+{"t": 1800000021975.2168, "seq": 82, "type": "turn_start", "turnIndex": 8}
+{"t": 1800000021991.746, "seq": 83, "type": "before_provider_request"}
+{"t": 1800000021991.746, "seq": 84, "type": "message_start", "role": "assistant"}
+{"t": 1800000022387.1636, "seq": 85, "type": "after_provider_response", "status": 200}
+{"t": 1800000022387.1636, "seq": 86, "type": "first_token"}
+{"t": 1800000023172.5962, "seq": 87, "type": "last_token"}
+{"t": 1800000023271.4507, "seq": 88, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000023287.98, "seq": 89, "type": "tool_execution_start", "toolCallId": "c8", "toolName": "bash"}
+{"t": 1800000024704.4646, "seq": 90, "type": "tool_execution_end", "toolCallId": "c8", "toolName": "bash"}
+{"t": 1800000024720.994, "seq": 91, "type": "turn_end", "turnIndex": 8}
+{"t": 1800000024721.994, "seq": 92, "type": "turn_start", "turnIndex": 9}
+{"t": 1800000024738.5232, "seq": 93, "type": "before_provider_request"}
+{"t": 1800000024738.5232, "seq": 94, "type": "message_start", "role": "assistant"}
+{"t": 1800000025133.9407, "seq": 95, "type": "after_provider_response", "status": 200}
+{"t": 1800000025133.9407, "seq": 96, "type": "first_token"}
+{"t": 1800000025919.3733, "seq": 97, "type": "last_token"}
+{"t": 1800000026018.2278, "seq": 98, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000026034.757, "seq": 99, "type": "tool_execution_start", "toolCallId": "c9", "toolName": "bash"}
+{"t": 1800000027451.2417, "seq": 100, "type": "tool_execution_end", "toolCallId": "c9", "toolName": "bash"}
+{"t": 1800000027467.771, "seq": 101, "type": "turn_end", "turnIndex": 9}
+{"t": 1800000027468.771, "seq": 102, "type": "turn_start", "turnIndex": 10}
+{"t": 1800000027485.3003, "seq": 103, "type": "before_provider_request"}
+{"t": 1800000027485.3003, "seq": 104, "type": "message_start", "role": "assistant"}
+{"t": 1800000027880.7178, "seq": 105, "type": "after_provider_response", "status": 200}
+{"t": 1800000027880.7178, "seq": 106, "type": "first_token"}
+{"t": 1800000028666.1504, "seq": 107, "type": "last_token"}
+{"t": 1800000028765.005, "seq": 108, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000028781.5342, "seq": 109, "type": "tool_execution_start", "toolCallId": "c10", "toolName": "bash"}
+{"t": 1800000030198.0188, "seq": 110, "type": "tool_execution_end", "toolCallId": "c10", "toolName": "bash"}
+{"t": 1800000030214.548, "seq": 111, "type": "turn_end", "turnIndex": 10}
+{"t": 1800000030215.548, "seq": 112, "type": "turn_start", "turnIndex": 11}
+{"t": 1800000030232.0774, "seq": 113, "type": "before_provider_request"}
+{"t": 1800000030232.0774, "seq": 114, "type": "message_start", "role": "assistant"}
+{"t": 1800000030627.4949, "seq": 115, "type": "after_provider_response", "status": 200}
+{"t": 1800000030627.4949, "seq": 116, "type": "first_token"}
+{"t": 1800000031412.9275, "seq": 117, "type": "last_token"}
+{"t": 1800000031511.782, "seq": 118, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000031528.3113, "seq": 119, "type": "tool_execution_start", "toolCallId": "c11", "toolName": "bash"}
+{"t": 1800000032944.796, "seq": 120, "type": "tool_execution_end", "toolCallId": "c11", "toolName": "bash"}
+{"t": 1800000032961.3252, "seq": 121, "type": "turn_end", "turnIndex": 11}
+{"t": 1800000032962.3252, "seq": 122, "type": "turn_start", "turnIndex": 12}
+{"t": 1800000032978.8545, "seq": 123, "type": "before_provider_request"}
+{"t": 1800000032978.8545, "seq": 124, "type": "message_start", "role": "assistant"}
+{"t": 1800000033374.272, "seq": 125, "type": "after_provider_response", "status": 200}
+{"t": 1800000033374.272, "seq": 126, "type": "first_token"}
+{"t": 1800000034159.7046, "seq": 127, "type": "last_token"}
+{"t": 1800000034258.559, "seq": 128, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000034275.0884, "seq": 129, "type": "tool_execution_start", "toolCallId": "c12", "toolName": "bash"}
+{"t": 1800000035691.573, "seq": 130, "type": "tool_execution_end", "toolCallId": "c12", "toolName": "bash"}
+{"t": 1800000035708.1023, "seq": 131, "type": "turn_end", "turnIndex": 12}
+{"t": 1800000035709.1023, "seq": 132, "type": "turn_start", "turnIndex": 13}
+{"t": 1800000035725.6316, "seq": 133, "type": "before_provider_request"}
+{"t": 1800000035725.6316, "seq": 134, "type": "message_start", "role": "assistant"}
+{"t": 1800000036121.049, "seq": 135, "type": "after_provider_response", "status": 200}
+{"t": 1800000036121.049, "seq": 136, "type": "first_token"}
+{"t": 1800000036906.4817, "seq": 137, "type": "last_token"}
+{"t": 1800000037005.3362, "seq": 138, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000037021.8655, "seq": 139, "type": "tool_execution_start", "toolCallId": "c13", "toolName": "bash"}
+{"t": 1800000038438.35, "seq": 140, "type": "tool_execution_end", "toolCallId": "c13", "toolName": "bash"}
+{"t": 1800000038454.8794, "seq": 141, "type": "turn_end", "turnIndex": 13}
+{"t": 1800000038455.8794, "seq": 142, "type": "turn_start", "turnIndex": 14}
+{"t": 1800000038472.4087, "seq": 143, "type": "before_provider_request"}
+{"t": 1800000038472.4087, "seq": 144, "type": "message_start", "role": "assistant"}
+{"t": 1800000038867.8262, "seq": 145, "type": "after_provider_response", "status": 200}
+{"t": 1800000038867.8262, "seq": 146, "type": "first_token"}
+{"t": 1800000039653.2588, "seq": 147, "type": "last_token"}
+{"t": 1800000039752.1133, "seq": 148, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000039768.6426, "seq": 149, "type": "tool_execution_start", "toolCallId": "c14", "toolName": "bash"}
+{"t": 1800000041185.1272, "seq": 150, "type": "tool_execution_end", "toolCallId": "c14", "toolName": "bash"}
+{"t": 1800000041201.6565, "seq": 151, "type": "turn_end", "turnIndex": 14}
+{"t": 1800000041202.6565, "seq": 152, "type": "turn_start", "turnIndex": 15}
+{"t": 1800000041219.1858, "seq": 153, "type": "before_provider_request"}
+{"t": 1800000041219.1858, "seq": 154, "type": "message_start", "role": "assistant"}
+{"t": 1800000041614.6033, "seq": 155, "type": "after_provider_response", "status": 200}
+{"t": 1800000041614.6033, "seq": 156, "type": "first_token"}
+{"t": 1800000042400.036, "seq": 157, "type": "last_token"}
+{"t": 1800000042498.8904, "seq": 158, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000042515.4197, "seq": 159, "type": "tool_execution_start", "toolCallId": "c15", "toolName": "bash"}
+{"t": 1800000043931.9043, "seq": 160, "type": "tool_execution_end", "toolCallId": "c15", "toolName": "bash"}
+{"t": 1800000043948.4336, "seq": 161, "type": "turn_end", "turnIndex": 15}
+{"t": 1800000043949.4336, "seq": 162, "type": "turn_start", "turnIndex": 16}
+{"t": 1800000043965.963, "seq": 163, "type": "before_provider_request"}
+{"t": 1800000043965.963, "seq": 164, "type": "message_start", "role": "assistant"}
+{"t": 1800000044361.3804, "seq": 165, "type": "after_provider_response", "status": 200}
+{"t": 1800000044361.3804, "seq": 166, "type": "first_token"}
+{"t": 1800000045146.813, "seq": 167, "type": "last_token"}
+{"t": 1800000045245.6675, "seq": 168, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000045262.1968, "seq": 169, "type": "tool_execution_start", "toolCallId": "c16", "toolName": "bash"}
+{"t": 1800000046678.6814, "seq": 170, "type": "tool_execution_end", "toolCallId": "c16", "toolName": "bash"}
+{"t": 1800000046695.2107, "seq": 171, "type": "turn_end", "turnIndex": 16}
+{"t": 1800000046696.2107, "seq": 172, "type": "turn_start", "turnIndex": 17}
+{"t": 1800000046712.74, "seq": 173, "type": "before_provider_request"}
+{"t": 1800000046712.74, "seq": 174, "type": "message_start", "role": "assistant"}
+{"t": 1800000047108.1575, "seq": 175, "type": "after_provider_response", "status": 200}
+{"t": 1800000047108.1575, "seq": 176, "type": "first_token"}
+{"t": 1800000047893.59, "seq": 177, "type": "last_token"}
+{"t": 1800000047992.4446, "seq": 178, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000048008.9739, "seq": 179, "type": "tool_execution_start", "toolCallId": "c17", "toolName": "bash"}
+{"t": 1800000049425.4585, "seq": 180, "type": "tool_execution_end", "toolCallId": "c17", "toolName": "bash"}
+{"t": 1800000049441.9878, "seq": 181, "type": "turn_end", "turnIndex": 17}
+{"t": 1800000049442.9878, "seq": 182, "type": "turn_start", "turnIndex": 18}
+{"t": 1800000049459.517, "seq": 183, "type": "before_provider_request"}
+{"t": 1800000049459.517, "seq": 184, "type": "message_start", "role": "assistant"}
+{"t": 1800000049854.9346, "seq": 185, "type": "after_provider_response", "status": 200}
+{"t": 1800000049854.9346, "seq": 186, "type": "first_token"}
+{"t": 1800000050640.3672, "seq": 187, "type": "last_token"}
+{"t": 1800000050739.2217, "seq": 188, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000050755.751, "seq": 189, "type": "tool_execution_start", "toolCallId": "c18", "toolName": "bash"}
+{"t": 1800000052172.2356, "seq": 190, "type": "tool_execution_end", "toolCallId": "c18", "toolName": "bash"}
+{"t": 1800000052188.765, "seq": 191, "type": "turn_end", "turnIndex": 18}
+{"t": 1800000052189.765, "seq": 192, "type": "turn_start", "turnIndex": 19}
+{"t": 1800000052206.2942, "seq": 193, "type": "before_provider_request"}
+{"t": 1800000052206.2942, "seq": 194, "type": "message_start", "role": "assistant"}
+{"t": 1800000052601.7117, "seq": 195, "type": "after_provider_response", "status": 200}
+{"t": 1800000052601.7117, "seq": 196, "type": "first_token"}
+{"t": 1800000053387.1443, "seq": 197, "type": "last_token"}
+{"t": 1800000053485.9988, "seq": 198, "type": "message_end", "role": "assistant", "usage": {"input": 1000, "output": 800, "cacheRead": 5000, "cost": 0.001}}
+{"t": 1800000053502.528, "seq": 199, "type": "tool_execution_start", "toolCallId": "c19", "toolName": "bash"}
+{"t": 1800000054919.0127, "seq": 200, "type": "tool_execution_end", "toolCallId": "c19", "toolName": "bash"}
+{"t": 1800000054935.542, "seq": 201, "type": "turn_end", "turnIndex": 19}
+{"t": 1800000054936.542, "seq": 202, "type": "agent_end"}

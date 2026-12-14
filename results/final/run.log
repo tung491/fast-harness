@@ -1,0 +1,5 @@
+[2026-12-01T20:40:33Z] activation: source /Users/tung491/orca/projects/fast_harness/experiments/env.sh; python3=/opt/homebrew/bin/python3 Python 3.14.6
+{"n_rows": 300, "n_turns": 7890, "excluded": ["/Users/tung491/orca/projects/fast_harness/experiments/runs/fix_replay/mailman/1000/rep2"]}
+{"selftest_pass": true, "n_checks": 28, "n_failed": 0}
+ok
+[2026-12-01T20:40:36Z] full analysis + selftest_full rc=0

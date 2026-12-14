@@ -1,0 +1,74 @@
+{
+  "schema": "fh-first2-check/1",
+  "checked_utc": "2026-11-30T17:01:01.134790+00:00",
+  "arm": "fix",
+  "runs": {
+    "sanitize-git-repo/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/fix_live/sanitize-git-repo/rep1",
+      "turns": 15,
+      "neg_bucket_turns": 0,
+      "max_abs_sum_minus_turn_net_ms": 0.0,
+      "bucket_ok": true,
+      "responses": 15,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "all_cerebras": true,
+      "arm": "fix",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "codemode"
+      ],
+      "codemode": "enabled (settings -builtin:tool-search only; --tools read,bash,edit,write,codemode; --exclude-tools tool_search)",
+      "max_tokens": null,
+      "skills": "disabled (--no-skills); host ~/.agents/skills not read",
+      "timeout_policy": "active",
+      "model": "openai/gpt-oss-120b",
+      "codemode_calls": 0,
+      "nested_tool_calls": 0,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "cost_usd": 0.13235
+    },
+    "db-wal-recovery/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/fix_live/db-wal-recovery/rep1",
+      "turns": 67,
+      "neg_bucket_turns": 0,
+      "max_abs_sum_minus_turn_net_ms": 0.0,
+      "bucket_ok": true,
+      "responses": 66,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "all_cerebras": true,
+      "arm": "fix",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "codemode"
+      ],
+      "codemode": "enabled (settings -builtin:tool-search only; --tools read,bash,edit,write,codemode; --exclude-tools tool_search)",
+      "max_tokens": null,
+      "skills": "disabled (--no-skills); host ~/.agents/skills not read",
+      "timeout_policy": "active",
+      "model": "openai/gpt-oss-120b",
+      "codemode_calls": 0,
+      "nested_tool_calls": 0,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "cost_usd": 0.114874
+    }
+  },
+  "bucket_check_pass": true,
+  "all_cerebras": true,
+  "codemode_calls_first2": 0,
+  "nested_tool_calls_first2": 0,
+  "credit_usd_remaining": 6.207088746,
+  "baseline_30run_cost_usd": 3.2623,
+  "note": "est_total_cost_usd = baseline 30-run usage sum (fix-arm first 2 runs cost 0.247 vs baseline same cells, comparable); zero codemode calls is a valid result (no nudge)."
+}

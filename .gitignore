@@ -1,0 +1,49 @@
+# Secrets and local environment
+.env
+.env.*
+
+# Dependencies, caches, and OS artifacts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+
+# Large raw run traces, logs, and temp test dirs
+experiments/runs/
+experiments/logs/
+experiments/tb2/_hostcwd/
+experiments/optimizations/_tmp_*
+experiments/setup_exit_code
+experiments/setup_metrics.json
+
+# LaTeX build artifacts and pre-reframing backups
+paper_2027/*.aux
+paper_2027/*.log
+paper_2027/*.out
+paper_2027/*.blg
+paper_2027/*.bbl
+paper_2027/*_backup.*
+paper_2027/Tung_Son_Do_discussion*.pdf
+
+# Internal research-pipeline scratch artifacts
+idea_scores.md
+ideas.json
+knowledge_cards/
+literature_review.md
+novelty/
+paper/
+progress.txt
+reviews/
+scores/
+search/
+selected_idea.json
+experiments_note/
+scripts/ralph/
+scripts/gate/
+
+# Upstream TB2 tasks (fetched via experiments/tb2/fetch_task.sh) & raw trace dumps
+experiments/tb2/tasks/
+results/superseded_direct_cerebras/
+results/**/tool_calls.csv
+

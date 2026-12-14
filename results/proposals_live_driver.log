@@ -1,0 +1,22 @@
+[2026-12-02T01:37:47Z] record_proposals start: nrep=3 arms=opt1_codemode opt7_compact opt3_warm opt6_protocol opt4_speculate opt2_nonblocking opt_all
+[2026-12-02T01:37:47Z] starting arm=opt1_codemode (nrep=3)
+[2026-12-02T02:55:42Z] finished arm=opt1_codemode rc=0
+[2026-12-02T02:55:42Z] starting arm=opt7_compact (nrep=3)
+[2026-12-02T04:36:24Z] finished arm=opt7_compact rc=0
+[2026-12-02T04:36:24Z] starting arm=opt3_warm (nrep=3)
+[2026-12-02T06:55:59Z] record_proposals start: nrep=3 arms=opt1_codemode opt7_compact opt3_warm opt6_protocol opt4_speculate opt2_nonblocking opt_all
+[2026-12-02T06:55:59Z] skip opt1_codemode (ALL_DONE present)
+[2026-12-02T06:55:59Z] skip opt7_compact (ALL_DONE present)
+[2026-12-02T06:55:59Z] starting arm=opt3_warm (nrep=3)
+[2026-12-02T07:53:09Z] finished arm=opt3_warm rc=0
+[2026-12-02T07:53:09Z] starting arm=opt6_protocol (nrep=3)
+[2026-12-02T09:56:09Z] finished arm=opt6_protocol rc=0
+[2026-12-02T09:56:09Z] CREDIT_STOP triggered during opt6_protocol: stopped_utc=2026-12-02T09:56:09Z reason=HTTP 402 during pypi-server/rep2 (re-record pending) resume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh opt6_protocol 3 >> /Users/tung491/orca/projects/fast_harness/results/opt6_protocol_live/driver.log 2>&1 < /dev/null 
+[2026-12-02T09:58:36Z] record_proposals start: nrep=3 arms=opt6_protocol opt2_nonblocking
+[2026-12-02T09:58:36Z] starting arm=opt6_protocol (nrep=3)
+[2026-12-02T10:17:12Z] finished arm=opt6_protocol rc=0
+[2026-12-02T10:17:12Z] CREDIT_STOP triggered during opt6_protocol: stopped_utc=2026-12-02T10:17:12Z reason=HTTP 402 during sqlite-with-gcov/rep2 (re-record pending) resume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh opt6_protocol 3 >> /Users/tung491/orca/projects/fast_harness/results/opt6_protocol_live/driver.log 2>&1 < /dev/null 
+[2026-12-02T10:17:42Z] record_proposals start: nrep=3 arms=opt6_protocol opt4_speculate opt2_nonblocking opt_all
+[2026-12-02T10:17:42Z] starting arm=opt6_protocol (nrep=3)
+[2026-12-02T10:18:26Z] finished arm=opt6_protocol rc=0
+[2026-12-02T10:18:26Z] CREDIT_STOP triggered during opt6_protocol: stopped_utc=2026-12-02T10:18:26Z reason=HTTP 402 during sqlite-with-gcov/rep2 resume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh opt6_protocol 3 >> /Users/tung491/orca/projects/fast_harness/results/opt6_protocol_live/driver.log 2>&1 < /dev/null 

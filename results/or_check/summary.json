@@ -1,0 +1,126 @@
+{
+  "schema": "fh-or-check/1",
+  "date_utc": "2026-11-30T14:07:41.599Z",
+  "measured": false,
+  "note": "smoke runs, not measured runs",
+  "activation": "source /Users/tung491/orca/projects/fast_harness/experiments/env.sh",
+  "commands": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/COMMANDS.txt",
+  "task": "sqlite-with-gcov (tasks.json pilot_rule: smallest image)",
+  "route": {
+    "pi_provider": "openrouter",
+    "model": "openai/gpt-oss-120b",
+    "chain": "pi -> record proxy (127.0.0.1) -> https://openrouter.ai/api/v1",
+    "pin": {
+      "only": [
+        "cerebras/fp16"
+      ],
+      "allow_fallbacks": false
+    },
+    "pin_source": "pi models.json compat.openRouterRouting (provider+modelOverride); pi itself sent the provider field in every body (proxy injected 0 times); proxy PROXY_INJECT_JSON as backstop",
+    "provider_attribution": "SSE provider field per response, logged in recording/*.meta.json providers + provider_check.json; INVALID if any 200 not Cerebras"
+  },
+  "config": {
+    "max_tokens": "pi default (no override; request max_completion_tokens 117964)",
+    "skills": "off (--no-skills)",
+    "timeout": "active",
+    "codemode": {
+      "baseline": "off",
+      "fix": "on"
+    },
+    "client_limits": "0 (no trial pacing on this route)"
+  },
+  "runs": {
+    "wire_check": {
+      "dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/wire_check",
+      "prompt": "trivial bash check",
+      "exit_code": 0,
+      "providers": [
+        "Cerebras"
+      ],
+      "cost_usd": 0.000761
+    },
+    "baseline_record": {
+      "dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/baseline_record",
+      "exit_code": 0,
+      "requests": 25,
+      "tool_calls": 24,
+      "task_pass": true,
+      "wall_s_pi": 157.3,
+      "providers": [
+        "Cerebras"
+      ],
+      "pin_ok": true,
+      "cost_usd": 0.119209
+    },
+    "baseline_replay_1000": {
+      "dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/baseline_replay_1000",
+      "exit_code": 0,
+      "requests": "25/25",
+      "n_exhausted": 0,
+      "trajectory_diverged": false,
+      "n_body_diverged": 14,
+      "first_divergent_index": 12,
+      "divergence_cause": "message 23 = apt-get update tool output re-executed in a fresh container (mirror sizes/timings differ); carried in history so requests 12-25 differ at msg 23. Tool-output nondeterminism, not a harness/config mismatch.",
+      "task_pass": true,
+      "wall_s_pi": 143.8
+    },
+    "fix_record": {
+      "dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/fix_record",
+      "exit_code": 0,
+      "requests": 18,
+      "tool_calls": 17,
+      "codemode_offered": true,
+      "codemode_calls": 0,
+      "task_pass": true,
+      "providers": [
+        "Cerebras"
+      ],
+      "pin_ok": true,
+      "cost_usd": 0.091534
+    },
+    "fix_codemode_check": {
+      "dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/fix_codemode_check",
+      "prompt": "instructed to use codemode (check prompt, verifier skipped)",
+      "codemode_calls": 1,
+      "nested_tool": "bash",
+      "nested_output": "x86_64 / Ubuntu 24.04.3 LTS / /app (task container; host is arm64 macOS)",
+      "dexec_log": "/Users/tung491/orca/projects/fast_harness/experiments/runs/or_check/fix_codemode_check/dexec.jsonl",
+      "providers": [
+        "Cerebras"
+      ],
+      "cost_usd": 0.001224
+    }
+  },
+  "cost": {
+    "usage_sum_usd": 0.212728,
+    "credit_delta_usd": 0.211504,
+    "credit_before": 9.929366846,
+    "credit_after": 9.717862746
+  },
+  "secret_scan": "clean in all 5 run dirs (both keys)",
+  "leftovers_after": "none",
+  "caveats": [
+    "In the real fix-arm task run the model did not call codemode (0/17 tool calls); codemode routing shown only with an instructed check prompt.",
+    "Body divergence in replay is expected from re-executed network-dependent tool output; trajectory (request count) matched.",
+    "Driver credit-guard tested with floor 100 (stopped before any run); output moved to results/or_check/driver_guard_test/.",
+    "record_all/replay_all not run end to end (only syntax + guard path)."
+  ],
+  "changed_files": [
+    "/Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh",
+    "/Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh",
+    "/Users/tung491/orca/projects/fast_harness/experiments/tb2/replay_all.sh",
+    "/Users/tung491/orca/projects/fast_harness/experiments/tb2/docker-tools-ext.ts",
+    "/Users/tung491/orca/projects/fast_harness/experiments/tb2/or_credit.mjs",
+    "/Users/tung491/orca/projects/fast_harness/experiments/proxy/proxy.mjs"
+  ],
+  "backups": "*.pre_openrouter next to each changed file",
+  "metrics": {
+    "pin_enforced": true,
+    "baseline_smoke_ok": true,
+    "fix_smoke_ok": true,
+    "codemode_called": true,
+    "replay_divergences": 14,
+    "smoke_cost_usd": 0.211504,
+    "credit_usd_remaining": 9.7179
+  }
+}

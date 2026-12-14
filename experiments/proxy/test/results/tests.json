@@ -1,0 +1,208 @@
+{
+  "started_utc": "2026-12-02T00:57:06.713Z",
+  "node": "v26.3.0",
+  "tests": {
+    "T1_pacing": {
+      "speeds": {
+        "30": {
+          "reps": [
+            {
+              "gen_ms": 33341.48,
+              "target_ms": 33333.333333333336,
+              "err_pct": 0.024,
+              "ttft_ms": 204.11,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 33334.38,
+              "target_ms": 33333.333333333336,
+              "err_pct": 0.003,
+              "ttft_ms": 205.17,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 33332.14,
+              "target_ms": 33333.333333333336,
+              "err_pct": 0.004,
+              "ttft_ms": 204.76,
+              "byte_identical": true
+            }
+          ],
+          "err_pct_max": 0.024,
+          "all_byte_identical": true,
+          "n_diverged_last_rep": 0
+        },
+        "100": {
+          "reps": [
+            {
+              "gen_ms": 9999.71,
+              "target_ms": 10000,
+              "err_pct": 0.003,
+              "ttft_ms": 204.59,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 10001.41,
+              "target_ms": 10000,
+              "err_pct": 0.014,
+              "ttft_ms": 204.9,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 9998.82,
+              "target_ms": 10000,
+              "err_pct": 0.012,
+              "ttft_ms": 204.33,
+              "byte_identical": true
+            }
+          ],
+          "err_pct_max": 0.014,
+          "all_byte_identical": true,
+          "n_diverged_last_rep": 0
+        },
+        "300": {
+          "reps": [
+            {
+              "gen_ms": 3327.29,
+              "target_ms": 3333.3333333333335,
+              "err_pct": 0.181,
+              "ttft_ms": 208,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 3332.09,
+              "target_ms": 3333.3333333333335,
+              "err_pct": 0.037,
+              "ttft_ms": 206.86,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 3342.12,
+              "target_ms": 3333.3333333333335,
+              "err_pct": 0.264,
+              "ttft_ms": 203.5,
+              "byte_identical": true
+            }
+          ],
+          "err_pct_max": 0.264,
+          "all_byte_identical": true,
+          "n_diverged_last_rep": 0
+        },
+        "1000": {
+          "reps": [
+            {
+              "gen_ms": 993.89,
+              "target_ms": 1000,
+              "err_pct": 0.611,
+              "ttft_ms": 210.13,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 1004.24,
+              "target_ms": 1000,
+              "err_pct": 0.424,
+              "ttft_ms": 203.83,
+              "byte_identical": true
+            },
+            {
+              "gen_ms": 998.9,
+              "target_ms": 1000,
+              "err_pct": 0.11,
+              "ttft_ms": 205.03,
+              "byte_identical": true
+            }
+          ],
+          "err_pct_max": 0.611,
+          "all_byte_identical": true,
+          "n_diverged_last_rep": 0
+        }
+      },
+      "ttft_ms_cfg": 200,
+      "reps": 3,
+      "pacing_err_pct_max": 0.611,
+      "pass": true
+    },
+    "T2_divergence": {
+      "summary": {
+        "rec_dir": "/Users/tung491/orca/projects/fast_harness/experiments/proxy/test/work/rec_synthetic",
+        "tps": 1000,
+        "ttft": "0",
+        "token_weight": "chars",
+        "n_requests": 2,
+        "n_diverged": 2,
+        "diverged": true,
+        "first_divergent_index": 1,
+        "n_exhausted": 1,
+        "n_recorded": 1,
+        "updated_utc": "2026-12-02T00:59:34.025Z"
+      },
+      "first_log": {
+        "mode": "replay",
+        "n": 1,
+        "ts_utc": "2026-12-02T00:59:33.007Z",
+        "tps": 1000,
+        "req_sha256": "684927e671d67e3ada30f67d1ee18360b74310066a5a93b77b8507b7878cbb78",
+        "rec_req_sha256": "34c37718dd0bd3d15b2c3655674ea3c2ca351f74f35b99ba601557e075de4854",
+        "diverged": true,
+        "divergence": {
+          "msg_index": 0,
+          "n_msgs_replay": 1,
+          "n_msgs_rec": 1
+        },
+        "recorded_tokens": 1000,
+        "n_token_events": 1000,
+        "ttft_target_ms": 0,
+        "ttft_served_ms": 2.828,
+        "gen_target_ms": 1000,
+        "gen_served_ms": 998.816,
+        "served_tps": 1001.18,
+        "max_late_ms": 7.787,
+        "resp_sha256": "e6fc17e0506530ba33f15a338df2e0d54cf4ff07e5c01d14c0888a39f8bea0a9"
+      },
+      "r1_status": 200,
+      "r2_status": 500,
+      "pass": true
+    },
+    "T3_record": {
+      "byte_identical": [
+        true,
+        true
+      ],
+      "direct_median_wall_ms": 187.2,
+      "via_proxy_wall_ms": 217.84,
+      "wall_delta_ms": 30.64,
+      "added_latency_logged": [
+        {
+          "dispatch": 8.803,
+          "first_byte_forward": 0.218,
+          "total_write_ms": 1.424,
+          "end_forward": 0.307,
+          "ttft_path": 9.021
+        },
+        {
+          "dispatch": 1.186,
+          "first_byte_forward": 0.107,
+          "total_write_ms": 0.807,
+          "end_forward": 0.082,
+          "ttft_path": 1.292
+        }
+      ],
+      "recorded_ttft_ms": [
+        97.455,
+        85.142
+      ],
+      "header_or_secret_in_recording": false,
+      "pass": true
+    },
+    "T3b_replay_of_recording": {
+      "byte_identical": [
+        true,
+        true
+      ],
+      "n_diverged": 0,
+      "pass": true
+    }
+  },
+  "finished_utc": "2026-12-02T00:59:35.945Z",
+  "tests_pass": true
+}

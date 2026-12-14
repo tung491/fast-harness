@@ -1,0 +1,413 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/proposals/}{../figures/}}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{1.5pt plus 1pt minus 1pt}
+
+\begin{document}
+
+\title{Fast-Harness: Designing, Implementing, and Verifying a Low-Latency Coding Agent for High-Speed Inference}
+
+\author{\IEEEauthorblockN{Tung Son Do}
+\IEEEauthorblockA{Student ID 2026110040 $\cdot$ Term Project (Track A: AI Agent Development), Topics in CSE V}}
+
+\maketitle
+
+\begin{abstract}
+Coding agents built on human-centric command-line interfaces (CLIs) and operating systems inherit severe latency and token overhead. At 30--50~tok/s, decoding latency hid this tax; however, across 300 Terminal-Bench~2.0 (TB2) sweeps, generation drops from 87.2\% of the median turn at 30~tok/s to 10.8\% at native Cerebras speed ($\sim$1,750~tok/s), leaving 89.2\% outside generation. To resolve this inversion without changing model weights, we design, implement, and verify Fast-Harness, a modular low-latency coding agent structured around explicit roles, persistent remote procedure call (RPC) tools, four-tier memory, and safe execution planning over unmodified pi~1.7.0. Paired with an offline mock provider and a four-layer verification suite enabling zero-API-cost testing, evaluating 167 new live TB2 runs (227 total live runs), two counterfactual simulations, and local microbenchmarks reveals a sharp split. Model-transparent upgrades---warm container daemons and RAM indexes (P3), handle-backed compaction (P7), undo-after checkpoints (P5), and colocated links (P6)---cut median tool duration 3.1$\times$, API spend 38\%, approval stalls 1.27$\times$--6.41$\times$, and 1,000~tok/s wall time 1.59$\times$ without harming pass rates. Conversely, model-facing changes (P1 forced scripting, P2 async jobs, P4 speculation, and Combined) reach 1.66$\times$ Hodges--Lehmann speedup and curb timeouts, yet degrade accuracy ($p=0.0312$ for P1) or inflate polling cost without co-training. Synthesizing these results, we specify an agent-native stack (1.8$\times$--4.3$\times$ faster local RPC, 93.1\% search-byte reduction) anchored by a Tri-Property Sandbox unifying rollback (0.66--58.9~ms), isolation, and $K$-way branching (0~KiB APFS CoW delta). Source code and verification scripts are available at \url{https://github.com/tung491/fast-harness}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI coding agents, agent architecture, fast inference, verification, sandbox branching, rollback, Terminal-Bench
+\end{IEEEkeywords}
+
+\section{Introduction and Problem Definition}
+\label{sec:intro}
+Autonomous software engineering agents rely on an Agent-Computer Interface (ACI) to inspect codebases, run compilers, edit files, and verify fixes~\cite{yang2024sweagent}. First-generation ACIs prioritized accuracy at 30--50~tok/s where autoregressive decoding dominated turn time~\cite{yang2024sweagent}. When fast inference serving 1,000--2,000+~tok/s becomes standard~\cite{openai2025gptoss}, Amdahl's law~\cite{ali2026inferencecompute} inverts this cost structure: generation ceases to dominate, and the surrounding operating system (OS), software tools, and CLI ergonomics sit directly on the critical path~\cite{zhu2026tracelab,yuan2026agentic,chang2026agentsys}. Spawning fresh processes per shell command~\cite{baumann2019fork}, formatting ANSI prose, blocking for interactive confirmation, mutating one linear directory tree in place, and re-serializing full transcripts over stateless wide-area links all become dominant bottlenecks.
+
+Our baseline profiling of unmodified pi~1.7.0~\cite{zechner2026pi} driving gpt-oss-120b (pinned to Cerebras FP16 via OpenRouter~\cite{openrouter2026routing}) across 10 frozen Terminal-Bench~2.0 (TB2) tasks~\cite{merrill2026terminalbench} quantifies this problem precisely. Under open-loop paced replay and live native execution ($\sim$1,750~tok/s pooled), generation drops from 87.2\% of the median turn at 30~tok/s (only 12.8\% non-generation) to 67.2\% at 100~tok/s and 40.6\% at 300~tok/s, falling to 17.0\% at 1,000~tok/s (83.0\% non-generation) and 10.8\% at native speed (89.2\% non-generation across 783 non-rate-limited turns: 58.9\% TTFT+round-trip, 23.0\% tool execution, and 0.3\% residual overhead). Excluding five timed-out runs, pooled non-timed-out native time splits into 7.5\% generation, 28.0\% TTFT+round-trip, and 64.3\% tool execution. Moreover, simply adding an optional multi-tool scripting interface (passive Fix) fails to resolve this problem, yielding only 12 batch calls across 30 runs and a 1.025$\times$ [0.836, 1.360] Hodges--Lehmann (HL) speedup.
+
+\begin{table*}[t]
+\centering
+\caption{Human-centric stack assumptions, agent taxes, evaluated fixes, and replacements.}
+\label{tab:human_tax}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Human Assumption} & \textbf{Why Humans Need It} & \textbf{Measured Fast-Agent Tax} & \textbf{Evaluated Fix} & \textbf{Agent-Native Replacement} \\
+\midrule
+1. Process-per-command POSIX shell & Interactive composition and shell isolation~\cite{baumann2019fork} & 908 cold \texttt{docker exec} forks; 194~ms med tool call (23.0\% turn; 64.3\% pooled no-TO) & P3 (Warm Daemon + Index); P4 (Speculate) & Persistent capability runtime + RAM AST/file index over binary/NDJSON RPC \\
+2. Verbose ANSI, prose, and full dumps & Visual scanning, colors, line numbers, prose logs & 112 verbose bursts bloated prefills (721.5 $\to$ 534.0 tok/req compacted); 93.1\% search byte tax & P7 (Compact + Handles); Local Bench B & Compact typed schemas, machine error codes, handle-addressed slices, zero ANSI \\
+3. Blocking loops and Ask-Before prompts & Human reads one output before approving next & 1.27$\times$--6.41$\times$ native stall ($d=1$--$15$~s) over 221/753 mutating calls; 5/30 timeouts & P1 (Forced CM); P2 (Non-Block); P5 (Undo-After) & Event-driven completion interrupts (no polling) + Undo-After transactions \\
+4. Linear, mutable, single-timeline FS & Humans hold one working tree and edit serially & 744.7~ms \texttt{docker commit} blocks step safety; zero cheap branching & P5 (\texttt{cp -al}); Local Bench A & Kernel CoW / NS Tri-Property Sandbox (\texttt{snap}, \texttt{fork(K)}, \texttt{rollback}, \texttt{commit}) \\
+5. Stateless full-history WAN JSON & Debuggable HTTP text; stateless REST & 58.9\% med TTFT+RTT share (476~ms med); full JSON re-prefill every turn & P6 (Keep-Alive + Coloc + Delta-KV) & Colocated persistent links with stateful prefix/delta-append KV transport \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:human_tax} maps these five human-centric assumptions onto their measured latency and token taxes: 1) fork-per-command shells turn 50~$\mu$s lookups into 194~ms container teardown~\cite{baumann2019fork}; 2) ANSI and prose streams bloat prefill (38,797~bytes for one 250-file listing); 3) synchronous Ask-Before loops cause active timeouts (5/30 baseline runs) and 1.27$\times$--6.41$\times$ approval delays; 4) single-timeline filesystems force 744.7~ms container commits and block $K$-way exploration; and 5) stateless wide-area JSON keeps median TTFT+RTT at 476~ms (58.9\% of native turns). Addressing these taxes, our work targets four objectives: 1) quantifying turn-time inversion from 30--50 to 1,000--1,750~tok/s and why optional scripting fails; 2) designing Fast-Harness with explicit roles, persistent tools, tiered memory, and safe planning across P1--P7; 3) verifying software correctness, telemetry invariants, and reliability with a zero-API-cost path; and 4) specifying an agent-native substrate and Tri-Property Sandbox.
+
+Accordingly, we make four contributions. 1) We formalize the human-centric tax problem across 300 speed-sweep runs and 167 live optimization runs (227 total live runs). 2) We design and implement Fast-Harness over unmodified pi~1.7.0 around explicit roles, warm RPC and handle-addressed tools, four-tier memory, and Tier-1 versus Tier-2 planning. 3) We build a four-layer verification suite covering unit tests, Docker and keep-alive integration tests, a zero-cost seven-arm mock runner, and exact four-bucket closure, separating clean infra wins (P3, P5, P6, P7) from unaligned regressions (P1, P2, Combined). 4) We verify an agent-native RPC stack and Tri-Property Sandbox delivering 1.8$\times$--4.3$\times$ local RPC speedups, 93.1\% search-byte reduction, 0.66--58.9~ms rollback, and 0~KiB APFS copy-on-write (CoW) delta across $K=16$ branches.
+
+\section{Agent Architecture Design}
+\label{sec:design}
+Rather than modifying model weights or wrapping human shell commands in fragile prompt engineering, Fast-Harness treats the coding agent as a layered software system. Fig.~\ref{fig:arch} contrasts the legacy human-centric stack against our four-layer agent-native architecture, which separates model orchestration, structured tool transport, tiered memory, and sandboxed state management. To make each design choice explicit, Table~\ref{tab:agent_design} maps every implemented component onto the four core agent pillars: roles, tools, memory, and planning.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_agent_native_arch.pdf}
+\caption{Legacy human-centric stack versus four-layer agent-native software architecture.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Mapping of Fast-Harness components onto core agent design pillars.}
+\label{tab:agent_design}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Pillar} & \textbf{Baseline / Passive Fix} & \textbf{Tier-1 Infra (P3, P5, P6, P7)} & \textbf{Tier-2 Model-Facing (P1, P2, P4)} & \textbf{Tri-Property Sandbox} \\
+\midrule
+\textbf{Roles} & Single orchestrator + cold \texttt{docker exec} per call & Persistent daemon worker (P3/P6), output gatekeeper (P7), keep-alive proxy (P6) & Batch-script executor (P1), async job coordinator (P2), streaming speculator (P4) & Isolated branch executor and atomic transaction arbiter \\
+\textbf{Tools} & \texttt{read}, \texttt{write}, \texttt{edit}, \texttt{bash}; optional \texttt{codemode} & Warm RPC wrappers, \texttt{warm\_search} (P3), \texttt{read\_output} (P7) & Forced \texttt{codemode} (P1), \texttt{bash\_start}/\texttt{status}/\texttt{wait}/\texttt{kill} (P2), speculative read hooks (P4) & Six minimal primitives: \texttt{snap}, \texttt{fork}, \texttt{exec}, \texttt{diff}, \texttt{rollback}, \texttt{commit} \\
+\textbf{Memory} & Linear conversation context + volatile shell state & RAM file cache + 5k-file index + persistent shell (P3); handle store (P7); CoW/hardlink snapshots (P5); KV prefix link (P6) & 32-entry / 256~KiB prefetch LRU cache (P4); detached job ring buffer up to 64~KiB (P2) & Immutable CoW root snapshot + isolated dirty branch deltas \\
+\textbf{Planning} & Reactive one-step tool loop; optional batching & Undo-After transactional safety replacing Ask-Before prompts (P5); compact error preservation (P7) & Mandatory single-turn script planning (P1); async completion steering (P2); streaming dispatch (P4) & $K$-way parallel branch-and-verify with deterministic rollback \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Agent Roles and Control Loop}
+To preserve comparability across experimental arms, Fast-Harness coordinates six software roles through pi~1.7.0's eight lifecycle events (turn\_start, turn\_end, before\_provider\_request, after\_provider\_response, message\_start, message\_end, tool\_execution\_start, tool\_execution\_end). 1) The Orchestrator Role runs in unmodified pi~1.7.0 to manage prompt state, LLM streaming, tool schemas, and turns. 2) The Persistent Execution Worker Role (P3, P6) replaces cold forks with a long-lived in-container Python daemon speaking newline-delimited JSON-RPC (NDJSON-RPC) over stdin/stdout, with POSIX shell fallback. 3) The Async and Speculative Coordinator Role (P2, P4) detaches commands exceeding 3,000~ms and pre-launches safe read-only calls from streaming argument deltas. 4) The Output Gatekeeper Role (P7) compacts oversized tool outputs while retaining diagnostic signals and raw handles. 5) The Transport and Replay Proxy Role (P6) pins OpenRouter routing, reuses keep-alive TLS sockets, and runs deterministic record-and-paced-replay. 6) The Sandbox Arbiter Role manages snapshots, $K$-way branches, and rollback.
+
+\subsection{Tool Design}
+To eliminate the 194~ms container teardown tax without rewriting task prompts, Fast-Harness preserves the standard four-tool agent contract (read, write, edit, bash) while upgrading their underlying transport and adding specialized agent-native tools. Specifically, under P3 and Combined, file and shell tools route through the persistent JSON-RPC daemon rather than spawning cold docker exec processes, while bash commands execute in a stateful persistent shell with standard input redirected from null to prevent interactive hangs. Alongside these core tools, P3 registers warm\_search, which queries an in-memory workspace text index directly without spawning grep or ripgrep subprocesses. Under P7, the agent exposes read\_output, allowing on-demand line-ranged or regex-filtered inspection of truncated outputs via opaque handles. Under P2, commands exceeding 3,000~ms automatically detach and return a job identifier managed via four explicit tools: bash\_start, bash\_status, bash\_wait, and bash\_kill. Under P1, the tool surface collapses to mandatory codemode execution, bundling reads, edits, and shell commands into a single JavaScript program per turn.
+
+For safe autonomous execution without human approval stalls, the Tri-Property Sandbox collapses rollback, isolation, and parallel branching onto six minimal RPC primitives: s = snap(ws) creating an immutable CoW root reference, [b0..bk-1] = fork(s, K) creating $K$ isolated writable CoW views, exec(b\_i, act) executing inside a namespace, seccomp, and cgroup jail, d = diff(b\_i, s) returning compact dirty-file deltas, rollback(b\_i, s) dropping dirty extents to reset a branch, and commit(b\_win) atomically promoting one winning branch while reclaiming its siblings. Analytically, for a repository of size $W$ bytes across $F$ files and dirty write volume $\Delta \ll W$ per branch, naive duplication scales linearly in both time and storage and can be expressed as
+\begin{equation}
+T_{\text{naive}}(K) = O(K \cdot W / B_{\text{io}}), \qquad S_{\text{naive}}(K) = K \cdot W,
+\end{equation}
+whereas a kernel CoW or overlay substrate decouples branch state from $W$ and is given by
+\begin{equation}
+T_{\text{cow}}(K) = O\big(K \cdot T_{\text{meta}}(F) + \Delta / B_{\text{io}}\big),\;\;
+S_{\text{cow}}(K) = \sum_{i=0}^{K-1} \Delta_i.
+\end{equation}
+
+Table~\ref{tab:substrates} compares seven candidate sandbox substrates across these three properties. POSIX hardlinks achieve zero data duplication and sub-millisecond single-file rollback, yet lack kernel write-isolation because any legacy binary performing an in-place write without unlinking corrupts the parent snapshot. Conversely, container commit checkpoints isolate well at 744.7~ms per step. True filesystem CoW (APFS clonefile, Btrfs/ZFS snapshots, or Linux OverlayFS upperdirs) paired with namespace and seccomp confinement~\cite{wang2026sandlock} provides lightweight workspace isolation, while userspace kernel forking~\cite{young2019gvisor,guo2026ttc} and microVM/CRIU snapshots~\cite{agache2020firecracker,ustiugov2021reap,dong2026deltabox} extend branching to live in-memory process state.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of sandbox substrates across rollback, isolation, and branching.}
+\label{tab:substrates}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.06}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{Substrate} & \textbf{Rollback Mechanism} & \textbf{Isolation Boundary} & \textbf{$K$-Way Branching} & \textbf{Disk Delta} & \textbf{Trade-off} \\
+\midrule
+Full Copy (\texttt{cp -R}) & Re-copy tree (104~ms) & Dir-only unless jailed & $O(K \cdot W)$ bytes/time & $K \cdot W$ (+203~MiB) & Prohibitive I/O and disk \\
+Hardlinks (\texttt{cp -al}/\texttt{os.link}) & Unlink+relink (0.66~ms) & Weak (shared inodes) & $O(K \cdot F)$ inodes & $\Delta$ only (0~B base) & Unsafe for in-place writes \\
+APFS CoW (\texttt{cp -cR}) / Btrfs & CoW tree/clone (58~ms) & Strong data CoW + ctr & $O(K \cdot F)$ or $O(1)$ subvol & 0~KiB base data & Metadata scan unless subvol \\
+Linux OverlayFS + NS & Drop/clear upperdir & Mount/PID/Net NS + seccomp & $O(1)$ mount per branch & $\Delta$ dirty files & Needs mount NS / FUSE \\
+Unpriv.\ Seccomp CoW~\cite{wang2026sandlock} & Abort userspace CoW map & Seccomp-unotify / Landlock & Virtualized CoW views & $\Delta$ only & Syscall interposition cost \\
+Userspace Kernel Fork~\cite{young2019gvisor,guo2026ttc} & Live process + FS restore & gVisor Sentry + net NS & CoW memory + rootfs & Dirty pages + $\Delta$ & Syscall emulation tax \\
+MicroVM / CRIU~\cite{agache2020firecracker,ustiugov2021reap,dong2026deltabox} & Snapshot / DeltaCR restore & KVM hardware boundary & CoW memory + Overlay & Dirty pages + $\Delta$ & Highest base footprint \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Memory Architecture}
+Fast-Harness organizes agent state across four explicit memory tiers so that high-frequency file reads, workspace searches, and long outputs neither waste prefill tokens nor stall on disk I/O. First, at the Working Context and Handle-Backed Output Tier (P7), outputs exceeding 2,400~characters or 45~lines are compacted into a structured summary containing 15 head lines, 15 tail lines, and up to 10 matched diagnostic lines matching error, traceback, assertion, or failure patterns. The full raw output is retained in an in-memory map (and optional session log directory) keyed by a sequential handle, preventing quadratic prefill growth while preserving exact lossless retrieval via read\_output.
+
+Second, at the Persistent Workspace State Tier (P3), the in-container daemon maintains an mtime- and size-validated file content cache (capped at 2~MiB per file) alongside an in-memory search index covering up to 5,000 workspace files (50~MiB cap, skipping build and dependency directories) and persistent shell working directory and environment state. Whenever write, edit, or a mutating bash command runs, the daemon invalidates or updates the affected cache and index entries to preserve coherence.
+
+Third, at the Speculative Prefetch Tier (P4), the coordinator maintains a 32-entry, 256~KiB least-recently-used (LRU) prefetch cache populated asynchronously by extracting up to five file paths from grep, find, or ls results, and invalidates entries upon mutating file edits. For long-running commands (P2), detached job output is buffered up to 64~KiB per job for incremental tail inspection. Fourth, at the Snapshot and Transport State Tier (P5, P6), hardlink or CoW workspace snapshots provide zero-copy temporal memory across mutating actions, while colocated persistent connections and delta-append KV transport avoid re-prefilling unchanged conversation prefixes across turns.
+
+\subsection{Planning and Execution Approach}
+Our agent framework implements and evaluates five distinct planning and execution policies spanning reactive, batched, asynchronous, speculative, and transactional strategies. 1) Single-Step Reactive Planning (Baseline) issues one tool call per model turn and waits synchronously for completion before planning the next step. 2) Programmatic Batch Planning (passive Fix and P1) allows or mandates bundling multi-step inspection, conditional logic, and edits inside a single JavaScript program per turn~\cite{wang2024codeact,kim2024llmcompiler,cloudflare2026codemode}. 3) Non-Blocking Asynchronous Planning (P2) auto-detaches slow builds after 3,000~ms and injects completion steering events so the agent can execute parallel checks while background jobs finish~\cite{sui2026paste}. 4) Speculative Streaming Dispatch (P4) parses partial tool-call arguments during token generation to pre-execute safe read-only commands before the message finishes streaming~\cite{nichols2025spectool,yu2026tomasullm,chen2026aospec}. 5) Undo-After Transactional and Parallel Branch Planning (P5 and Tri-Property Sandbox) replaces blocking Ask-Before approvals with instant pre-mutation snapshots and supports $K$-way parallel hypothesis execution, committing only branches that pass deterministic tests.
+
+Echoing SWE-agent's finding that mismatched interfaces reduce solve rates from 18.0\% to 12.0\%~\cite{yang2024sweagent}, our design separates two deployment tiers. Tier~1 (model-transparent) encompasses warm workers and indexes (P3), handle-backed compaction preserving diagnostic lines (P7), CoW or hardlink undo-after sandboxes (P5), and colocated delta-KV links (P6), cutting forks (3.1$\times$), spend (38\%), approval delays (up to 6.4$\times$), and TTFT+RTT (1.59$\times$--1.71$\times$) with zero grammar risk. Tier~2 (model-co-designed) encompasses mandatory scripting (P1), interrupt-driven non-blocking execution without polling (P2), and speculation (P4), reaching 1.3$\times$--1.7$\times$ speedups while requiring post-training alignment~\cite{wang2024codeact,chen2026aospec,yu2026tomasullm} and uncompacted error traces. Notably, pairing Tier-2 batching with $K$-way sandbox branching neutralizes P1's pass drop ($p=0.0312$) by forking $K$ isolated branches, running deterministic tests concurrently, and rolling back failures at sub-millisecond cost.
+
+\section{System Implementation and Reproducibility}
+\label{sec:impl}
+Fast-Harness is implemented as a modular TypeScript and Python extension suite over unmodified pi~1.7.0 (Node~v26.3.0, Python~3), loaded dynamically via jiti without patching upstream binaries. Live tasks run in isolated linux/amd64 Docker containers inside a macOS arm64 Colima VM (4~CPUs, 8~GB RAM), routing tool calls over cold docker exec or persistent container\_daemon.py streams. Run scripts strip host skills, context files, prompt templates, and MCP servers, inject API keys solely from a git-ignored environment file inside the agent subshell, redact logs, and verify zero secret leaks.
+
+Because external compute and API budgets can constrain course evaluation, Fast-Harness provides a complete zero-API-cost verification path alongside live runs. Specifically, mock\_provider.mjs serves a local streaming SSE endpoint, while proxy.mjs runs record, replay, and keep-alive modes to re-execute recorded tool trajectories deterministically without external inference calls; additionally, bench\_agent\_native\_sandbox.py, sim\_p5\_undo.py, and sim\_p6\_protocol.py run offline on the host workstation. The full codebase, test suites, README reproduction instructions, and five-minute demonstration script are publicly hosted at \url{https://github.com/tung491/fast-harness}.
+
+\section{Verification Methodology and Experimental Protocol}
+\label{sec:method}
+We structure verification across four layers: offline unit and integration tests, runtime telemetry invariants, instrumented live benchmark runs, and local microbenchmarks.
+
+\subsection{Multi-Layer Software Verification}
+At the unit level, test\_buckets.py verifies six synthetic trace invariants covering exact bucket attribution, non-negativity and sum equality, concurrent tool intervals, zero-token turns, HTTP~429 classification, and overlap priority (6/6 passing in 0.000~s). Similarly, test\_optimizations.py passes 2/2 integration suites in 0.942~s: the first exercises container\_daemon.py over NDJSON-RPC pipes (ping indexing, cache hit/miss, warm\_search, write invalidation, persistent shell state, and null stdin), while the second loads all 11 TypeScript extensions via jiti and verifies compaction handles, read\_output queries, read-only bash filtering, partial JSON path parsing, and 5-hit prefetch extraction. At the protocol level, test\_proxy\_keepalive.mjs verifies socket reuse against mock\_provider.mjs (r1\_reused=false, r2\_reused=true, r3\_reused=true). Additionally, test\_container\_daemon.mjs validates live Docker attachment, and run\_mock\_smoke.mjs exercises all seven optimization arms end-to-end against Docker containers at zero API cost.
+
+\subsection{Runtime Invariants and Telemetry Closure}
+To verify that timing instrumentation introduces no accounting drift during live runs, every turn $[t_{\text{turn\_start}}, t_{\text{turn\_end}}]$ partitions additively into four non-overlapping buckets: 1) generation (first to last streamed token), 2) TTFT+round-trip (before\_provider\_request to first token plus trailing message overhead, unseparated from provider prefill), 3) tool execution (union of tool\_execution\_start..end intervals so concurrent calls are not double-counted), and 4) harness overhead (residual wall-clock time outside the first three buckets, keeping HTTP~429 rate-limit waits separate: 120.4~s across two 429s in baseline native, 0~s in fix). Fig.~\ref{fig:turn_timeline} illustrates this per-turn decomposition for a live native baseline recording on sanitize-git-repo, where TTFT+round-trip and tool execution dominate nearly every turn. Exact additive closure held in 300/300 baseline and fix runs and 166/167 optimization runs (one P6 run hit the 1,800~s timeout mid-turn~13, with all 12 finished turns closing at 0.0~ms error). In addition, every live run's SSE provider field is audited to confirm Cerebras-only execution (60/60 baseline/fix runs and 167/167 optimization runs), and post-run secret scans confirm zero credential leakage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\columnwidth]{turn_timeline.pdf}
+\caption{Per-turn four-bucket timeline for a live native baseline run.}
+\label{fig:turn_timeline}
+\end{figure}
+
+\subsection{Benchmark, Replay, and Statistical Protocol}
+Live requests target openai/gpt-oss-120b~\cite{openai2025gptoss} through proxy.mjs and OpenRouter~\cite{openrouter2026routing} pinned strictly to cerebras/fp16 with fallback routing disabled, keeping skills lists disabled and tool\_search excluded across all arms. We select 10 of 44 eligible TB2 tasks~\cite{merrill2026terminalbench} (commit 2fd12b88aafd; non-hard, no GPU, $\le$4~CPU, $\le$4~GB RAM, $\le$500~MB image) by frozen seeded SHA-256 rank, preserving each task's native active timeout: 600~s (modernize-scientific-stack), 900~s (db-wal-recovery, extract-elf, pypi-server, prove-plus-comm, sanitize-git-repo, sqlite-db-truncate, sqlite-with-gcov), 1,200~s (large-scale-text-editing), and 1,800~s (mailman).
+
+Because Cerebras serves at a single native rate ($\sim$1,750~tok/s baseline, 1,714~tok/s fix pooled), we vary decode speed via open-loop record-and-paced-replay. Each of the 30 baseline and 30 fix recordings (10 tasks $\times$ 3 repeats) is recorded live once at native speed, then replayed at 30, 100, 300, and 1,000~tok/s while re-executing every tool call in a fresh container and replaying recorded per-request TTFT (300 total runs; one 1,000~tok/s fix run on mailman rep2 was excluded because the benchmark verifier timed out after pi finished 73 turns, leaving 29 paired runs at 1,000~tok/s). Pacing error stayed within 0.80\% (baseline) and 3.46\% (fix). We report both median per-turn share with interquartile range (IQR) over non-rate-limited turns ($n=783$ baseline turns) and pooled time share (summed bucket seconds over summed turn seconds). For arm comparisons, we pair runs by task $\times$ repeat and report Hodges--Lehmann (HL) differences and paired HL speedups (Baseline / Arm) with exact Wilcoxon 95\% confidence intervals (CIs) and $p$-values, plus exact McNemar pass tests.
+
+In the optimization study, a \$20.00 OpenRouter wallet cap (\$19.82 spent) halted four live arms before reaching 30 runs: Combined ($n=25$), P2 ($n=21$), P6 ($n=18$), and P4 ($n=13$), while Baseline, Fix, P1, P3, and P7 reached full 30/30. Because repeats ran in rep1, rep2, rep3 order across all 10 tasks, every arm retains a complete, balanced 10-task rep1 cohort ($n=10$), which we report alongside all-pair and non-timed-out (No-TO) subsets. For P5 (Undo-After Approvals), we benchmark hardlink snapshots (cp -al) versus docker commit inside a live TB2 container and sweep approval delays $d \in \{1..15\}$~s across $n=25$ non-TO baseline runs over 30--1,750~tok/s. For P6 (Keep-Alive + Colocation), we combine live socket reuse with 24 real 1,000~tok/s colocation replays ($n=8$ non-TO rep1 tasks, recorded $\sim$540~ms down to 50~ms TTFT) and $n=25$ delta-append modeling. For local systems verification (Benchmarks~A and B), we evaluate 30-trial RPC versus CLI latency and 5-trial $K$-way sandbox branching ($K \in \{1, 2, 4, 8, 16\}$) on a synthetic 250-file coding repository (25 packages, 12.35~MiB logical / 12.70~MiB physical) on host macOS-27.0.1 arm64 APFS.
+
+\section{Empirical Evaluation and Verification Results}
+\label{sec:eval}
+
+\subsection{Bottleneck Inversion and Passive-Fix Falsification}
+Fig.~\ref{fig:bucket_share}, Fig.~\ref{fig:time_breakdown}, and Table~\ref{tab:latency_quantiles} detail how fast decoding exposes the non-generation stack. Fig.~\ref{fig:bucket_share} plots median per-turn bucket shares with p25--p75 bands across 783 non-rate-limited baseline turns from 30 to $\sim$1,750~tok/s, while Fig.~\ref{fig:time_breakdown} compares pooled mean time per turn across Baseline and Fix, where five right-censored timed-out runs per arm dominate pooled tool time. At 30~tok/s, generation takes 87.2\% of the median turn (TTFT+RTT 7.5\%, tool execution 3.5\%, residual overhead 0.0\%; non-generation 12.8\%, IQR 7.1--22.3\%). As decode rises to 100, 300, 1,000, and native ($\sim$1,750)~tok/s, generation share plunges to 67.2\%, 40.6\%, 17.0\%, and 10.8\%, while non-generation share climbs to 32.8\% (20.2--49.1\%), 59.4\% (43.2--74.3\%), 83.0\% (71.7--90.5\%), and 89.2\% (80.1--95.2\%). Thus, non-generation time exceeds half of the median turn at $\ge 300$~tok/s and dominates decisively at 1,000+~tok/s.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.44\textwidth}
+\centering
+\includegraphics[width=\linewidth]{bucket_share_vs_speed.pdf}
+\caption{Median per-turn bucket share across decode speeds.}
+\label{fig:bucket_share}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\centering
+\includegraphics[width=\linewidth]{time_breakdown_stacked.pdf}
+\caption{Pooled mean time per turn across execution buckets.}
+\label{fig:time_breakdown}
+\end{minipage}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Per-turn and per-run latency quantiles across speed levels.}
+\label{tab:latency_quantiles}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.05}
+\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Per turn (s)} & \multicolumn{2}{c}{Per run (s)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Arm & Decode (tok/s) & p50 & p95 & p50 & p95 \\
+\midrule
+Baseline & 30 & 7.95 & 35.26 & 210.6 & 1190.5 \\
+ & 100 & 3.25 & 14.12 & 105.8 & 1064.9 \\
+ & 300 & 1.80 & 6.32 & 51.1 & 1065.0 \\
+ & 1000 & 1.17 & 5.13 & 32.0 & 1064.9 \\
+ & Native\textsuperscript{a} & 1.02 & 5.04 & 29.8 & 1065.1 \\
+\midrule
+Fix (passive) & 30 & 9.64 & 38.05 & 247.3 & 1197.0 \\
+ & 100 & 3.67 & 13.70 & 95.6 & 1065.0 \\
+ & 300 & 1.92 & 6.64 & 50.7 & 1065.0 \\
+ & 1000 & 1.17 & 4.67 & 35.7 & 1080.0 \\
+ & Native\textsuperscript{a} & 1.04 & 3.16 & 33.4 & 1064.9 \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\scriptsize\textsuperscript{a}Live native pooled decode speed: 1,750~tok/s (Baseline) and 1,714~tok/s (Fix). Per-run p95 reflects active timeout limits (right-censoring).
+\end{minipage}
+\end{table}
+
+Fitting our reduced form $T(s)=a/s+b$ of the Amdahl-style episode-latency model~\cite{ali2026inferencecompute} (where $a$ is token work and $b$ is speed-invariant non-generation time) places the median-turn crossover at 202.9~tok/s predicted versus 204.7~tok/s interpolated (191.7 vs.\ 193.6~tok/s without timed-out runs; 279.5 vs.\ 280.8~tok/s for Fix). Over all 30 baseline runs, pooled shares shift from 60.4\% generation, 3.7\% TTFT+RTT, and 35.9\% tool at 30~tok/s to 2.0\%, 7.4\%, and 90.5\% at native speed. However, the five timed-out baseline runs (db-wal-recovery $\times 3$, large-scale-text-editing rep1--2) hold 72.3\%, 77.2\%, and 78.1\% of baseline bucket time and 84.3\%, 84.5\%, and 84.4\% of baseline tool time at 300, 1,000, and native tok/s. Excluding those five censored runs, native pooled shares are 7.5\% generation, 28.0\% TTFT+RTT, and 64.3\% tool execution (pooled crossover 147.2~tok/s vs.\ 43.4~tok/s all-run).
+
+Evaluating passive Fix (optional codemode alongside standard CLI tools) triggers our falsifier cleanly: LLM requests rose from 780 to 790 ($+1.3\%$) and summed native TTFT+RTT moved only from 482.3~s to 476.4~s ($-1.2\%$). Uptake remained minimal, with only 12 codemode calls in 7/30 recordings (1.6\% of 765 top-level calls, 31 nested). Paired native HL wall difference was $-2.54$~s (95\% CI $[-20.19, +3.21]$~s, $p=0.477$), corresponding to a 1.025$\times$ [0.836, 1.360] HL speedup ($-3.46$~s, $p=0.360$ over $n=24$ non-TO pairs), and pass counts were 12/30 vs.\ 14/30 (McNemar $p=0.625$). Statistically, the ratio-scale 95\% CI $[0.836, 1.360]$ lies below every per-pair theoretical ceiling (1.65$\times$ whole-bucket, 1.57$\times$ uniform, 1.45$\times$ per-run geometric means; bootstrap Wilcoxon power 0.91 at the uniform ceiling), while leaving smaller gains near the lower-bound estimate ($\sim$1.08$\times$ per pair) unresolved. Consequently, models post-trained on human shells default back to single-command loops whenever optional programmatic tools sit beside legacy CLI tools.
+
+\subsection{Live Evaluation of Agent Subsystems}
+Table~\ref{tab:live_arms}, Table~\ref{tab:speedups}, Fig.~\ref{fig:buckets}, and Fig.~\ref{fig:speedups} summarize all nine live arms. Because every live arm's 95\% HL speedup CI crosses $1.0\times$, we interpret mechanisms jointly via latency distributions, timeout avoidance, bucket compression, token spend, and pass rate. As shown in Fig.~\ref{fig:buckets}, P3 and Combined compress median tool share (23.0\% to 5.7\% and 9.1\%), while P2 halves pooled non-timed-out tool share (64.3\% to 30.6\%). Fig.~\ref{fig:speedups} contrasts paired HL speedups across all valid pairs (where timeout avoidance drives P1 and Combined) against non-timed-out pairs (where P3 and P6 accelerate execution directly).
+
+\begin{table*}[t]
+\centering
+\caption{Live evaluation across baseline, passive fix, optimizations, and combined stack.}
+\label{tab:live_arms}
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{$n$ (TO)} & \textbf{Pass} & \textbf{Med / No-TO (s)} & \textbf{Tool} & \textbf{Tool\%} & \textbf{Reqs / \$} & \textbf{Primary Mechanism Diagnostic} \\
+\midrule
+Baseline & 30 (5) & 14/30 (46.7\%) & 29.8 / 25.9 & 194 ms & 23.0\% & 780 / \$3.26 & 908 execs, 476 ms med TTFT \\
+Fix (passive) & 30 (5) & 12/30 (40.0\%) & 33.4 / 25.6 & 179 ms & 20.5\% & 790 / \$2.80 & 12 batch calls (7/30 runs) \\
+P1: Forced Codemode & 30 (1) & 8/30 (26.7\%)$^{*}$ & 43.4 / 37.4 & 107 ms & 21.2\% & 956 / \$2.72 & 925 scripts (4,283 nested) \\
+P2: Non-Blocking Tools & 21 (0) & 9/21 (42.9\%) & 77.5 / 77.5 & 179 ms & 15.7\% & 1,052 / \$5.87 & 61 detached (4,589 s overlap) \\
+P3: Warm Daemon + Index & 30 (5) & 11/30 (36.7\%) & 27.6 / 20.2 & \textbf{62 ms} & \textbf{5.7\%} & 893 / \$3.53 & 30 execs, 107/226 hits, 54 search \\
+P4: Speculate + Prefetch & 13 (3) & 4/13 (30.8\%) & 33.2 / 19.8 & 165 ms & 18.2\% & 388 / \$1.17 & 142 spec hits (22.2 s overlap) \\
+P6: Keep-Alive + RPC & 18 (6) & 5/18 (27.8\%) & 29.0 / \textbf{18.1} & 139 ms & 18.0\% & 339 / \$0.73 & 321/340 (94.4\%) reuse, 483 ms TTFT \\
+P7: Compact + Handles & 30 (3) & 12/30 (40.0\%) & \textbf{27.5} / 26.6 & 180 ms & 19.5\% & 987 / \textbf{\$2.02} & 112 compactions (1.04M chars) \\
+Combined (All) & 25 (1) & 5/25 (20.0\%) & 55.1 / 54.1 & 78 ms & 9.1\% & 968 / \$3.11 & 935 scr., 83 det., 943/968 reuse \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+\begin{minipage}{\textwidth}
+\scriptsize\emph{Notes:} Live native Cerebras FP16 ($\sim$1,750~tok/s). TO = active timeouts; Med / No-TO = median wall time over all $n$ runs vs.\ non-timed-out subset; Tool = median tool call duration; Tool\% = median per-turn tool execution share ($^*$McNemar exact $p=0.0312$ vs.\ Baseline; all other arms $p \ge 0.0703$).
+\end{minipage}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Paired Hodges--Lehmann speedup across task subsets.}
+\label{tab:speedups}
+\setlength{\tabcolsep}{1.2pt}
+\renewcommand{\arraystretch}{1.04}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Arm} & \textbf{All/NT} & \textbf{All Pairs [95\% CI]} & \textbf{No-TO Pairs [95\% CI]} & \textbf{Rep.~1} \\
+\midrule
+Fix (passive) & 30/24 & 1.02$\times$ [0.84, 1.36] & 1.05$\times$ [0.82, 1.43] & 1.01$\times$ \\
+P1: Forced CM & 30/25 & 1.31$\times$ [0.67, 2.27] & 1.00$\times$ [0.48, 1.77] & 0.92$\times$ \\
+P2: Non-Block & 21/17 & 0.99$\times$ [0.69, 1.58] & 0.78$\times$ [0.50, 1.06] & 0.97$\times$ \\
+P3: Warm & 30/23 & 1.09$\times$ [0.77, 1.88] & 1.16$\times$ [0.80, 2.15] & 0.93$\times$ \\
+P4: Speculate & 13/9 & 1.00$\times$ [0.75, 1.69] & 0.97$\times$ [0.65, 2.29] & 1.08$\times$ \\
+P6: Keep-Alive & 18/11 & 1.00$\times$ [0.37, 1.87] & \textbf{1.30$\times$} [0.71, 2.74] & 1.31$\times$ \\
+P7: Compact & 30/25 & 1.09$\times$ [0.84, 1.57] & 1.04$\times$ [0.72, 1.48] & 1.09$\times$ \\
+Combined & 25/19 & \textbf{1.66$\times$} [0.87, 2.97] & 0.98$\times$ [0.56, 2.06] & \textbf{1.68$\times$} \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\scriptsize\emph{Notes:} Speedup = Baseline / Arm. NT = non-timed-out pairs (neither arm timed out); Rep.~1 = balanced 10-task first-repeat cohort ($n=10$). P1 and Combined gain via timeout avoidance, whereas P3 and P6 accelerate non-timed-out pairs directly.
+\end{minipage}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_proposals_buckets.pdf}
+\caption{Median per-turn and pooled non-timed-out bucket shares across nine arms.}
+\label{fig:buckets}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\columnwidth]{fig_proposals_speedup.pdf}
+\caption{Paired Hodges--Lehmann speedups across all and non-timed-out pairs.}
+\label{fig:speedups}
+\end{figure}
+
+Within the Tier-1 infrastructure upgrades, P3 (Warm Daemon + Index) eliminates process-fork overhead by replacing 908 cold docker exec forks with 30 persistent container workers (one per run), cutting median tool-call duration 3.1$\times$ (194 to 62~ms) and slashing median turn tool share from 23.0\% to 5.7\%. Non-TO median wall time drops from 25.86~s to 20.17~s (1.16$\times$ no-TO HL speedup). The RAM read cache serves 107/226 hits (47.3\%) alongside 54 in-memory index searches without statistically significant pass degradation (11/30 vs.\ 14/30, McNemar $p=0.375$). Tool-heavy workflows benefit cleanly: extract-elf finishes in 4.52~s (vs.\ 26.24~s baseline, 3/3 pass in both) and sanitize-git-repo finishes in 8.85~s (vs.\ 18.06~s, 0/3 pass in both).
+
+Similarly, P7 (Compact + Handles) compacts 112 verbose tool outputs, removing 1,036,098~characters of redundant terminal text, dropping mean uncached input tokens per request from 721.5 to 534.0, and cutting 30-run API spend by 38\% (\$3.26 to \$2.02) despite slightly more requests (987 vs.\ 780). P7 achieves the lowest overall median wall time across all 30 runs (27.49~s; 24.37~s in balanced rep1; HL difference $-5.02$~s) and maintains pass parity (12/30, $p=0.50$). On large-scale-text-editing, P7 drops median wall time from 1,200.0~s (2/3 timeouts) to 214.6~s (1/3 timeout, 0/3 pass in both).
+
+In contrast, Tier-2 model-facing changes exhibit a sharp speed-versus-reliability trade-off. P1 (Forced Codemode) lifts batching from 12 calls (Fix) to 925 scripts containing 4,283 nested actions, cutting active timeouts from 5/30 to 1/30 and driving a 1.31$\times$ [0.67, 2.27] all-pair HL speedup ($-10.25$~s). Yet syntax and logic retries inflate requests (956 vs.\ 780) and non-TO wall time (37.36~s vs.\ 25.86~s; 1.00$\times$ no-TO HL), causing a statistically significant drop in pass rate to 8/30 (26.7\%, exact McNemar $p=0.0312$): extract-elf drops from 3/3 pass to 0/3 and prove-plus-comm drops from 3/3 (6.18~s) to 1/3 (37.36~s), whereas pypi-server accelerates cleanly (22.02~s to 8.83~s, 3/3 pass in both).
+
+P2 (Non-Blocking Tools) detaches 61 long-running builds for 4,588.9~s of overlapped execution, eliminating timeouts (0/21), halving pooled non-TO tool share from 64.3\% to 30.6\%, and matching baseline pass rate on balanced rep1 (5/10 vs.\ 5/10; 9/21 overall). However, lacking an interrupt-driven wakeup, the agent polls bash\_status and bash\_wait repeatedly, inflating requests to 1,052 (\$5.87 across 21 runs), median wall time to 77.53~s, and no-TO HL speedup to 0.78$\times$. Meanwhile, P4 (Speculate + Prefetch) scores 142/167 hits, overlapping 22.2~s for a 19.78~s no-TO median wall time (1.08$\times$ in rep1), but remains bounded by the $\sim$495~ms proxy TTFT and short read durations. Finally, activating Combined (P1, P2, P3, P4, P6, and P7 together) delivers 1/25 timeouts, 78~ms median tool calls (9.1\% share), 943/968 TLS reuse, 9,898.6~s of async overlap, and the highest overall HL speedup (1.66$\times$ [0.87, 2.97]; $-34.92$~s; 1.68$\times$ in rep1). However, stacking forced scripts (P1) with output compaction (P7) degrades pass rate to 5/25 ($p=0.0703$), because multi-step scripts failing inside truncated traces lack full diagnostics and stall in retry loops.
+
+\subsection{Counterfactual Evaluation of Approval and Transport Ceilings}
+To quantify latency ceilings outside single-client API control, Fig.~\ref{fig:sims} presents our counterfactual evaluations for P5 and P6. Across 30 baseline native runs, 221/753 tool calls (29.3\%, median 8/run) mutate container state. Inside a live TB2 container (alexgshaw/sanitize-git-repo:20251031), cp -al hardlink snapshots take a median 107.59~ms (IQR 104.99--108.30~ms) and rollbacks take 134.90~ms (IQR 134.24--138.87~ms), compared to 744.73~ms for docker commit. Sweeping human approval delay $d \in \{1, 2, 5, 10, 15\}$~s across the 25 non-TO runs (Fig.~\ref{fig:sims}, left) exposes a stark speed asymmetry: at 30~tok/s, Ask-Before approvals impose only 1.02$\times$--1.61$\times$ overhead, whereas at native speed ($\sim$1,750~tok/s), replacing Ask-Before with Undo-After yields 1.27$\times$--6.41$\times$ speedup.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_proposals_simulations.pdf}
+\caption{Counterfactual speedups for undo-after checkpoints and reduced transport latency.}
+\label{fig:sims}
+\end{figure*}
+
+For P6 (Keep-Alive + Colocation + Delta-Append), live execution achieves 94.4\% (321/340) socket reuse and 1.30$\times$ no-TO HL speedup (18.14~s no-TO wall; 1.31$\times$ in rep1), yet proxy TTFT stays at 482.7~ms (vs.\ 476.2~ms baseline) behind OpenRouter and remote prefill. Running 24 real 1,000~tok/s paced replays ($n=8$ non-TO rep1 tasks, 24/24 bucket closure checks pass; Fig.~\ref{fig:sims}, right) demonstrates that lowering TTFT+RTT from recorded ($\sim$540~ms, 23.28~s median wall) to 200, 100, and 50~ms yields 16.99~s (1.37$\times$), 15.37~s (1.52$\times$), and 14.69~s (1.59$\times$). Full-corpus modeling ($n=25$ native) projects 25.85~s dropping to 15.34~s (1.685$\times$) at 50~ms TTFT, and 15.14~s (1.707$\times$) with 1$\times$ delta-append prefill (0.0290~ms/tok).
+
+\subsection{Local Agent-Native RPC and Tri-Property Sandbox Verification}
+To isolate pure OS and CLI overhead outside container emulation and wide-area latency, Benchmark~B executes 30 local trials on our 250-file repository (25 packages, 12.35~MiB logical / 12.70~MiB physical) comparing standard human CLI commands spawned via sh -c (grep -rn --color=always, ls -lh and nl -ba on a 180-line file, and find -maxdepth 3 -ls) against a persistent warm Python daemon exchanging compact NDJSON-RPC over stdin/stdout pipes. As reported in Table~\ref{tab:cli_vs_rpc} and Fig.~\ref{fig:sandbox_bench}(b), dropping subprocess spawn, ANSI colorization, and human text padding cuts median latency by 4.3$\times$ for search (29.68 to 6.94~ms), 1.8$\times$ for read\_stat (10.70 to 5.84~ms), and 2.1$\times$ for tree\_list (9.65 to 4.54~ms), while shrinking wire payloads by 93.1\% (4,665 to 320~bytes), 5.8\% (16,559 to 15,595~bytes for uncached full-file read), and 69.3\% (38,797 to 11,914~bytes). When an unchanged file is referenced via an mtime/size handle (mirroring P3's 47.3\% RAM cache hit rate), the read\_stat payload collapses to a 34-byte acknowledgment ($>$99.8\% reduction).
+
+\begin{table}[t]
+\centering
+\caption{Human CLI versus agent-native warm RPC microbenchmark results.}
+\label{tab:cli_vs_rpc}
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Op} & \textbf{CLI (ms)} & \textbf{RPC (ms)} & \textbf{Speedup} & \textbf{CLI (B)} & \textbf{RPC (B)} & \textbf{Red.} \\
+\midrule
+\texttt{search} & 29.68 & 6.94 & \textbf{4.3$\times$} & 4,665 & 320 & \textbf{93.1\%} \\
+\texttt{read\_stat} & 10.70 & 5.84 & 1.8$\times$ & 16,559 & 15,595 & 5.8\% \\
+\texttt{tree\_list} & 9.65 & 4.54 & 2.1$\times$ & 38,797 & 11,914 & \textbf{69.3\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Parallel sandbox branching and rollback across candidate substrates.}
+\label{tab:sandbox_bench}
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Substrate} & \textbf{$K$} & \textbf{Create (ms) [IQR]} & \textbf{RB (ms)} & \textbf{Data (MiB)} & \textbf{Ino.} \\
+\midrule
+Full Copy (\texttt{cp -R}) & 1 & 81.34 [9.82] & 103.95 & 12.70 & 250 \\
+ & 4 & 328.99 [32.02] & 99.58 & 50.78 & 1,000 \\
+ & 8 & 689.31 [44.94] & 101.92 & 101.56 & 2,000 \\
+ & 16 & 1,286.59 [81.79] & 107.24 & \textbf{203.12} & 4,000 \\
+\midrule
+Hardlink (\texttt{os.link}) & 1 & 77.42 [0.55] & \textbf{0.66} & 0.00 & 0 \\
+ & 4 & 305.36 [1.27] & 0.68 & 0.00 & 0 \\
+ & 8 & 623.97 [4.67] & 0.68 & 0.00 & 0 \\
+ & 16 & 1,252.12 [4.98] & 0.69 & \textbf{0.00} & 0 \\
+\midrule
+APFS CoW (\texttt{cp -cR}) & 1 & \textbf{42.31} [0.73] & 62.24 & 0.00\textsuperscript{a} & 250 \\
+ & 4 & \textbf{156.93} [1.04] & 58.12 & 0.00\textsuperscript{a} & 1,000 \\
+ & 8 & \textbf{306.43} [3.01] & 57.56 & 0.00\textsuperscript{a} & 2,000 \\
+ & 16 & \textbf{646.82} [64.29] & 58.92 & \textbf{0.00}\textsuperscript{a} & 4,000 \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\scriptsize\textsuperscript{a}30 trials in Benchmark~B; 5 trials per $K$ in Benchmark~A (250 files, 12.70~MiB). APFS \texttt{clonefile} shares underlying data extents across distinct inodes; \texttt{df -k} measured exactly 0~KiB extra used data at $K=16$. Container reference (P5): \texttt{cp -al} 107.59~ms / rollback 134.90~ms vs.\ \texttt{docker commit} 744.73~ms.
+\end{minipage}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_sandbox_branching_bench.pdf}
+\caption{Local parallel sandbox branching and persistent RPC microbenchmark performance.}
+\label{fig:sandbox_bench}
+\end{figure*}
+
+Benchmark~A evaluates $K \in \{1, 2, 4, 8, 16\}$ parallel branches (5 trials each) comparing Full Copy (cp -R), Hardlink (os.link tree plus CoW unlink-write), and Kernel CoW (cp -cR clonefile). Table~\ref{tab:sandbox_bench} and Fig.~\ref{fig:sandbox_bench}(a) establish three verification findings. First, APFS CoW creates $K=16$ fully write-isolated branches in 646.82~ms---nearly 2.0$\times$ faster than Full Copy (1,286.59~ms) and still below a single docker commit (744.73~ms)---while df -k confirms 0~KiB of extra data blocks allocated (vs.\ 203.12~MiB for Full Copy). Second, hardlinks achieve 0.66--0.69~ms single-file rollback and zero extra inodes, confirming why Tier-1 undo-after safety is viable when coupled with CoW-aware tooling. Third, even cp -cR pays $O(K \cdot F)$ directory-traversal overhead (42.3~ms at $K=1$ to 646.8~ms at $K=16$), indicating that $O(1)$ kernel subvolume or OverlayFS mount branching reduces even that metadata scan to sub-millisecond cost.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Agent-Computer Interfaces and Round-Trip Reduction}
+SWE-agent~\cite{yang2024sweagent} established that tailored ACIs shape coding resolve rates independently of weights, while CodeAct~\cite{wang2024codeact}, LLMCompiler~\cite{kim2024llmcompiler}, and meta-tools~\cite{abuzakuk2026metatools} replace single-action loops with executable code or parallel directed acyclic graphs. Vendor engineering notes on programmatic tool calling~\cite{anthropic2025advancedtooluse} and Code Mode~\cite{cloudflare2026codemode} report token savings without controlled wall-clock trials. Our work contributes controlled paired wall-clock measurements of both optional (Fix) and mandatory (P1) codemode, showing that unaligned models either ignore optional scripting (7/30 uptake) or lose accuracy when forced ($p=0.0312$).
+
+\subsection{Agentic Workload Characterization and Serving}
+Recent studies document how non-generation components take over as models accelerate: TraceLab~\cite{zhu2026tracelab} isolates harness-side tool overhead, Yuan et al.~\cite{yuan2026agentic} profile local vLLM coding agents, AgentSysBench~\cite{chang2026agentsys} shows non-LLM components lead in 5 of 10 workloads, and Choi et al.~\cite{choi2026notall} highlight CPU and I/O contention. On the long-horizon side, Li et al.~\cite{li2026lhtb2} evaluate sustained execution on Terminal-Bench variants, while Zhou et al.~\cite{zhou2026timeout} curb wasted inference via timeout cascades, and Ali et al.~\cite{ali2026inferencecompute} formulate the Amdahl-style episode-latency equation we reduce to $T(s)=a/s+b$. Systems overlapping generation and tools---TomasuLLM~\cite{yu2026tomasullm} (on pi~v0.84.2, not directly comparable to pi~1.7.0), AOSpec~\cite{chen2026aospec} (replayed 50--1,000~tok/s), PASTE~\cite{sui2026paste}, SPORK~\cite{bai2026spork}, SpecTool~\cite{nichols2025spectool}, and SMC~\cite{liu2026smc}---mitigate waits inside the existing human-centric stack; we design a unified modular agent, verify it from unit tests up to live Cerebras runs ($\sim$1,750~tok/s), and trace the bottleneck back to human-centric OS and CLI design.
+
+\subsection{Agent Operating Systems and CoW Sandboxes}
+Baumann et al.~\cite{baumann2019fork} critiqued POSIX fork as an anachronism for modern workloads; our P3 and Benchmark~B measurements extend that critique to fast LLM agents paying 194~ms per docker exec and 9.7--29.7~ms per human CLI subprocess. AIOS~\cite{mei2025aios} proposes an LLM-centric scheduler and context/tool manager above traditional OS primitives; we complement AIOS with empirical latency attribution and concrete OS/CLI drop-and-adopt rules. For sandboxing, serverless virtualization systems like Firecracker~\cite{agache2020firecracker}, REAP~\cite{ustiugov2021reap}, and gVisor~\cite{young2019gvisor} pioneered fast microVM and userspace isolation and snapshot restore. Very recent concurrent systems target agent-specific branching and rollback: Sandlock~\cite{wang2026sandlock} provides unprivileged seccomp CoW confinement, DeltaBox~\cite{dong2026deltabox} pairs OverlayFS with CRIU templates for millisecond rollback, and TimeTravelContainer~\cite{guo2026ttc} adds live CoW container forking over gVisor. Our Tri-Property Sandbox unifies these mechanisms with Tier-1 and Tier-2 harness co-design, demonstrating how $K$-way branching plus rollback resolves P1's reliability failure without human approval stalls.
+
+\section{Threats to Validity and Open Problems}
+\label{sec:threats}
+Concerning experimental threats to validity, five factors bound our findings. First, four live arms ended early at the \$20.00 OpenRouter cap (Combined $n=25$, P2 $n=21$, P6 $n=18$, P4 $n=13$), widening CIs; balanced rep1 ($n=10$) checks mitigate task-mix skew. Second, later arms (opt6\_protocol 13--18, opt4\_speculate, opt2\_nonblocking, opt\_all) ran 2--4 way concurrent on the 4-CPU Colima VM (vs.\ serialized earlier arms), and TB2 containers ran linux/amd64 under Rosetta emulation. Third, active timeouts right-censored 5/30 baseline and fix runs (dominating pooled tool share), and 144/239 analyzed paced replays diverged in tool-result content (request counts matched in 240/240; paced/live tool-time ratio stayed near 1.0: 0.999 diverged, 1.044 non-diverged). Fourth, the OpenRouter hop sits inside TTFT+RTT, Fix selection used native baseline data prior to replay completion (robust under median per-turn share at 1,000~tok/s, though pooled share favors tools), and Amdahl agreement holds by construction of paced replay. Fifth, live runs cover one model (gpt-oss-120b), one harness (pi~1.7.0), and 10 easy/medium TB2 tasks, while Benchmarks~A and B ran on host macOS APFS (Colima offline; container cp -al and docker commit come from our live TB2 measurement).
+
+Regarding open systems problems, full agent-native operating systems leave three challenges for future work: 1) external side-effect rollback for emails, remote APIs, or database writes requiring idempotency keys or sagas; 2) semantic branch merging across complementary $K$-way patches; and 3) incremental legacy bridges wrapping human binaries in typed RPC and CoW sandboxes.
+
+\section{Conclusion}
+\label{sec:conclusion}
+In this work, we designed, implemented, and verified Fast-Harness, a low-latency coding agent addressing the 89.2\% non-generation bottleneck exposed at 1,000--2,000+~tok/s. By structuring our agent around six software roles, persistent NDJSON-RPC and handle-addressed tools, four-tier memory, and two-tier planning over unmodified pi~1.7.0, multi-layer verification confirms that model-transparent upgrades cut tool duration 3.1$\times$, API spend 38\%, approval stalls 1.27$\times$--6.41$\times$, and 1,000~tok/s wall time 1.59$\times$ without harming pass rates, whereas model-facing batching and async tools require post-training co-design. Dropping human-only ergonomics in favor of an agent-native RPC stack and a CoW-backed Tri-Property Sandbox unifying rollback, isolation, and $K$-way branching provides a reproducible foundation for high-speed autonomous coding agents.
+
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.3pt}
+\bibliographystyle{IEEEtran}
+\bibliography{main}
+
+\end{document}

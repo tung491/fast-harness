@@ -1,0 +1,268 @@
+{
+ "schema": "fh-figure-manifest/1",
+ "max_slots": 6,
+ "n_slots": 6,
+ "style_module": "scripts/plots/common_style.py",
+ "canvas": "3.5 x 2.625 in (COL_WIDTH_IN, 4:3); PDF page exactly 252 x 189 pt (no tight crop; constrained layout); vector PDF + 300 dpi PNG",
+ "notes": [
+  "criterion_trace ids are provenance only and must never appear in any rendered surface",
+  "Table slots emit .tex, not PDF; captions are written by the paper-writer phase",
+  "No pipeline schematic slot in the spec layout",
+  "matplotlib is not in system python; run scripts as: cd scripts/plots && uv run --with matplotlib --with numpy python <stem>.py"
+ ],
+ "slots": [
+  {
+   "stem": "time_breakdown_stacked",
+   "kind": "data",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/levels_curve.csv",
+     "keys": [
+      "arm",
+      "level",
+      "mean_gen_s",
+      "mean_ttft_roundtrip_s",
+      "mean_tool_execution_s",
+      "mean_harness_overhead_s"
+     ]
+    }
+   ],
+   "note": "Four-bucket stacked bar of mean time per turn (pooled bucket seconds / turns, from results.json); one group per speed level, one bar per arm (baseline, fix). Hatch per bucket from HATCHES; arms named by rotated tick labels. Registered median per-turn share is shown in the bucket-share figure, not here.",
+   "series_keys": [
+    "generation",
+    "ttft_roundtrip",
+    "tool_execution",
+    "harness_overhead"
+   ],
+   "axis_keys": [
+    "30",
+    "100",
+    "300",
+    "1000",
+    "native"
+   ],
+   "criterion_trace": "WR-002 (provenance only)",
+   "script": "scripts/plots/time_breakdown_stacked.py",
+   "outputs": [
+    "figures/time_breakdown_stacked.pdf",
+    "figures/time_breakdown_stacked.png"
+   ],
+   "caption_file": "figures/captions/time_breakdown_stacked.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  },
+  {
+   "stem": "bucket_share_vs_speed",
+   "kind": "data",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/levels_curve.csv",
+     "keys": [
+      "arm",
+      "level",
+      "speed_tok_s",
+      "reg_median_turn_share_generation",
+      "reg_median_turn_share_ttft_roundtrip",
+      "reg_median_turn_share_tool_execution",
+      "reg_median_turn_share_harness_overhead",
+      "reg_median_turn_share_nongen"
+     ]
+    },
+    {
+     "file": "results/final/results.json",
+     "keys": [
+      "levels.<arm>.<level>.registered_median_per_turn_share.<bucket>.{p25,p75}"
+     ]
+    }
+   ],
+   "note": "Bucket share versus token speed (log x, 30..1000 tok/s numeric; native has measured speed from run_records.measured_gen_tok_s and is plotted only if the panel wave states how it is placed). Baseline arm, four bucket lines; p25-p75 bands from results.json.",
+   "series_keys": [
+    "generation",
+    "ttft_roundtrip",
+    "tool_execution",
+    "harness_overhead"
+   ],
+   "criterion_trace": "WR-002",
+   "script": "scripts/plots/bucket_share_vs_speed.py",
+   "outputs": [
+    "figures/bucket_share_vs_speed.pdf",
+    "figures/bucket_share_vs_speed.png"
+   ],
+   "caption_file": "figures/captions/bucket_share_vs_speed.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  },
+  {
+   "stem": "before_after_wallclock",
+   "kind": "data",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/paired_pairs.csv",
+     "keys": [
+      "level",
+      "task_id",
+      "rep",
+      "baseline_wall_s",
+      "fix_wall_s",
+      "diff_wall_s"
+     ]
+    },
+    {
+     "file": "results/final/levels_curve.csv",
+     "keys": [
+      "arm",
+      "level",
+      "mean_total_s"
+     ]
+    }
+   ],
+   "note": "Before/after wall-clock for the fix by speed level; baseline vs fix. Timed-out runs are right-censored at the 900 s agent timeout (baseline_timed_out, fix_timed_out): surface in caption. fix/1000 has 29 runs.",
+   "series_keys": [
+    "baseline",
+    "fix"
+   ],
+   "axis_keys": [
+    "30",
+    "100",
+    "300",
+    "1000",
+    "native"
+   ],
+   "criterion_trace": "WR-002",
+   "script": "scripts/plots/before_after_wallclock.py",
+   "outputs": [
+    "figures/before_after_wallclock.pdf",
+    "figures/before_after_wallclock.png"
+   ],
+   "caption_file": "figures/captions/before_after_wallclock.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  },
+  {
+   "stem": "turn_timeline",
+   "kind": "data",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/per_turn.csv",
+     "keys": [
+      "arm",
+      "level",
+      "task_id",
+      "rep",
+      "turn",
+      "generation_ms",
+      "ttft_roundtrip_ms",
+      "tool_execution_ms",
+      "harness_overhead_ms",
+      "turn_net_ms"
+     ]
+    }
+   ],
+   "note": "Per-turn timeline of ONE task: stacked bucket time per turn index. The task/rep/level choice is made by the panel wave from a stated rule and recorded in the caption; no number is hand-entered. Authored at column width (strict 4:3 forbids a full-width wide panel).",
+   "series_keys": [
+    "generation",
+    "ttft_roundtrip",
+    "tool_execution",
+    "harness_overhead"
+   ],
+   "criterion_trace": "WR-004",
+   "script": "scripts/plots/turn_timeline.py",
+   "outputs": [
+    "figures/turn_timeline.pdf",
+    "figures/turn_timeline.png"
+   ],
+   "caption_file": "figures/captions/turn_timeline.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  },
+  {
+   "stem": "latency_quantiles",
+   "kind": "table",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/per_turn.csv",
+     "keys": [
+      "arm",
+      "level",
+      "turn_net_ms"
+     ]
+    },
+    {
+     "file": "results/final/run_records.csv",
+     "keys": [
+      "arm",
+      "level",
+      "wall_s"
+     ]
+    },
+    {
+     "file": "results/final/results.json",
+     "keys": [
+      "levels.<arm>.<level>"
+     ]
+    }
+   ],
+   "note": "LaTeX table of per-turn and per-task wall-clock quantiles (p50, p95 at minimum, per arm and speed level). Prefer quantiles already committed in results.json; recompute from CSV only where absent and say so. Column headers are plain words, no internal ids. Timed-out runs censored at 900 s.",
+   "series_keys": [],
+   "criterion_trace": "WR-005",
+   "script": "scripts/plots/latency_quantiles.py",
+   "outputs": [
+    "figures/latency_quantiles.tex"
+   ],
+   "caption_file": "figures/captions/latency_quantiles.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  },
+  {
+   "stem": "per_task_metrics",
+   "kind": "table",
+   "panels": [],
+   "include_width": "\\columnwidth",
+   "width_in": 3.5,
+   "sources": [
+    {
+     "file": "results/final/run_records.csv",
+     "keys": [
+      "arm",
+      "level",
+      "task_id",
+      "turns",
+      "llm_requests",
+      "output_tokens",
+      "pi_cost_usd_from_usage",
+      "wall_s"
+     ]
+    },
+    {
+     "file": "results/final/paired_pairs.csv",
+     "keys": [
+      "task_id",
+      "level",
+      "diff_wall_s",
+      "diff_turns",
+      "diff_llm_requests"
+     ]
+    }
+   ],
+   "note": "LaTeX table of per-task turns, requests, tokens, spend, speedup (fix vs baseline). Droppable for a setup table if space is short. No schematic slot exists in the 6-slot layout, so no pipeline schematic is registered.",
+   "series_keys": [],
+   "criterion_trace": "RR-010",
+   "script": "scripts/plots/per_task_metrics.py",
+   "outputs": [
+    "figures/per_task_metrics.tex"
+   ],
+   "caption_file": "figures/captions/per_task_metrics.txt",
+   "registered_in_PAPER_INCLUDE_WIDTHS": true
+  }
+ ]
+}

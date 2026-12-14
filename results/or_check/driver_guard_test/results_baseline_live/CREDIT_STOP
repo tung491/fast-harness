@@ -1,0 +1,3 @@
+stopped_utc=2026-11-30T13:58:44Z
+reason=limit_remaining_usd 9.872718945999999 < floor_usd 100
+resume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh baseline 3 >> /Users/tung491/orca/projects/fast_harness/results/baseline_live/driver.log 2>&1 < /dev/null

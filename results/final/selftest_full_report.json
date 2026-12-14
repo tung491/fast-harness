@@ -1,0 +1,147 @@
+{
+ "selftest_pass": true,
+ "n_checks": 28,
+ "n_failed": 0,
+ "checks": [
+  {
+   "check": "wilcoxon all-positive n=5 p=2/32",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "wilcoxon exact (ties, zeros) == brute-force enumeration, 40 random vectors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "sign CI n=30 uses order stats 10 and 21 (conf 0.9572)",
+   "pass": true,
+   "detail": "{'lo': 10, 'hi': 21, 'achieved_conf': 0.9572260547429323}"
+  },
+  {
+   "check": "HL n=10: CI = Walsh[8], Walsh[M-9] (critical value 8)",
+   "pass": true,
+   "detail": "{'est': 5.5, 'lo': 3.0, 'hi': 8.0, 'achieved_conf': 0.951171875}"
+  },
+  {
+   "check": "McNemar exact b=3,c=1 p=0.625",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic M1 predicted crossover == W/C",
+   "pass": true,
+   "detail": "150.0"
+  },
+  {
+   "check": "synthetic measured (pooled, log-log) crossover == W/C",
+   "pass": true,
+   "detail": "150.00000000000009"
+  },
+  {
+   "check": "synthetic turn-level predicted crossover == W/C",
+   "pass": true,
+   "detail": "150.0"
+  },
+  {
+   "check": "synthetic gen-stops-largest predicted == W/29.9",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic fit residual ~0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "run_records has 300 rows (2 arms x (30 live + 120 replay))",
+   "pass": true,
+   "detail": "300"
+  },
+  {
+   "check": "no superseded/_invalid path read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every run_dir exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exactly one excluded run (fix mailman/1000/rep2, HARNESS_EXIT_30)",
+   "pass": true,
+   "detail": "['/Users/tung491/orca/projects/fast_harness/experiments/runs/fix_replay/mailman/1000/rep2']"
+  },
+  {
+   "check": "baseline: replay valid count == status.json runs_valid",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline: runs with body divergence == status.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline: live spend == status cost_usd_usage_sum (+-0.001)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline: native pass count == live status.json",
+   "pass": true,
+   "detail": "14"
+  },
+  {
+   "check": "fix: replay valid count == status.json runs_valid",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fix: runs with body divergence == status.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fix: live spend == status cost_usd_usage_sum (+-0.001)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fix: native pass count == live status.json",
+   "pass": true,
+   "detail": "12"
+  },
+  {
+   "check": "fix codemode calls == fix_live status codemode_calls_total",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fix nested calls == fix_live status nested_tool_calls_total",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline native registered shares == results/baseline_native/profile.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline native pooled shares == profile.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "baseline native turn count == profile.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "bucket integrity: 0 negative, max sum err <= 1 ms",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

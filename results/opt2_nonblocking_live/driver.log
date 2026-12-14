@@ -1,0 +1,135 @@
+[2026-12-02T08:56:30Z] driver start pid=61287 arm=opt2_nonblocking reps=3 floor_usd=1.00 activation: colima status || colima start; source /Users/tung491/orca/projects/fast_harness/experiments/env.sh
+[2026-12-02T08:56:31Z] tasks: sanitize-git-repo db-wal-recovery large-scale-text-editing mailman modernize-scientific-stack extract-elf pypi-server prove-plus-comm sqlite-with-gcov sqlite-db-truncate
+[2026-12-02T08:56:31Z] credit limit_remaining_usd=40.838902501 (floor_usd 1.00)
+[2026-12-02T08:56:31Z] sanitize-git-repo/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sanitize-git-repo/rep1
+[2026-12-02T08:56:57Z] sanitize-git-repo/rep1: run_task.sh rc=0 wall=26 s
+[2026-12-02T08:57:02Z] sanitize-git-repo/rep1: host sleep check -> awake
+[2026-12-02T08:57:02Z] sanitize-git-repo/rep1: classify -> VALID
+[2026-12-02T08:57:02Z] sanitize-git-repo/rep1: secret scan clean
+[2026-12-02T08:57:02Z] credit limit_remaining_usd=40.569511101 (floor_usd 1.00)
+[2026-12-02T08:57:02Z] db-wal-recovery/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/db-wal-recovery/rep1
+[2026-12-02T08:58:39Z] db-wal-recovery/rep1: run_task.sh rc=0 wall=97 s
+[2026-12-02T08:58:44Z] db-wal-recovery/rep1: host sleep check -> awake
+[2026-12-02T08:58:44Z] db-wal-recovery/rep1: classify -> VALID
+[2026-12-02T08:58:44Z] db-wal-recovery/rep1: secret scan clean
+[2026-12-02T08:58:44Z] credit limit_remaining_usd=39.496843951 (floor_usd 1.00)
+[2026-12-02T08:58:44Z] large-scale-text-editing/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/large-scale-text-editing/rep1
+[2026-12-02T09:04:17Z] large-scale-text-editing/rep1: run_task.sh rc=0 wall=333 s
+[2026-12-02T09:04:22Z] large-scale-text-editing/rep1: host sleep check -> awake
+[2026-12-02T09:04:22Z] large-scale-text-editing/rep1: classify -> VALID
+[2026-12-02T09:04:22Z] large-scale-text-editing/rep1: secret scan clean
+[2026-12-02T09:04:23Z] credit limit_remaining_usd=38.085362651 (floor_usd 1.00)
+[2026-12-02T09:04:23Z] mailman/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/mailman/rep1
+[2026-12-02T09:10:03Z] mailman/rep1: run_task.sh rc=0 wall=340 s
+[2026-12-02T09:10:08Z] mailman/rep1: host sleep check -> awake
+[2026-12-02T09:10:08Z] mailman/rep1: classify -> VALID
+[2026-12-02T09:10:08Z] mailman/rep1: secret scan clean
+[2026-12-02T09:10:09Z] credit limit_remaining_usd=37.380975751 (floor_usd 1.00)
+[2026-12-02T09:10:09Z] modernize-scientific-stack/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/modernize-scientific-stack/rep1
+[2026-12-02T09:10:29Z] modernize-scientific-stack/rep1: run_task.sh rc=0 wall=20 s
+[2026-12-02T09:10:34Z] modernize-scientific-stack/rep1: host sleep check -> awake
+[2026-12-02T09:10:34Z] modernize-scientific-stack/rep1: classify -> VALID
+[2026-12-02T09:10:34Z] modernize-scientific-stack/rep1: secret scan clean
+[2026-12-02T09:10:35Z] credit limit_remaining_usd=37.370308501 (floor_usd 1.00)
+[2026-12-02T09:10:35Z] extract-elf/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/extract-elf/rep1
+[2026-12-02T09:11:04Z] extract-elf/rep1: run_task.sh rc=0 wall=29 s
+[2026-12-02T09:11:10Z] extract-elf/rep1: host sleep check -> awake
+[2026-12-02T09:11:10Z] extract-elf/rep1: classify -> VALID
+[2026-12-02T09:11:10Z] extract-elf/rep1: secret scan clean
+[2026-12-02T09:11:10Z] credit limit_remaining_usd=37.363568201 (floor_usd 1.00)
+[2026-12-02T09:11:10Z] pypi-server/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/pypi-server/rep1
+[2026-12-02T09:13:47Z] pypi-server/rep1: run_task.sh rc=0 wall=157 s
+[2026-12-02T09:13:53Z] pypi-server/rep1: host sleep check -> awake
+[2026-12-02T09:13:53Z] pypi-server/rep1: classify -> VALID
+[2026-12-02T09:13:53Z] pypi-server/rep1: secret scan clean
+[2026-12-02T09:13:53Z] credit limit_remaining_usd=37.233482151000004 (floor_usd 1.00)
+[2026-12-02T09:13:53Z] prove-plus-comm/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/prove-plus-comm/rep1
+[2026-12-02T09:14:22Z] prove-plus-comm/rep1: run_task.sh rc=0 wall=29 s
+[2026-12-02T09:14:27Z] prove-plus-comm/rep1: host sleep check -> awake
+[2026-12-02T09:14:27Z] prove-plus-comm/rep1: classify -> VALID
+[2026-12-02T09:14:27Z] prove-plus-comm/rep1: secret scan clean
+[2026-12-02T09:14:28Z] credit limit_remaining_usd=37.191557401 (floor_usd 1.00)
+[2026-12-02T09:14:28Z] sqlite-with-gcov/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sqlite-with-gcov/rep1
+[2026-12-02T09:21:38Z] sqlite-with-gcov/rep1: run_task.sh rc=0 wall=430 s
+[2026-12-02T09:21:44Z] sqlite-with-gcov/rep1: host sleep check -> awake
+[2026-12-02T09:21:44Z] sqlite-with-gcov/rep1: classify -> VALID
+[2026-12-02T09:21:44Z] sqlite-with-gcov/rep1: secret scan clean
+[2026-12-02T09:21:44Z] credit limit_remaining_usd=36.196981051 (floor_usd 1.00)
+[2026-12-02T09:21:44Z] sqlite-db-truncate/rep1: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sqlite-db-truncate/rep1
+[2026-12-02T09:22:41Z] sqlite-db-truncate/rep1: run_task.sh rc=0 wall=57 s
+[2026-12-02T09:22:46Z] sqlite-db-truncate/rep1: host sleep check -> awake
+[2026-12-02T09:22:47Z] sqlite-db-truncate/rep1: classify -> VALID
+[2026-12-02T09:22:47Z] sqlite-db-truncate/rep1: secret scan clean
+[2026-12-02T09:22:47Z] credit limit_remaining_usd=36.068855101 (floor_usd 1.00)
+[2026-12-02T09:22:47Z] sanitize-git-repo/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sanitize-git-repo/rep2
+[2026-12-02T09:23:13Z] sanitize-git-repo/rep2: run_task.sh rc=0 wall=26 s
+[2026-12-02T09:23:18Z] sanitize-git-repo/rep2: host sleep check -> awake
+[2026-12-02T09:23:18Z] sanitize-git-repo/rep2: classify -> VALID
+[2026-12-02T09:23:18Z] sanitize-git-repo/rep2: secret scan clean
+[2026-12-02T09:23:18Z] credit limit_remaining_usd=36.041289751 (floor_usd 1.00)
+[2026-12-02T09:23:18Z] db-wal-recovery/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/db-wal-recovery/rep2
+[2026-12-02T09:28:02Z] db-wal-recovery/rep2: run_task.sh rc=0 wall=284 s
+[2026-12-02T09:28:07Z] db-wal-recovery/rep2: host sleep check -> awake
+[2026-12-02T09:28:07Z] db-wal-recovery/rep2: classify -> VALID
+[2026-12-02T09:28:07Z] db-wal-recovery/rep2: secret scan clean
+[2026-12-02T09:28:08Z] credit limit_remaining_usd=35.331171101 (floor_usd 1.00)
+[2026-12-02T09:28:08Z] large-scale-text-editing/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/large-scale-text-editing/rep2
+[2026-12-02T09:37:55Z] large-scale-text-editing/rep2: run_task.sh rc=0 wall=587 s
+[2026-12-02T09:38:00Z] large-scale-text-editing/rep2: host sleep check -> awake
+[2026-12-02T09:38:00Z] large-scale-text-editing/rep2: classify -> VALID
+[2026-12-02T09:38:01Z] large-scale-text-editing/rep2: secret scan clean
+[2026-12-02T09:38:01Z] credit limit_remaining_usd=33.093862851 (floor_usd 1.00)
+[2026-12-02T09:38:02Z] mailman/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/mailman/rep2
+[2026-12-02T09:44:11Z] mailman/rep2: run_task.sh rc=0 wall=369 s
+[2026-12-02T09:44:17Z] mailman/rep2: host sleep check -> awake
+[2026-12-02T09:44:17Z] mailman/rep2: classify -> VALID
+[2026-12-02T09:44:17Z] mailman/rep2: secret scan clean
+[2026-12-02T09:44:18Z] credit limit_remaining_usd=32.643105950999995 (floor_usd 1.00)
+[2026-12-02T09:44:18Z] modernize-scientific-stack/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/modernize-scientific-stack/rep2
+[2026-12-02T09:44:38Z] modernize-scientific-stack/rep2: run_task.sh rc=0 wall=20 s
+[2026-12-02T09:44:43Z] modernize-scientific-stack/rep2: host sleep check -> awake
+[2026-12-02T09:44:43Z] modernize-scientific-stack/rep2: classify -> VALID
+[2026-12-02T09:44:43Z] modernize-scientific-stack/rep2: secret scan clean
+[2026-12-02T09:44:43Z] credit limit_remaining_usd=32.637270101 (floor_usd 1.00)
+[2026-12-02T09:44:44Z] extract-elf/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/extract-elf/rep2
+[2026-12-02T09:47:30Z] extract-elf/rep2: run_task.sh rc=0 wall=166 s
+[2026-12-02T09:47:35Z] extract-elf/rep2: host sleep check -> awake
+[2026-12-02T09:47:35Z] extract-elf/rep2: classify -> VALID
+[2026-12-02T09:47:36Z] extract-elf/rep2: secret scan clean
+[2026-12-02T09:47:36Z] credit limit_remaining_usd=32.396852851 (floor_usd 1.00)
+[2026-12-02T09:47:36Z] pypi-server/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/pypi-server/rep2
+[2026-12-02T09:50:05Z] pypi-server/rep2: run_task.sh rc=0 wall=149 s
+[2026-12-02T09:50:10Z] pypi-server/rep2: host sleep check -> awake
+[2026-12-02T09:50:10Z] pypi-server/rep2: classify -> VALID
+[2026-12-02T09:50:11Z] pypi-server/rep2: secret scan clean
+[2026-12-02T09:50:11Z] credit limit_remaining_usd=32.007875801 (floor_usd 1.00)
+[2026-12-02T09:50:11Z] prove-plus-comm/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/prove-plus-comm/rep2
+[2026-12-02T09:50:37Z] prove-plus-comm/rep2: run_task.sh rc=0 wall=26 s
+[2026-12-02T09:50:42Z] prove-plus-comm/rep2: host sleep check -> awake
+[2026-12-02T09:50:42Z] prove-plus-comm/rep2: classify -> VALID
+[2026-12-02T09:50:43Z] prove-plus-comm/rep2: secret scan clean
+[2026-12-02T09:50:43Z] credit limit_remaining_usd=31.938210001 (floor_usd 1.00)
+[2026-12-02T09:50:43Z] sqlite-with-gcov/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sqlite-with-gcov/rep2
+[2026-12-02T09:52:59Z] sqlite-with-gcov/rep2: run_task.sh rc=0 wall=136 s
+[2026-12-02T09:53:04Z] sqlite-with-gcov/rep2: host sleep check -> awake
+[2026-12-02T09:53:04Z] sqlite-with-gcov/rep2: classify -> VALID
+[2026-12-02T09:53:05Z] sqlite-with-gcov/rep2: secret scan clean
+[2026-12-02T09:53:05Z] credit limit_remaining_usd=31.528245701 (floor_usd 1.00)
+[2026-12-02T09:53:05Z] sqlite-db-truncate/rep2: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sqlite-db-truncate/rep2
+[2026-12-02T09:53:47Z] sqlite-db-truncate/rep2: run_task.sh rc=0 wall=42 s
+[2026-12-02T09:53:53Z] sqlite-db-truncate/rep2: host sleep check -> awake
+[2026-12-02T09:53:53Z] sqlite-db-truncate/rep2: classify -> VALID
+[2026-12-02T09:53:53Z] sqlite-db-truncate/rep2: secret scan clean
+[2026-12-02T09:53:54Z] credit limit_remaining_usd=31.475848601 (floor_usd 1.00)
+[2026-12-02T09:53:54Z] sanitize-git-repo/rep3: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/sanitize-git-repo/rep3
+[2026-12-02T09:54:36Z] sanitize-git-repo/rep3: run_task.sh rc=0 wall=42 s
+[2026-12-02T09:54:41Z] sanitize-git-repo/rep3: host sleep check -> awake
+[2026-12-02T09:54:41Z] sanitize-git-repo/rep3: classify -> VALID
+[2026-12-02T09:54:42Z] sanitize-git-repo/rep3: secret scan clean
+[2026-12-02T09:54:43Z] credit limit_remaining_usd=31.163204651 (floor_usd 1.00)
+[2026-12-02T09:54:43Z] db-wal-recovery/rep3: start: FH_ARM=opt2_nonblocking FH_MODE=live FH_TIMEOUT_POLICY=active PACING_LABEL=native REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh record db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/opt2_nonblocking_live/db-wal-recovery/rep3
+[2026-12-02T09:58:02Z] db-wal-recovery/rep3: run_task.sh rc=0 wall=199 s
+[2026-12-02T09:58:07Z] db-wal-recovery/rep3: host sleep check -> awake
+[2026-12-02T09:58:07Z] db-wal-recovery/rep3: classify -> CREDIT402 INVALID agent ended on provider/transport error: 402: {"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests sett
+[2026-12-02T09:58:07Z] db-wal-recovery/rep3: INVALID (agent ended on provider/transport error: 402: {"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests sett) -> moved to _invalid/db-wal-recovery__rep3/attempt1; one re-record allowed
+[2026-12-02T09:58:07Z] CREDIT_STOP: HTTP 402 during db-wal-recovery/rep3 (re-record pending)

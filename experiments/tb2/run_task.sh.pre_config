@@ -1,0 +1,216 @@
+#!/bin/bash
+# Run ONE Terminal-Bench 2.0 task through instrumented, unmodified pi 1.7.0, tools routed into a fresh
+# task container, then the task's own verifier. Reusable by later stages.
+# Usage: run_task.sh <task-id> <abs-out-dir> [baseUrl]                     (direct; unchanged)
+#        run_task.sh record <task-id> <abs-out-dir>                       (pi -> record proxy -> Cerebras; recording
+#                                                                          saved under <out-dir>/recording)
+#        run_task.sh replay <tok/s> <task-id> <abs-out-dir> <abs-rec-dir>  (pi -> proxy serving <rec-dir> paced at
+#                                                                          <tok/s>; NO API calls; tools re-executed in a
+#                                                                          fresh task container; dummy key, never the real one)
+#   baseUrl: optional override for pi's cerebras provider (e.g. http://127.0.0.1:PORT/v1 for the record/replay proxy)
+# Record/replay knobs: FH_UPSTREAM (record upstream origin, default https://api.cerebras.ai; FH_MODE=mock + a local
+#            mock origin rehearses offline), FH_PROXY_TTFT (replay TTFT: recorded|<ms>, default recorded).
+#            Replay defaults: client limits PI_RPM/TPM/RPH_LIMIT = 0 (no API); max_tokens and prompt taken from the
+#            recording's run dir (<rec-dir>/../meta.json, <rec-dir>/../prompt.txt) so the request bodies can match.
+# FH_PROMPT_FILE: abs path of a prompt to use instead of the task's instruction.md (e.g. a trivial check prompt).
+# FH_SKIP_VERIFIER=1: do not run the task verifier (exit_code then does not require reward.txt).
+# FH_TIMEOUT_POLICY=wall|active (default wall = unchanged: coreutils timeout on wall-clock agent time).
+#            active = wall-clock minus logged rate-limit wait (rate_limit_wait_start/end in timing.jsonl), enforced by
+#            experiments/tb2/active_timeout.py; same exit code 124 on timeout. Choice is the user's; recorded in meta.json.
+# Env knobs: FH_MODE=live|mock (default live; mock uses a dummy key, needs baseUrl or pi_agent_dir_mock),
+#            PI_RPM_LIMIT (client-side cap, default 5 live / 0 mock), PI_TPM_LIMIT (TPM bucket, default 30000 live / 0 mock),
+#            PI_RPH_LIMIT (default 145 live / 0 mock) -- both via experiments/tb2/rate-limit-ext.ts, PACING_LABEL (default native), REP (repeat idx),
+#            PI_MAX_TOKENS (live default 4096: pi modelOverrides maxTokens for gpt-oss-120b; pi's 40960 default
+#            reserves 16384 TPM tokens/request, so any prompt > ~13.6K tokens 429s on the 30K-TPM trial; 0 = pi default)
+# Writes <out-dir>/exit_code LAST. 0 = harness ok (pi exited, buckets computed, verifier ran) regardless of task pass.
+set -u
+source /Users/tung491/orca/projects/fast_harness/experiments/env.sh
+RR=""; RR_TPS=""; REC=""
+case "${1:-}" in
+  record) RR=record; shift ;;
+  replay) RR=replay; RR_TPS="${2:?replay needs <tok/s>}"; shift 2 ;;
+esac
+TASK="$1"; OUT="$2"; BASEURL=""; MODE="${FH_MODE:-live}"
+if [ "$RR" = replay ]; then REC="${3:?replay needs <abs-rec-dir>}"; [ -f "$REC/manifest.json" ] || { echo "no recording at $REC" >&2; exit 2; }
+elif [ "$RR" = "" ]; then BASEURL="${3:-}"; fi
+TPOL="${FH_TIMEOUT_POLICY:-wall}"; case "$TPOL" in wall|active) ;; *) echo "FH_TIMEOUT_POLICY must be wall|active" >&2; exit 2 ;; esac
+TB2="$FH_EXP/tb2"; TD="$TB2/tasks/$TASK"
+mkdir -p "$OUT"; rm -f "$OUT/exit_code" "$OUT/proxy.jsonl" "$OUT/replay_summary.json" "$OUT/timeout_policy.json"
+fail() { echo "FAIL: $2" >> "$OUT/runner.log"; [ -n "${CTR:-}" ] && docker rm -f "$CTR" >/dev/null 2>&1; [ -n "${PROXY_PID:-}" ] && kill "$PROXY_PID" 2>/dev/null; echo "$1" > "$OUT/exit_code"; exit "$1"; }
+log() { echo "[$(date -u +%FT%TZ)] $*" >> "$OUT/runner.log"; }
+: > "$OUT/runner.log"
+log "activation: source $FH_EXP/env.sh ; task=$TASK out=$OUT baseUrl=${BASEURL:-<pi default>} mode=$MODE rr=${RR:-none} tps=${RR_TPS:-} rec=${REC:-} timeout_policy=$TPOL"
+[ "$RR" = replay ] && MODE=replay   # replay never uses the real key or the API
+[ -f "$TD/task.toml" ] || "$TB2/fetch_task.sh" "$TASK" >> "$OUT/runner.log" 2>&1 || fail 10 "fetch_task"
+eval "$(python3 -I - "$TD/task.toml" <<'PY'
+import sys, tomllib
+t = tomllib.load(open(sys.argv[1], "rb")); e = t["environment"]
+print(f'IMAGE={e["docker_image"]}; CPUS={e.get("cpus",1)}; MEM={e.get("memory_mb",2048)}; '
+      f'AGENT_TO={int(t["agent"]["timeout_sec"])}; VERIF_TO={int(t["verifier"]["timeout_sec"])}')
+PY
+)" || fail 11 "parse task.toml"
+log "image=$IMAGE cpus=$CPUS mem=$MEM agent_timeout=$AGENT_TO verifier_timeout=$VERIF_TO"
+docker image inspect "$IMAGE" >/dev/null 2>&1 || docker pull --platform linux/amd64 "$IMAGE" >> "$OUT/runner.log" 2>&1 || fail 12 "docker pull"
+DIGEST=$(docker inspect -f '{{json .RepoDigests}}' "$IMAGE"); WD=$(docker inspect -f '{{.Config.WorkingDir}}' "$IMAGE"); WD="${WD:-/}"
+CTR="fh-$TASK-$(date +%s)-$$"
+docker run -d --name "$CTR" --platform linux/amd64 --cpus "$CPUS" --memory "${MEM}m" --entrypoint sleep "$IMAGE" infinity >> "$OUT/runner.log" 2>&1 || fail 13 "docker run"
+trap 'docker rm -f "$CTR" >/dev/null 2>&1; [ -n "${PROXY_PID:-}" ] && kill "$PROXY_PID" 2>/dev/null' EXIT
+docker exec "$CTR" mkdir -p /logs/verifier /logs/agent || fail 13 "container init"
+log "container=$CTR workdir=$WD digest=$DIGEST"
+
+# record/replay proxy (127.0.0.1, random port). Started WITHOUT the key in its environment; in record mode the key
+# reaches it only as pi's Authorization header, which proxy.mjs forwards but never writes.
+PROXY_PID=""
+if [ -n "$RR" ]; then
+  if [ "$RR" = record ]; then
+    REC="$OUT/recording"; rm -rf "$REC"
+    env -u CEREBRAS_API_KEY PROXY_MODE=record PROXY_PORT=0 PROXY_REC_DIR="$REC" PROXY_LOG="$OUT/proxy.jsonl" \
+      PROXY_UPSTREAM="${FH_UPSTREAM:-https://api.cerebras.ai}" node "$FH_EXP/proxy/proxy.mjs" > "$OUT/proxy_stdout.log" 2>&1 &
+  else
+    env -u CEREBRAS_API_KEY PROXY_MODE=replay PROXY_PORT=0 PROXY_REC_DIR="$REC" PROXY_RUN_DIR="$OUT" PROXY_TPS="$RR_TPS" \
+      PROXY_TTFT_MS="${FH_PROXY_TTFT:-recorded}" node "$FH_EXP/proxy/proxy.mjs" > "$OUT/proxy_stdout.log" 2>&1 &
+  fi
+  PROXY_PID=$!
+  for i in $(seq 1 100); do grep -q 'PROXY_PORT=' "$OUT/proxy_stdout.log" 2>/dev/null && break; sleep 0.1; done
+  PPORT=$(grep -oE 'PROXY_PORT=[0-9]+' "$OUT/proxy_stdout.log" | head -1 | cut -d= -f2)
+  [ -n "$PPORT" ] || fail 14 "proxy start"
+  BASEURL="http://127.0.0.1:$PPORT/v1"
+  log "proxy $RR pid=$PROXY_PID port=$PPORT rec=$REC upstream=${FH_UPSTREAM:-https://api.cerebras.ai}"
+fi
+if [ "$RR" = replay ] && [ -z "${PI_MAX_TOKENS:-}" ] && [ -f "$REC/../meta.json" ]; then
+  PI_MAX_TOKENS=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("max_tokens_override") or 0)' "$REC/../meta.json")
+  log "replay: max_tokens from recording meta = $PI_MAX_TOKENS"
+fi
+# pi config dir: never ~/.pi. Per-run dir with settings.json + models.json only (no auth.json, no key).
+if [ "$MODE" = "live" ] || [ "$MODE" = "replay" ]; then MAXTOK="${PI_MAX_TOKENS:-4096}"; else MAXTOK="${PI_MAX_TOKENS:-0}"; fi
+if [ -z "$BASEURL" ] && [ "$MODE" != "live" ]; then BASEURL_EFF=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["providers"]["cerebras"]["baseUrl"])' "$FH_EXP/pi_agent_dir_mock/models.json"); else BASEURL_EFF="$BASEURL"; fi
+AGENT_DIR="$OUT/pi_agent_dir"; mkdir -p "$AGENT_DIR"; cp "$FH_EXP/pi_agent_dir/settings.json" "$AGENT_DIR/"
+python3 -I - "$AGENT_DIR/models.json" "$BASEURL_EFF" "$MAXTOK" <<'PY'
+import json, sys
+o, url, mt = sys.argv[1], sys.argv[2], int(sys.argv[3])
+c = {}
+if url: c["baseUrl"] = url
+if mt > 0: c["modelOverrides"] = {"gpt-oss-120b": {"maxTokens": mt}}
+json.dump({"providers": {"cerebras": c}} if c else {}, open(o, "w"), indent=2)
+PY
+mkdir -p "$OUT/pi_config"; cp "$AGENT_DIR/settings.json" "$OUT/pi_config/"; [ -f "$AGENT_DIR/models.json" ] && cp "$AGENT_DIR/models.json" "$OUT/pi_config/"
+if [ "$MODE" = "live" ]; then RPM="${PI_RPM_LIMIT:-5}"; TPM="${PI_TPM_LIMIT:-30000}"; RPH="${PI_RPH_LIMIT:-145}"; else RPM="${PI_RPM_LIMIT:-0}"; TPM="${PI_TPM_LIMIT:-0}"; RPH="${PI_RPH_LIMIT:-0}"; fi
+
+PROMPT_SRC="$TD/instruction.md"
+if [ -n "${FH_PROMPT_FILE:-}" ]; then PROMPT_SRC="$FH_PROMPT_FILE"
+elif [ "$RR" = replay ] && [ -f "$REC/../prompt.txt" ]; then PROMPT_SRC="$REC/../prompt.txt"; fi
+PI_VERSION=$("$PI_BIN" --version 2>/dev/null)
+# Host cwd is a FIXED empty dir (not under OUT): pi puts it in the system prompt (<cwd> block), so a per-run path
+# would make every replayed request body diverge from its recording. Tools never touch it (they run in the container).
+HCWD="${FH_HOST_CWD:-$FH_EXP/runs/_hostcwd}"; mkdir -p "$HCWD"; rm -f "$OUT/timing.jsonl"; log "host_cwd=$HCWD"
+python3 -I - "$OUT/meta.json" <<PY
+import json, datetime, subprocess
+json.dump({"task_id": "$TASK", "mode": "$MODE", "arm": "baseline", "pi_package": "@earendil-works/pi-coding-agent",
+  "pi_version": "$PI_VERSION", "node_version": subprocess.run(["node","--version"],capture_output=True,text=True).stdout.strip(),
+  "provider": "cerebras", "model": "gpt-oss-120b", "base_url": "$BASEURL" or "pi default (https://api.cerebras.ai/v1)",
+  "tools": "read,bash,edit,write (routed into container via docker exec: experiments/tb2/docker-tools-ext.ts)",
+  "codemode": "disabled (-builtin:codemode, --exclude-tools codemode,tool_search)", "rpm_limit": int("$RPM"), "tpm_limit_client": int("$TPM"), "max_tokens_override": int("$MAXTOK") or None, "rph_limit_client": int("$RPH"),
+  "pacing": "${PACING_LABEL:-$( [ "$RR" = replay ] && echo "replay_${RR_TPS}" || echo native )}", "level": "${PACING_LABEL:-$( [ "$RR" = replay ] && echo "${RR_TPS}" || echo native )}", "repeat": "${REP:-1}",
+  "rr_mode": "${RR:-none}", "replay_tps": float("${RR_TPS:-0}") or None, "replay_ttft": "${FH_PROXY_TTFT:-recorded}" if "$RR" == "replay" else None,
+  "recording_dir": "$REC" or None, "timeout_policy": "$TPOL", "prompt_file": "${PROMPT_SRC:-}", "verifier_skipped": "${FH_SKIP_VERIFIER:-0}" == "1",
+  "tb2_commit": open("$TD/tb2_commit.txt").read().strip(), "docker_image": "$IMAGE", "image_digest": $DIGEST,
+  "image_arch": "amd64", "host_arch": "arm64 (Colima vz + Rosetta)", "container": "$CTR", "container_workdir": "$WD",
+  "agent_timeout_sec": $AGENT_TO, "verifier_timeout_sec": $VERIF_TO,
+  "harness_git_commit": subprocess.run(["git","-C","$FH_ROOT","rev-parse","HEAD"],capture_output=True,text=True).stdout.strip(),
+  "date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}, open("$OUT/meta.json","w"), indent=2)
+PY
+cp "$PROMPT_SRC" "$OUT/prompt.txt"; log "prompt=$PROMPT_SRC"
+log "pi start"
+T0=$(python3 -c 'import time;print(time.time())')
+(
+  cd "$HCWD" || exit 3
+  if [ "$MODE" = "live" ]; then
+    grep -q '^CEREBRAS_API_KEY=' "$FH_ROOT/.env" || { echo "no CEREBRAS_API_KEY in .env" >&2; exit 2; }
+    set -a; . "$FH_ROOT/.env"; set +a
+  elif [ "$MODE" = "replay" ]; then export CEREBRAS_API_KEY="replay-not-a-secret"
+  else export CEREBRAS_API_KEY="mock-not-a-secret"; fi
+  if [ "$TPOL" = active ]; then TO_CMD=(python3 -I "$TB2/active_timeout.py" --limit "$AGENT_TO" --kill-after 15 --timing "$OUT/timing.jsonl" --report "$OUT/timeout_policy.json" --)
+  else TO_CMD=(timeout -k 15 "$AGENT_TO"); fi
+  exec env PI_CODING_AGENT_DIR="$AGENT_DIR" PI_TIMING_LOG="$OUT/timing.jsonl" PI_RPM_LIMIT="$RPM" PI_TPM_LIMIT="$TPM" PI_RPH_LIMIT="$RPH" \
+    FH_CONTAINER="$CTR" FH_REMOTE_CWD="$WD" \
+    "${TO_CMD[@]}" "$PI_BIN" --mode json --offline --provider cerebras --model gpt-oss-120b \
+    --tools read,bash,edit,write --exclude-tools codemode,tool_search \
+    -e "$TB2/docker-tools-ext.ts" -e "$TB2/rate-limit-ext.ts" -e "$FH_EXP/instrument/timing-ext.ts" --session-dir "$OUT/session" \
+    "$(cat "$OUT/prompt.txt")"
+) > "$OUT/events.jsonl" 2> "$OUT/stderr.log"
+RC=$?
+T1=$(python3 -c 'import time;print(time.time())')
+log "pi exit rc=$RC (124 = agent timeout)"
+if [ -n "$PROXY_PID" ]; then kill "$PROXY_PID" 2>/dev/null; wait "$PROXY_PID" 2>/dev/null; log "proxy stopped"; fi
+python3 -I "$FH_EXP/buckets.py" "$OUT/timing.jsonl" --csv "$OUT/buckets.csv" --json "$OUT/buckets.json" > "$OUT/summary_buckets.json" 2> "$OUT/buckets_stderr.log"; BRC=$?
+python3 -I "$TB2/check_buckets.py" "$OUT/timing.jsonl" "$OUT/buckets.csv" "$OUT/bucket_check.json" >> "$OUT/runner.log" 2>&1; CRC=$?
+log "buckets rc=$BRC check rc=$CRC; verifier start"
+V0=$(python3 -c 'import time;print(time.time())')
+if [ "${FH_SKIP_VERIFIER:-0}" = 1 ]; then VRC=-1; echo "verifier skipped (FH_SKIP_VERIFIER=1)" > "$OUT/verifier.log"; mkdir -p "$OUT/verifier"
+else
+docker cp "$TD/tests" "$CTR:/tests" >> "$OUT/runner.log" 2>&1
+docker exec -w "$WD" "$CTR" timeout "$VERIF_TO" bash /tests/test.sh > "$OUT/verifier.log" 2>&1; VRC=$?
+mkdir -p "$OUT/verifier"; docker cp "$CTR:/logs/verifier/." "$OUT/verifier/" >> "$OUT/runner.log" 2>&1
+fi
+V1=$(python3 -c 'import time;print(time.time())')
+log "verifier rc=$VRC reward=$(cat "$OUT/verifier/reward.txt" 2>/dev/null)"
+docker rm -f "$CTR" >/dev/null 2>&1; trap - EXIT
+# secret scan + summary (key read from .env inside python only; never printed)
+python3 -I - "$OUT" "$FH_ROOT/.env" "$RC" "$T0" "$T1" "$V0" "$V1" "$VRC" <<'PY' > "$OUT/secret_scan.txt"
+import os, sys, json
+out, envf, rc, t0, t1, v0, v1, vrc = sys.argv[1:]
+k = ""
+for l in open(envf):
+    if l.startswith("CEREBRAS_API_KEY="): k = l.split("=", 1)[1].strip().strip('"').strip("'")
+bad = []
+for root, _, files in os.walk(out):
+    for f in files:
+        p = os.path.join(root, f)
+        try:
+            s = open(p, errors="ignore").read()
+            if k and k in s: bad.append(p); open(p, "w").write(s.replace(k, "[REDACTED]"))
+        except Exception: pass
+print("secret_scan:", ("LEAK_REDACTED " + ",".join(bad)) if bad else "clean")
+PY
+python3 -I - "$OUT" "$RC" "$T0" "$T1" "$V0" "$V1" "$VRC" <<'PY'
+import json, sys, os
+out, rc, t0, t1, v0, v1, vrc = sys.argv[1:]
+J = lambda f, d=None: json.load(open(os.path.join(out, f))) if os.path.exists(os.path.join(out, f)) else d
+meta, sb, bc = J("meta.json", {}), J("summary_buckets.json", {}), J("bucket_check.json", {})
+rw = open(os.path.join(out, "verifier/reward.txt")).read().strip() if os.path.exists(os.path.join(out, "verifier/reward.txt")) else None
+s = {"task_id": meta.get("task_id"), "pi_version": meta.get("pi_version"), "model": meta.get("model"),
+     "provider": meta.get("provider"), "date_utc": meta.get("date_utc"), "pacing": meta.get("pacing"),
+     "pi_exit_code": int(rc), "agent_timed_out": int(rc) == 124,
+     "wall_s_pi_process": float(t1) - float(t0),
+     "agent_span_s": (sb.get("agent_span_ms") or 0) / 1000.0,
+     "turns": sb.get("n_turns"), "llm_requests": sb.get("n_requests"), "tool_calls": sb.get("n_tool_calls"),
+     "input_tokens": sb.get("input_tokens"), "output_tokens": sb.get("output_tokens"),
+     "api_spend_usd": sb.get("cost_usd"), "rate_limit_wait_ms": sb.get("rate_limit_wait_ms"),
+     "n_rate_limited_turns": sb.get("n_rate_limited_turns"), "between_turn_gap_ms": sb.get("between_turn_gap_ms"),
+     "bucket_totals_ms": sb.get("bucket_totals_ms"), "bucket_share": sb.get("bucket_share"),
+     "bucket_check_pass": bc.get("bucket_check_pass", False),
+     "verifier_exit_code": int(vrc), "verifier_reward": rw, "task_pass": rw == "1",
+     "verifier_wall_s": float(v1) - float(v0), "verifier_output": os.path.join(out, "verifier.log")}
+s["rr_mode"] = meta.get("rr_mode"); s["replay_tps"] = meta.get("replay_tps"); s["timeout_policy"] = meta.get("timeout_policy")
+rlw = (sb.get("rate_limit_wait_ms") or 0) / 1000.0
+s["active_s_pi_process"] = s["wall_s_pi_process"] - rlw
+tp = J("timeout_policy.json")
+if tp: s["timeout_watchdog"] = tp
+rs = J("replay_summary.json")
+if rs: s.update({"diverged": rs.get("diverged"), "n_diverged": rs.get("n_diverged"), "first_divergent_index": rs.get("first_divergent_index"),
+                 "replay_requests": rs.get("n_requests"), "recorded_requests": rs.get("n_recorded"), "n_exhausted": rs.get("n_exhausted")})
+mp = os.path.join(out, "recording", "manifest.json")
+if os.path.exists(mp): s["recorded_requests"] = json.load(open(mp)).get("n_requests")
+pl = os.path.join(out, "proxy.jsonl")
+if os.path.exists(pl):
+    L = [json.loads(x) for x in open(pl) if x.strip()]
+    s["proxy_requests"] = sum(1 for x in L if "n" in x and "passthrough" not in x)
+    s["proxy_status_codes"] = [x.get("status") for x in L if x.get("mode") == "record" and "n" in x]
+    s["record_added_latency_ttft_path_ms"] = [x["added_latency_ms"]["ttft_path"] for x in L if "added_latency_ms" in x]
+json.dump(s, open(os.path.join(out, "summary.json"), "w"), indent=2)
+PY
+echo "pi_rc=$RC buckets_rc=$BRC check_rc=$CRC verifier_rc=$VRC" > "$OUT/rc.txt"
+if [ $RC -ne 0 ] && [ $RC -ne 124 ]; then E=$RC; elif [ $BRC -ne 0 ]; then E=20; elif [ "${FH_SKIP_VERIFIER:-0}" != 1 ] && [ ! -f "$OUT/verifier/reward.txt" ]; then E=30; else E=0; fi
+log "exit_code=$E"
+echo $E > "$OUT/exit_code"
+exit $E

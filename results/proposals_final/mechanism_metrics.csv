@@ -1,0 +1,10 @@
+arm,codemode_calls,nested_tool_calls,n_container_execs_total,tool_dur_ms_median,proxy_ttft_ms_median,conn_reused_count,conn_total_checked,async_detached_total,async_overlap_s_total,warm_read_hits,warm_read_total,warm_search_calls,spec_hits,spec_launches,spec_overlap_s_total,compact_events,compact_chars_saved,read_output_calls,bucket_check_all_pass,cerebras_pin_all_ok
+baseline,0,0,908,194.0,476.19,0,0,0,0.0,0,0,0,0,0,0.0,0,0,0,True,True
+fix,12,31,984,179.0,506.72,0,0,0,0.0,0,0,0,0,0,0.0,0,0,0,True,True
+opt1_codemode,925,4283,7738,107.0,540.99,0,0,0,0.0,0,0,0,0,0,0.0,0,0,0,True,True
+opt2_nonblocking,0,0,1045,179.0,514.95,0,0,61,4588.916,0,0,0,0,0,0.0,0,0,0,True,True
+opt3_warm,0,0,30,62.0,489.79,0,0,0,0.0,107,226,54,0,0,0.0,0,0,0,True,True
+opt4_speculate,0,0,481,165.0,495.08,0,0,0,0.0,0,0,0,142,167,22.211,0,0,0,True,True
+opt6_protocol,0,0,18,139.0,482.67,321,340,0,0.0,0,32,0,0,0,0.0,0,0,0,False,True
+opt7_compact,0,0,1134,180.0,513.29,0,0,0,0.0,0,0,0,0,0,0.0,112,1036098,0,True,True
+opt_all,935,1218,100,78.0,514.2,943,968,83,9898.557,99,225,75,47,34,0.0,66,526656,2,True,True

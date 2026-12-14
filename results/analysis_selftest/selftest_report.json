@@ -1,0 +1,247 @@
+{
+  "selftest_pass": true,
+  "n_checks": 38,
+  "n_failed": 0,
+  "crossover_recovered_err_pct": 0.36749469469425616,
+  "measured_crossover_err_pct_max": 3.299594987746388,
+  "e2e_median_err_pct_max": 2.175260433251874,
+  "paired_speedup_err_pct_max": 2.3720902171540295,
+  "crossover_detail_SYNTHETIC": [
+    {
+      "task": "SYNTH-A",
+      "arm": "baseline",
+      "true": 150.0,
+      "predicted": 149.67909519233115,
+      "measured": 150.08787366880912,
+      "pred_err_pct": 0.21393653844590213,
+      "meas_err_pct": 0.058582445872749155,
+      "status": "measured: bracketed by 100 and 300",
+      "discrepancy_pct": -0.27235942950328323
+    },
+    {
+      "task": "SYNTH-A",
+      "arm": "fix-synthetic",
+      "true": 210.5263157894737,
+      "predicted": 211.2999888309353,
+      "measured": 211.08464123880344,
+      "pred_err_pct": 0.36749469469425616,
+      "meas_err_pct": 0.265204588431628,
+      "status": "measured: bracketed by 100 and 300",
+      "discrepancy_pct": 0.10201954574621214
+    },
+    {
+      "task": "SYNTH-B",
+      "arm": "baseline",
+      "true": 400.0,
+      "predicted": 400.44022770368196,
+      "measured": 386.80162004901445,
+      "pred_err_pct": 0.11005692592048887,
+      "meas_err_pct": 3.299594987746388,
+      "status": "measured: bracketed by 300 and 1000",
+      "discrepancy_pct": 3.5259954839225496
+    },
+    {
+      "task": "SYNTH-B",
+      "arm": "fix-synthetic",
+      "true": 563.3802816901409,
+      "predicted": 564.2051898047564,
+      "measured": 562.0488330469691,
+      "pred_err_pct": 0.14642119034424808,
+      "meas_err_pct": 0.23633213416299892,
+      "status": "measured: bracketed by 300 and 1000",
+      "discrepancy_pct": 0.38366003645934194
+    }
+  ],
+  "checks": [
+    {
+      "check": "live_003: exactly one run row",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "check": "live_003: turns == pilot_summary.turns",
+      "pass": true,
+      "detail": "26 vs 26"
+    },
+    {
+      "check": "live_003: llm_requests == pilot_summary.llm_requests",
+      "pass": true,
+      "detail": "25 vs 25"
+    },
+    {
+      "check": "live_003: tool_calls == pilot_summary.tool_calls",
+      "pass": true,
+      "detail": "24 vs 24"
+    },
+    {
+      "check": "live_003: input_tokens == pilot_summary.input_tokens_uncached",
+      "pass": true,
+      "detail": "82205 vs 82205"
+    },
+    {
+      "check": "live_003: cache_read_tokens == pilot_summary.cache_read_tokens",
+      "pass": true,
+      "detail": "315520 vs 315520"
+    },
+    {
+      "check": "live_003: output_tokens == pilot_summary.output_tokens",
+      "pass": true,
+      "detail": "3518 vs 3518"
+    },
+    {
+      "check": "live_003: spend_usd == pilot_summary.api_spend_usd",
+      "pass": true,
+      "detail": "0.14184225 vs 0.14184"
+    },
+    {
+      "check": "live_003: rate_limit_wait_s == pilot_summary.rate_limit_wait_s",
+      "pass": true,
+      "detail": "733.7341945800781 vs 733.73"
+    },
+    {
+      "check": "live_003: e2e_wall_s == pilot_summary.agent_span_s",
+      "pass": true,
+      "detail": "899.6546267089843 vs 899.65"
+    },
+    {
+      "check": "live_003: bucket generation within 1 ms of pilot_summary",
+      "pass": true,
+      "detail": "1.8793 vs 1.879"
+    },
+    {
+      "check": "live_003: bucket ttft_roundtrip within 1 ms of pilot_summary",
+      "pass": true,
+      "detail": "17.8126 vs 17.813"
+    },
+    {
+      "check": "live_003: bucket tool_execution within 1 ms of pilot_summary",
+      "pass": true,
+      "detail": "146.1081 vs 146.108"
+    },
+    {
+      "check": "live_003: bucket harness_overhead within 1 ms of pilot_summary",
+      "pass": true,
+      "detail": "0.1055 vs 0.106"
+    },
+    {
+      "check": "live_003: task_pass == False",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "check": "live_003: net e2e = buckets + gaps (<=1 ms)",
+      "pass": true,
+      "detail": "165.9204321289062 vs 165.90551074218752+0.01435107421875 (agent start/end slack)"
+    },
+    {
+      "check": "live_003: rate-limit wait separate from buckets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "live_003: censoring flagged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "live_003: n=1 spread stated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "live_003: measured crossover marked not determinable",
+      "pass": true,
+      "detail": "not determinable: only 1 speed level tested"
+    },
+    {
+      "check": "live_003: predicted crossover = out/nongen",
+      "pass": true,
+      "detail": "21.448"
+    },
+    {
+      "check": "live_003: provenance on every row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: 2x5x3x2 = 60 run rows",
+      "pass": true,
+      "detail": "60"
+    },
+    {
+      "check": "synthetic: every row labelled synthetic",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: fixture only under results/analysis_selftest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: 20 aggregate cells, each 3 repeats",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: n=3 spread kind is min-max",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: pass/fail counted (SYNTH-B baseline 2/3)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: injected 20 s rate-limit wait recovered and excluded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: zero rate-limit wait elsewhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: median e2e within 3% of noise-free truth",
+      "pass": true,
+      "detail": "worst 2.18%"
+    },
+    {
+      "check": "synthetic: 4 time-model rows (2 tasks x 2 arms)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: predicted crossover within 5% of truth",
+      "pass": true,
+      "detail": "max 0.37%"
+    },
+    {
+      "check": "synthetic: measured crossover found and within 5%",
+      "pass": true,
+      "detail": "[0.06, 0.27, 3.3, 0.24]"
+    },
+    {
+      "check": "synthetic: 10 paired rows (2 tasks x 5 levels), 3 pairs each",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: paired speedup within 5% of truth",
+      "pass": true,
+      "detail": "worst 2.37%"
+    },
+    {
+      "check": "synthetic: paired spread reported",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic: provenance on every row",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

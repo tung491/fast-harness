@@ -1,0 +1,13 @@
+# OpenRouter paced-replay sweep, both arms (RP-004 sec 3/4/9; Amendment 4). Written 2026-11-30 by experiment-runner.
+# Activation (once, recorded; the driver applies it): colima status >/dev/null 2>&1 || colima start; source /Users/tung491/orca/projects/fast_harness/experiments/env.sh
+# No API calls: run_task.sh replay mode uses a dummy key; keys are unset in the replay environment.
+# Launch (detached, kept awake):
+nohup caffeinate -ims /bin/bash /Users/tung491/orca/projects/fast_harness/results/baseline_replay/driver/sweep.sh >> /Users/tung491/orca/projects/fast_harness/results/baseline_replay/sweep.log 2>&1 < /dev/null &
+# Resume: re-run the same launch line; cells with exit_code are skipped; interrupted run dirs move to _interrupted/.
+# Per run (issued by driver): FH_ARM=<arm> FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=<r> /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay <tps> <task> /Users/tung491/orca/projects/fast_harness/experiments/runs/<arm>_replay/<task>/<tps>/rep<r> /Users/tung491/orca/projects/fast_harness/experiments/runs/<arm>_live/<task>/rep<r>/recording
+# Replay TTFT: the per-request TTFT recorded at the proxy during that recording's live OpenRouter->Cerebras run (includes the relay hop).
+# Arm config: run_task.sh takes maxTokens, prompt, route/model, isolation flags from the recording's run dir; FH_ARM selects the tool set (fix = codemode).
+# Order per arm: repeat 1 (all 10 tasks, tasks.json order) -> repeat 2 -> repeat 3; speed order per task = rotation of (30,100,300,1000) starting at index (rep-1+task_pos) mod 4.
+# Host sleep: pmset -g log Sleep entries inside each run window -> run moved to experiments/runs/<arm>_replay/_invalid/, re-run, cap 3.
+# Records: results/<arm>_replay/records/<task>__<tps>__rep<r>.json ; status: results/<arm>_replay/status.json ; driver.pid, driver.log there.
+# Pause between runs: touch results/<arm>_replay/HOLD ; stop all: kill $(cat /Users/tung491/orca/projects/fast_harness/results/baseline_replay/sweep.pid) $(cat /Users/tung491/orca/projects/fast_harness/results/<arm>_replay/driver.pid)

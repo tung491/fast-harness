@@ -1,0 +1,164 @@
+{
+  "schema": "fh-live-status/2",
+  "updated_utc": "2026-11-30T13:58:44.749849+00:00",
+  "arm": "baseline",
+  "route": "openrouter (pinned cerebras/fp16, no fallbacks)",
+  "reps": 3,
+  "runs": {
+    "sanitize-git-repo/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sanitize-git-repo/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sanitize-git-repo/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "db-wal-recovery/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "db-wal-recovery/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "db-wal-recovery/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "large-scale-text-editing/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "large-scale-text-editing/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "large-scale-text-editing/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "mailman/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "mailman/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "mailman/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "modernize-scientific-stack/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "modernize-scientific-stack/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "modernize-scientific-stack/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "extract-elf/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "extract-elf/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "extract-elf/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "pypi-server/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "pypi-server/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "pypi-server/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "prove-plus-comm/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "prove-plus-comm/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "prove-plus-comm/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-with-gcov/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-with-gcov/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-with-gcov/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-db-truncate/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-db-truncate/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2",
+      "invalid_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-db-truncate/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3",
+      "invalid_attempts": [],
+      "state": "pending"
+    }
+  },
+  "n_runs": 30,
+  "n_done": 0,
+  "n_valid": 0,
+  "cost_usd_usage_sum": 0.0,
+  "credit_stop": "stopped_utc=2026-11-30T13:58:44Z\nreason=limit_remaining_usd 9.872718945999999 < floor_usd 100\nresume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh baseline 3 >> /Users/tung491/orca/projects/fast_harness/results/baseline_live/driver.log 2>&1 < /dev/null"
+}

@@ -1,0 +1,13 @@
+{
+  "SYNTHETIC": "self-test fixture, not measured data",
+  "synthetic": true,
+  "task_id": "SYNTH-A",
+  "arm": "fix-synthetic",
+  "level": "300",
+  "repeat": "3",
+  "mode": "synthetic",
+  "model": "synthetic",
+  "pi_version": "synthetic",
+  "date_utc": "2026-11-30T00:00:00+00:00",
+  "pacing_tok_s": 300.0
+}

@@ -1,0 +1,13 @@
+{
+  "rec_dir": "/Users/tung491/orca/projects/fast_harness/experiments/proxy/test/work/rec_mock",
+  "tps": 100,
+  "ttft": "recorded",
+  "token_weight": "chars",
+  "n_requests": 1,
+  "n_diverged": 0,
+  "diverged": false,
+  "first_divergent_index": null,
+  "n_exhausted": 0,
+  "n_recorded": 2,
+  "updated_utc": "2026-12-02T00:59:35.785Z"
+}

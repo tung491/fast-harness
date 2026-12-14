@@ -1,0 +1,2 @@
+task_id,arm,n_runs,n_levels,levels_tested,fit_a_tok,fit_b_nongen_s,predicted_crossover_tok_s,measured_crossover_tok_s,measured_crossover_status,discrepancy_pct,max_level_fit_residual_pct,ols_total_a_tok,ols_total_b_s,ols_total_crossover_tok_s,synthetic,source_run_dirs
+sqlite-with-gcov,baseline,1,1,native@1872,3517.9999999999995,164.02625415039063,21.447786015856057,,not determinable: only 1 speed level tested,,0.0,,,,False,/Users/tung491/orca/projects/fast_harness/experiments/runs/pilot/live_003

@@ -1,0 +1,45 @@
+{
+  "bucket_check_pass": true,
+  "n_turns_csv": 4,
+  "n_turn_start": 4,
+  "n_turn_end": 4,
+  "tolerance_ms": 1.0,
+  "turns": [
+    {
+      "turn": 0,
+      "raw_turn_wall_ms": 2253.863525390625,
+      "rate_limit_wait_ms": 0.0,
+      "bucket_sum_ms": 2253.863525390625,
+      "sum_plus_rl_minus_wall_ms": 0.0,
+      "min_bucket_ms": 18.727783203125,
+      "pass": true
+    },
+    {
+      "turn": 1,
+      "raw_turn_wall_ms": 904.5,
+      "rate_limit_wait_ms": 0.0,
+      "bucket_sum_ms": 904.5,
+      "sum_plus_rl_minus_wall_ms": 0.0,
+      "min_bucket_ms": 3.48681640625,
+      "pass": true
+    },
+    {
+      "turn": 2,
+      "raw_turn_wall_ms": 60598.938720703125,
+      "rate_limit_wait_ms": 0.0,
+      "bucket_sum_ms": 60598.938720703125,
+      "sum_plus_rl_minus_wall_ms": 0.0,
+      "min_bucket_ms": 4.39208984375,
+      "pass": true
+    },
+    {
+      "turn": 3,
+      "raw_turn_wall_ms": 341.803955078125,
+      "rate_limit_wait_ms": 341.803955078125,
+      "bucket_sum_ms": 0.0,
+      "sum_plus_rl_minus_wall_ms": 0.0,
+      "min_bucket_ms": 0.0,
+      "pass": true
+    }
+  ]
+}

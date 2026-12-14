@@ -1,0 +1,551 @@
+{
+  "all_runs": {
+    "n_runs": 30,
+    "n_turns": 783,
+    "ttft_roundtrip_total_s": 482.25114990234374,
+    "tool_execution_total_s": 5913.132594970703,
+    "harness_overhead_total_s": 3.057946533203125,
+    "A_fewer_round_trips": {
+      "removed_s_lo": 96.78225219726562,
+      "removed_turns_lo": 162,
+      "pct_of_bucket_lo": 20.068848403340066,
+      "removed_s_hi": 450.376162109375,
+      "removed_turns_hi": 723,
+      "pct_of_bucket_hi": 93.39037598989168,
+      "parallel_tool_saving_s": 7.7385654296875
+    },
+    "F_compact_tool_results": {
+      "ols_ttft_ms_per_uncached_input_token": 0.02901827027693608,
+      "intercept_ms": 595.0459057399441,
+      "uncached_input_tokens_total": 562756,
+      "removed_s_if_50pct_uncached_removed": 8.16510285398372,
+      "pct_of_bucket": 1.6931225266413903
+    },
+    "median_turn_ttft_ms": 545.858154296875,
+    "tool_side": {
+      "n_calls": 753,
+      "median_call_ms": 193.9228515625,
+      "frac_calls_under_1s": 0.8658698539176627,
+      "n_calls_ge_10s": 28,
+      "time_in_calls_ge_10s_s": 5560.726802734375,
+      "pct_tool_time_in_calls_ge_10s": 94.04028598080043,
+      "floor_ms(median call <1s)": 186.1798095703125,
+      "C_warm_removed_s(floor->20ms)": 117.65922180175781,
+      "D_readonly_tool_time_s": 2645.816717529297,
+      "top_calls": [
+        {
+          "run": "large-scale-text-editing/rep2",
+          "turn": 4,
+          "tool": "bash",
+          "dur_ms": 1196590.6115722656,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "large-scale-text-editing/rep1",
+          "turn": 14,
+          "tool": "bash",
+          "dur_ms": 1114877.8820800781,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "db-wal-recovery/rep2",
+          "turn": 40,
+          "tool": "bash",
+          "dur_ms": 866175.1147460938,
+          "cmd": "grep -R \"apple\" -R / -n 2>/dev/null | head"
+        },
+        {
+          "run": "db-wal-recovery/rep3",
+          "turn": 39,
+          "tool": "bash",
+          "dur_ms": 865952.2238769531,
+          "cmd": "grep -Ril \"main.db\" / -n 2>/dev/null | head"
+        },
+        {
+          "run": "db-wal-recovery/rep1",
+          "turn": 54,
+          "tool": "bash",
+          "dur_ms": 849791.0588378906,
+          "cmd": "grep -R \"INSERT INTO items\" -n / 2>/dev/null | head"
+        },
+        {
+          "run": "large-scale-text-editing/rep1",
+          "turn": 4,
+          "tool": "bash",
+          "dur_ms": 70094.81591796875,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "sqlite-with-gcov/rep1",
+          "turn": 11,
+          "tool": "bash",
+          "dur_ms": 55888.054931640625,
+          "cmd": "apt-get update -y && apt-get install -y build-essential"
+        },
+        {
+          "run": "large-scale-text-editing/rep3",
+          "turn": 3,
+          "tool": "bash",
+          "dur_ms": 45215.8486328125,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "sqlite-with-gcov/rep3",
+          "turn": 9,
+          "tool": "bash",
+          "dur_ms": 36485.022705078125,
+          "cmd": "apt-get install -y build-essential"
+        },
+        {
+          "run": "sqlite-with-gcov/rep2",
+          "turn": 9,
+          "tool": "bash",
+          "dur_ms": 36443.550537109375,
+          "cmd": "apt-get install -y build-essential"
+        }
+      ]
+    },
+    "E_trim_protocol_overhead_pct_upper": 1.4936815072203506
+  },
+  "without_timed_out_runs": {
+    "n_runs": 25,
+    "n_turns": 622,
+    "ttft_roundtrip_total_s": 399.90181201171873,
+    "tool_execution_total_s": 920.41956640625,
+    "harness_overhead_total_s": 2.462239990234375,
+    "A_fewer_round_trips": {
+      "removed_s_lo": 52.14995263671875,
+      "removed_turns_lo": 82,
+      "pct_of_bucket_lo": 13.0406892567895,
+      "removed_s_hi": 370.67102685546877,
+      "removed_turns_hi": 572,
+      "pct_of_bucket_hi": 92.69050945050645,
+      "parallel_tool_saving_s": 7.7385654296875
+    },
+    "F_compact_tool_results": {
+      "ols_ttft_ms_per_uncached_input_token": 0.028038218078655138,
+      "intercept_ms": 619.8987174930539,
+      "uncached_input_tokens_total": 510903,
+      "removed_s_if_50pct_uncached_removed": 7.162404865519573,
+      "pct_of_bucket": 1.7910408631280934
+    },
+    "median_turn_ttft_ms": 565.822509765625,
+    "tool_side": {
+      "n_calls": 597,
+      "median_call_ms": 197.239013671875,
+      "frac_calls_under_1s": 0.8408710217755444,
+      "n_calls_ge_10s": 22,
+      "time_in_calls_ge_10s_s": 597.245095703125,
+      "pct_tool_time_in_calls_ge_10s": 64.88835282316414,
+      "floor_ms(median call <1s)": 185.94189453125,
+      "C_warm_removed_s(floor->20ms)": 93.14653881835937,
+      "D_readonly_tool_time_s": 44.6476767578125,
+      "top_calls": [
+        {
+          "run": "sqlite-with-gcov/rep1",
+          "turn": 11,
+          "tool": "bash",
+          "dur_ms": 55888.054931640625,
+          "cmd": "apt-get update -y && apt-get install -y build-essential"
+        },
+        {
+          "run": "large-scale-text-editing/rep3",
+          "turn": 3,
+          "tool": "bash",
+          "dur_ms": 45215.8486328125,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "sqlite-with-gcov/rep3",
+          "turn": 9,
+          "tool": "bash",
+          "dur_ms": 36485.022705078125,
+          "cmd": "apt-get install -y build-essential"
+        },
+        {
+          "run": "sqlite-with-gcov/rep2",
+          "turn": 9,
+          "tool": "bash",
+          "dur_ms": 36443.550537109375,
+          "cmd": "apt-get install -y build-essential"
+        },
+        {
+          "run": "large-scale-text-editing/rep3",
+          "turn": 15,
+          "tool": "bash",
+          "dur_ms": 35029.04736328125,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "mailman/rep1",
+          "turn": 68,
+          "tool": "bash",
+          "dur_ms": 32639.209716796875,
+          "cmd": "python3 /app/eval.py"
+        },
+        {
+          "run": "mailman/rep1",
+          "turn": 56,
+          "tool": "bash",
+          "dur_ms": 31776.591552734375,
+          "cmd": "python3 /app/eval.py"
+        },
+        {
+          "run": "large-scale-text-editing/rep3",
+          "turn": 24,
+          "tool": "bash",
+          "dur_ms": 31680.137451171875,
+          "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+        },
+        {
+          "run": "mailman/rep2",
+          "turn": 49,
+          "tool": "bash",
+          "dur_ms": 31451.754150390625,
+          "cmd": "python3 /app/eval.py"
+        },
+        {
+          "run": "mailman/rep3",
+          "turn": 61,
+          "tool": "bash",
+          "dur_ms": 30861.091796875,
+          "cmd": "python3 eval.py"
+        }
+      ]
+    },
+    "E_trim_protocol_overhead_pct_upper": 1.4936815072203506
+  },
+  "per_rep": {
+    "rep1": {
+      "n_runs": 10,
+      "n_turns": 257,
+      "ttft_roundtrip_total_s": 176.11706689453126,
+      "tool_execution_total_s": 2357.1682846679687,
+      "harness_overhead_total_s": 1.08048828125,
+      "A_fewer_round_trips": {
+        "removed_s_lo": 43.312998046875,
+        "removed_turns_lo": 70,
+        "pct_of_bucket_lo": 24.593299678794473,
+        "removed_s_hi": 164.97631689453124,
+        "removed_turns_hi": 237,
+        "pct_of_bucket_hi": 93.67423600878404,
+        "parallel_tool_saving_s": 0.0
+      },
+      "F_compact_tool_results": {
+        "ols_ttft_ms_per_uncached_input_token": 0.023565564377732842,
+        "intercept_ms": 669.1871527477032,
+        "uncached_input_tokens_total": 175509,
+        "removed_s_if_50pct_uncached_removed": 2.0679843191857565,
+        "pct_of_bucket": 1.1742100613248239
+      },
+      "median_turn_ttft_ms": 592.80615234375,
+      "tool_side": {
+        "n_calls": 247,
+        "median_call_ms": 195.715087890625,
+        "frac_calls_under_1s": 0.8137651821862348,
+        "n_calls_ge_10s": 10,
+        "time_in_calls_ge_10s_s": 2229.3642912597657,
+        "pct_tool_time_in_calls_ge_10s": 94.57807088957139,
+        "floor_ms(median call <1s)": 189.983642578125,
+        "C_warm_removed_s(floor->20ms)": 39.80651416015625,
+        "D_readonly_tool_time_s": 876.0704892578125,
+        "top_calls": [
+          {
+            "run": "large-scale-text-editing/rep1",
+            "turn": 14,
+            "tool": "bash",
+            "dur_ms": 1114877.8820800781,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "db-wal-recovery/rep1",
+            "turn": 54,
+            "tool": "bash",
+            "dur_ms": 849791.0588378906,
+            "cmd": "grep -R \"INSERT INTO items\" -n / 2>/dev/null | head"
+          },
+          {
+            "run": "large-scale-text-editing/rep1",
+            "turn": 4,
+            "tool": "bash",
+            "dur_ms": 70094.81591796875,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "sqlite-with-gcov/rep1",
+            "turn": 11,
+            "tool": "bash",
+            "dur_ms": 55888.054931640625,
+            "cmd": "apt-get update -y && apt-get install -y build-essential"
+          },
+          {
+            "run": "mailman/rep1",
+            "turn": 68,
+            "tool": "bash",
+            "dur_ms": 32639.209716796875,
+            "cmd": "python3 /app/eval.py"
+          },
+          {
+            "run": "mailman/rep1",
+            "turn": 56,
+            "tool": "bash",
+            "dur_ms": 31776.591552734375,
+            "cmd": "python3 /app/eval.py"
+          },
+          {
+            "run": "mailman/rep1",
+            "turn": 66,
+            "tool": "bash",
+            "dur_ms": 26086.1376953125,
+            "cmd": "mailman --run-as-root restart"
+          },
+          {
+            "run": "mailman/rep1",
+            "turn": 67,
+            "tool": "bash",
+            "dur_ms": 19451.572509765625,
+            "cmd": "mailman --run-as-root create reading-group@local.edu"
+          },
+          {
+            "run": "sqlite-with-gcov/rep1",
+            "turn": 12,
+            "tool": "bash",
+            "dur_ms": 18407.48486328125,
+            "cmd": "cd /app/sqlite && make -f Makefile.linux-generic sqlite3 CFLAGS=\"-fprofile-arcs -ftest-coverage -O0 -g\""
+          },
+          {
+            "run": "sqlite-with-gcov/rep1",
+            "turn": 16,
+            "tool": "bash",
+            "dur_ms": 10351.483154296875,
+            "cmd": "cd /app/sqlite && make -f Makefile.linux-generic sqlite3 CFLAGS=\"-fprofile-arcs -ftest-coverage -O0 -g\""
+          }
+        ]
+      }
+    },
+    "rep2": {
+      "n_runs": 10,
+      "n_turns": 258,
+      "ttft_roundtrip_total_s": 153.5837082519531,
+      "tool_execution_total_s": 2321.8198037109373,
+      "harness_overhead_total_s": 0.98902392578125,
+      "A_fewer_round_trips": {
+        "removed_s_lo": 23.463296630859375,
+        "removed_turns_lo": 45,
+        "pct_of_bucket_lo": 15.277204137022126,
+        "removed_s_hi": 144.08017163085938,
+        "removed_turns_hi": 238,
+        "pct_of_bucket_hi": 93.81214535756406,
+        "parallel_tool_saving_s": 7.7385654296875
+      },
+      "F_compact_tool_results": {
+        "ols_ttft_ms_per_uncached_input_token": 0.022637362621445303,
+        "intercept_ms": 577.8278094904139,
+        "uncached_input_tokens_total": 198969,
+        "removed_s_if_50pct_uncached_removed": 2.252066701713175,
+        "pct_of_bucket": 1.4663447883539011
+      },
+      "median_turn_ttft_ms": 538.3424072265625,
+      "tool_side": {
+        "n_calls": 248,
+        "median_call_ms": 195.205322265625,
+        "frac_calls_under_1s": 0.8870967741935484,
+        "n_calls_ge_10s": 8,
+        "time_in_calls_ge_10s_s": 2206.6549177246093,
+        "pct_tool_time_in_calls_ge_10s": 95.03988699716226,
+        "floor_ms(median call <1s)": 185.27734375,
+        "C_warm_removed_s(floor->20ms)": 38.65170581054687,
+        "D_readonly_tool_time_s": 887.5947749023437,
+        "top_calls": [
+          {
+            "run": "large-scale-text-editing/rep2",
+            "turn": 4,
+            "tool": "bash",
+            "dur_ms": 1196590.6115722656,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "db-wal-recovery/rep2",
+            "turn": 40,
+            "tool": "bash",
+            "dur_ms": 866175.1147460938,
+            "cmd": "grep -R \"apple\" -R / -n 2>/dev/null | head"
+          },
+          {
+            "run": "sqlite-with-gcov/rep2",
+            "turn": 9,
+            "tool": "bash",
+            "dur_ms": 36443.550537109375,
+            "cmd": "apt-get install -y build-essential"
+          },
+          {
+            "run": "mailman/rep2",
+            "turn": 49,
+            "tool": "bash",
+            "dur_ms": 31451.754150390625,
+            "cmd": "python3 /app/eval.py"
+          },
+          {
+            "run": "sqlite-with-gcov/rep2",
+            "turn": 5,
+            "tool": "bash",
+            "dur_ms": 27623.638916015625,
+            "cmd": "cd /app/sqlite && make -j$(nproc)"
+          },
+          {
+            "run": "mailman/rep2",
+            "turn": 37,
+            "tool": "bash",
+            "dur_ms": 20387.572509765625,
+            "cmd": "mailman --run-as-root withlist reading-group@local.edu -r /tmp/set_policy_script.py"
+          },
+          {
+            "run": "sqlite-with-gcov/rep2",
+            "turn": 10,
+            "tool": "bash",
+            "dur_ms": 14623.562255859375,
+            "cmd": "cd /app/sqlite && ./configure CFLAGS='-O0 -g -fprofile-arcs -ftest-coverage' LDFLAGS='-fprofile-arcs -ftest-coverage'"
+          },
+          {
+            "run": "sqlite-with-gcov/rep2",
+            "turn": 4,
+            "tool": "bash",
+            "dur_ms": 13359.113037109375,
+            "cmd": "cd /app/sqlite && ./configure --gcov CFLAGS='-O0 -g -fprofile-arcs -ftest-coverage' LDFLAGS='-fprofile-arcs -ftest-coverage' --prefix=/app/sqlite/install"
+          },
+          {
+            "run": "mailman/rep2",
+            "turn": 32,
+            "tool": "bash",
+            "dur_ms": 6108.07958984375,
+            "cmd": "service postfix start"
+          },
+          {
+            "run": "sqlite-with-gcov/rep2",
+            "turn": 8,
+            "tool": "bash",
+            "dur_ms": 5298.6435546875,
+            "cmd": "apt-get update"
+          }
+        ]
+      }
+    },
+    "rep3": {
+      "n_runs": 10,
+      "n_turns": 268,
+      "ttft_roundtrip_total_s": 152.55037475585937,
+      "tool_execution_total_s": 1234.144506591797,
+      "harness_overhead_total_s": 0.988434326171875,
+      "A_fewer_round_trips": {
+        "removed_s_lo": 30.00595751953125,
+        "removed_turns_lo": 47,
+        "pct_of_bucket_lo": 19.66954035186907,
+        "removed_s_hi": 141.31967358398438,
+        "removed_turns_hi": 248,
+        "pct_of_bucket_hi": 92.63803763848595,
+        "parallel_tool_saving_s": 0.0
+      },
+      "F_compact_tool_results": {
+        "ols_ttft_ms_per_uncached_input_token": 0.045900482772220585,
+        "intercept_ms": 536.9713569420568,
+        "uncached_input_tokens_total": 188278,
+        "removed_s_if_50pct_uncached_removed": 4.321025547694074,
+        "pct_of_bucket": 2.8325237185483254
+      },
+      "median_turn_ttft_ms": 522.3944091796875,
+      "tool_side": {
+        "n_calls": 258,
+        "median_call_ms": 187.9984130859375,
+        "frac_calls_under_1s": 0.8953488372093024,
+        "n_calls_ge_10s": 10,
+        "time_in_calls_ge_10s_s": 1124.70759375,
+        "pct_tool_time_in_calls_ge_10s": 91.13256897735445,
+        "floor_ms(median call <1s)": 180.6005859375,
+        "C_warm_removed_s(floor->20ms)": 38.89287377929688,
+        "D_readonly_tool_time_s": 882.1514533691407,
+        "top_calls": [
+          {
+            "run": "db-wal-recovery/rep3",
+            "turn": 39,
+            "tool": "bash",
+            "dur_ms": 865952.2238769531,
+            "cmd": "grep -Ril \"main.db\" / -n 2>/dev/null | head"
+          },
+          {
+            "run": "large-scale-text-editing/rep3",
+            "turn": 3,
+            "tool": "bash",
+            "dur_ms": 45215.8486328125,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "sqlite-with-gcov/rep3",
+            "turn": 9,
+            "tool": "bash",
+            "dur_ms": 36485.022705078125,
+            "cmd": "apt-get install -y build-essential"
+          },
+          {
+            "run": "large-scale-text-editing/rep3",
+            "turn": 15,
+            "tool": "bash",
+            "dur_ms": 35029.04736328125,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "large-scale-text-editing/rep3",
+            "turn": 24,
+            "tool": "bash",
+            "dur_ms": 31680.137451171875,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -S /app/apply_macros.vim"
+          },
+          {
+            "run": "mailman/rep3",
+            "turn": 61,
+            "tool": "bash",
+            "dur_ms": 30861.091796875,
+            "cmd": "python3 eval.py"
+          },
+          {
+            "run": "sqlite-with-gcov/rep3",
+            "turn": 11,
+            "tool": "bash",
+            "dur_ms": 27768.685302734375,
+            "cmd": "cd /app/sqlite && make -j$(nproc) > make.log 2>&1 && echo built"
+          },
+          {
+            "run": "mailman/rep3",
+            "turn": 41,
+            "tool": "bash",
+            "dur_ms": 23298.722900390625,
+            "cmd": "mailman --run-as-root withlist -r configure_list.configure -l reading-group@local.edu"
+          },
+          {
+            "run": "sqlite-with-gcov/rep3",
+            "turn": 10,
+            "tool": "bash",
+            "dur_ms": 14641.695556640625,
+            "cmd": "cd /app/sqlite && ./configure CFLAGS='-O0 -g -fprofile-arcs -ftest-coverage' LDFLAGS='-fprofile-arcs -ftest-coverage' > configure2.log 2>&1 && echo configured"
+          },
+          {
+            "run": "large-scale-text-editing/rep3",
+            "turn": 6,
+            "tool": "bash",
+            "dur_ms": 13775.1181640625,
+            "cmd": "vim -Nu NONE -n -Es /app/input.csv -c \":%s/^\\s*//\" -c \":%s/\\s*$//\" -c \":%s/\\s*,\\s*/;/g\" -c \":%s/.*/\\U&/\" -c \":%s/^\\([^;]*\\);\\([^;]*\\);\\([^;]*\\)$/\\3;\\2;\\1/\" -c \""
+          }
+        ]
+      }
+    }
+  },
+  "ttft_decomposition": {
+    "n_matched_requests": 778,
+    "median_pi_ttft_ms": 546.5604248046875,
+    "median_upstream_ttft_ms": 539.109,
+    "median_local_ms": 7.461147460937497,
+    "sum_local_s": 7.200806919921875,
+    "sum_pi_ttft_s": 482.0844929199219,
+    "pct_local_of_pi_ttft": 1.4936815072203506,
+    "median_proxy_added_ms": 0.704
+  }
+}

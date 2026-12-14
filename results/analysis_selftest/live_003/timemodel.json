@@ -1,0 +1,31 @@
+[
+  {
+    "task_id": "sqlite-with-gcov",
+    "arm": "baseline",
+    "n_runs": 1,
+    "n_levels": 1,
+    "levels_tested": "native@1872",
+    "fit_a_tok": 3517.9999999999995,
+    "fit_b_nongen_s": 164.02625415039063,
+    "predicted_crossover_tok_s": 21.447786015856057,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 0.0,
+    "ols_total_a_tok": null,
+    "ols_total_b_s": null,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/pilot/live_003",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1872.0168471705183,
+        "gen": 1.879256591796875,
+        "nongen": 164.02625415039063,
+        "total": 165.90551074218752,
+        "n": 1
+      }
+    ]
+  }
+]

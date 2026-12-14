@@ -1,0 +1,25 @@
+{
+ "checked_utc": "2026-11-30T19:10:34.400Z",
+ "runs": [
+  "sanitize-git-repo/30,100,300,1000/rep1"
+ ],
+ "all_valid": true,
+ "bucket_check": "pass all 17 turns x4, 0 negative, max sum err 0 ms",
+ "pacing_err_pct": {
+  "30": 0.01,
+  "100": 0.02,
+  "300": 0.11,
+  "1000": 0.8
+ },
+ "requests": "17/17 all four (no DIVERGED_TRAJECTORY)",
+ "body_divergence": "16/17 requests diverge from index 2 in all four runs: re-executed tool outputs differ from the recording; open-loop replay still serves recorded responses",
+ "task_pass": "false x4; live recording rep1 also reward 0",
+ "replay_ttft": "recorded per-request TTFT (median 684 ms)",
+ "host_sleep": "checked, none",
+ "est_hours": {
+  "baseline": 9.5,
+  "fix": 9.3,
+  "total": 18.8,
+  "method": "status.json formula over all 3 recordings per task, per-run overhead 13.6 s measured"
+ }
+}

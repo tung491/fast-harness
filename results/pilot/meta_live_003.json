@@ -1,0 +1,33 @@
+{
+  "task_id": "sqlite-with-gcov",
+  "mode": "live",
+  "arm": "baseline",
+  "pi_package": "@earendil-works/pi-coding-agent",
+  "pi_version": "1.7.0",
+  "node_version": "v26.3.0",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "base_url": "pi default (https://api.cerebras.ai/v1)",
+  "tools": "read,bash,edit,write (routed into container via docker exec: experiments/tb2/docker-tools-ext.ts)",
+  "codemode": "disabled (-builtin:codemode, --exclude-tools codemode,tool_search)",
+  "rpm_limit": 5,
+  "tpm_limit_client": 30000,
+  "max_tokens_override": 4096,
+  "rph_limit_client": 145,
+  "pacing": "native",
+  "level": "native",
+  "repeat": "1",
+  "tb2_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+  "docker_image": "alexgshaw/sqlite-with-gcov:20251031",
+  "image_digest": [
+    "alexgshaw/sqlite-with-gcov@sha256:f986820b00c74ce75db7288719d364df313fde7c7917bea6eb6352a08431a89f"
+  ],
+  "image_arch": "amd64",
+  "host_arch": "arm64 (Colima vz + Rosetta)",
+  "container": "fh-sqlite-with-gcov-1796016074-30105",
+  "container_workdir": "/app",
+  "agent_timeout_sec": 900,
+  "verifier_timeout_sec": 900,
+  "harness_git_commit": "364899fe7ec8b48fcda7d7c88827228e6bf396c0",
+  "date_utc": "2026-11-30T05:21:15.064941+00:00"
+}

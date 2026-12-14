@@ -1,0 +1,282 @@
+{
+  "schema": "fh-baseline-native-profile/2",
+  "level": "native (live OpenRouter->Cerebras record mode)",
+  "source": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live",
+  "share_definition": "bucket / sum of four buckets over non-rate-limited turns; rate-limit wait excluded and shown separately",
+  "rule_statistic": "median share across all turns of all 10 tasks (run_protocol.md s8), all 3 reps pooled",
+  "all_runs": {
+    "n_runs": 30,
+    "n_tasks": 10,
+    "n_turns_ok": 783,
+    "pooled_time_s": {
+      "generation": 132.601248046875,
+      "ttft_roundtrip": 482.25114990234374,
+      "tool_execution": 5913.132594970703,
+      "harness_overhead": 3.057946533203125
+    },
+    "pooled_share": {
+      "generation": 0.020303227107243353,
+      "ttft_roundtrip": 0.07383983758384612,
+      "tool_execution": 0.9053887181249856,
+      "harness_overhead": 0.00046821718392486654
+    },
+    "median_turn_share": {
+      "generation": 0.1078020945121628,
+      "ttft_roundtrip": 0.5889711060176086,
+      "tool_execution": 0.23026291197716584,
+      "harness_overhead": 0.0028027642190043556
+    },
+    "median_run_share": {
+      "generation": 0.11903759218740129,
+      "ttft_roundtrip": 0.39660371504959335,
+      "tool_execution": 0.4755458364756026,
+      "harness_overhead": 0.0028091533347990826
+    },
+    "median_task_share(task-pooled)": {
+      "generation": 0.1253134576549348,
+      "ttft_roundtrip": 0.3766859527243098,
+      "tool_execution": 0.4951244130020723,
+      "harness_overhead": 0.002876176618683084
+    },
+    "rate_limit_wait_s": 120.37603735351563,
+    "rate_limit_wait_pct_of_span": 1.8096591860270004,
+    "pooled_measured_gen_tok_s": 1749.749745326533
+  },
+  "without_timed_out_runs": {
+    "n_runs": 25,
+    "n_tasks": 9,
+    "n_turns_ok": 622,
+    "pooled_time_s": {
+      "generation": 107.90594360351562,
+      "ttft_roundtrip": 399.90181201171873,
+      "tool_execution": 920.41956640625,
+      "harness_overhead": 2.462239990234375
+    },
+    "pooled_share": {
+      "generation": 0.07542233232748766,
+      "ttft_roundtrip": 0.27951683064592253,
+      "tool_execution": 0.6433398207728804,
+      "harness_overhead": 0.001721016253709277
+    },
+    "median_turn_share": {
+      "generation": 0.10370202107803966,
+      "ttft_roundtrip": 0.5765366436392236,
+      "tool_execution": 0.22913622733041017,
+      "harness_overhead": 0.0027137311396708587
+    },
+    "median_run_share": {
+      "generation": 0.12884069188124908,
+      "ttft_roundtrip": 0.43776337486331307,
+      "tool_execution": 0.4153576372842856,
+      "harness_overhead": 0.0030915433401031006
+    },
+    "median_task_share(task-pooled)": {
+      "generation": 0.12996265846470134,
+      "ttft_roundtrip": 0.418922234285605,
+      "tool_execution": 0.44795090805145027,
+      "harness_overhead": 0.0031641991982434316
+    },
+    "rate_limit_wait_s": 120.37603735351563,
+    "rate_limit_wait_pct_of_span": 7.759010415348306,
+    "pooled_measured_gen_tok_s": 1785.8423138215499
+  },
+  "without_timed_out_tasks": {
+    "n_runs": 24,
+    "n_tasks": 8,
+    "n_turns_ok": 594,
+    "pooled_time_s": {
+      "generation": 99.81709155273438,
+      "ttft_roundtrip": 385.9046171875,
+      "tool_execution": 790.9108435058594,
+      "harness_overhead": 2.3415478515625
+    },
+    "pooled_share": {
+      "generation": 0.07804465434062569,
+      "ttft_roundtrip": 0.3017298138860155,
+      "tool_execution": 0.6183947301555749,
+      "harness_overhead": 0.0018308016177839025
+    },
+    "median_turn_share": {
+      "generation": 0.10222515200136015,
+      "ttft_roundtrip": 0.5862386502782295,
+      "tool_execution": 0.23276575498458707,
+      "harness_overhead": 0.00270131511154629
+    },
+    "median_run_share": {
+      "generation": 0.13475966646799847,
+      "ttft_roundtrip": 0.44230236956721247,
+      "tool_execution": 0.3530179967338617,
+      "harness_overhead": 0.003144756442567967
+    },
+    "median_task_share(task-pooled)": {
+      "generation": 0.1340682283861024,
+      "ttft_roundtrip": 0.45299525623817744,
+      "tool_execution": 0.3620850963240593,
+      "harness_overhead": 0.0032447026015937205
+    },
+    "rate_limit_wait_s": 120.37603735351563,
+    "rate_limit_wait_pct_of_span": 8.60016127807705,
+    "pooled_measured_gen_tok_s": 1778.8636919579321
+  },
+  "per_rep": {
+    "rep1": {
+      "n_runs": 10,
+      "n_tasks": 10,
+      "n_turns_ok": 257,
+      "pooled_time_s": {
+        "generation": 43.866310546875,
+        "ttft_roundtrip": 176.11706689453126,
+        "tool_execution": 2357.1682846679687,
+        "harness_overhead": 1.08048828125
+      },
+      "pooled_share": {
+        "generation": 0.017014104234263337,
+        "ttft_roundtrip": 0.06830923540684572,
+        "tool_execution": 0.9142575792916231,
+        "harness_overhead": 0.00041908106726785504
+      },
+      "median_turn_share": {
+        "generation": 0.09566149339560691,
+        "ttft_roundtrip": 0.6161991289805221,
+        "tool_execution": 0.22576139362543943,
+        "harness_overhead": 0.0027638404934432854
+      },
+      "median_run_share": {
+        "generation": 0.11904723981501986,
+        "ttft_roundtrip": 0.34175255557438594,
+        "tool_execution": 0.5373982962763935,
+        "harness_overhead": 0.002703891144282697
+      },
+      "median_task_share(task-pooled)": {
+        "generation": 0.11904723981501986,
+        "ttft_roundtrip": 0.34175255557438594,
+        "tool_execution": 0.5373982962763935,
+        "harness_overhead": 0.002703891144282697
+      },
+      "rate_limit_wait_s": 0.0,
+      "rate_limit_wait_pct_of_span": 0.0,
+      "pooled_measured_gen_tok_s": 1717.5823327901792
+    },
+    "rep2": {
+      "n_runs": 10,
+      "n_tasks": 10,
+      "n_turns_ok": 258,
+      "pooled_time_s": {
+        "generation": 45.4416025390625,
+        "ttft_roundtrip": 153.58370825195314,
+        "tool_execution": 2321.8198037109373,
+        "harness_overhead": 0.9890239257812501
+      },
+      "pooled_share": {
+        "generation": 0.018019266948060896,
+        "ttft_roundtrip": 0.06090158980388243,
+        "tool_execution": 0.9206869588808493,
+        "harness_overhead": 0.00039218436720738035
+      },
+      "median_turn_share": {
+        "generation": 0.11504531155796073,
+        "ttft_roundtrip": 0.5771020169677334,
+        "tool_execution": 0.22963250139419378,
+        "harness_overhead": 0.002907592792445576
+      },
+      "median_run_share": {
+        "generation": 0.10325626919632744,
+        "ttft_roundtrip": 0.38813317480272536,
+        "tool_execution": 0.5058962323467145,
+        "harness_overhead": 0.0027375251769560733
+      },
+      "median_task_share(task-pooled)": {
+        "generation": 0.10325626919632744,
+        "ttft_roundtrip": 0.38813317480272536,
+        "tool_execution": 0.5058962323467145,
+        "harness_overhead": 0.0027375251769560733
+      },
+      "rate_limit_wait_s": 120.37603735351563,
+      "rate_limit_wait_pct_of_span": 4.555662468241394,
+      "pooled_measured_gen_tok_s": 1755.681920139561
+    },
+    "rep3": {
+      "n_runs": 10,
+      "n_tasks": 10,
+      "n_turns_ok": 268,
+      "pooled_time_s": {
+        "generation": 43.2933349609375,
+        "ttft_roundtrip": 152.55037475585937,
+        "tool_execution": 1234.144506591797,
+        "harness_overhead": 0.988434326171875
+      },
+      "pooled_share": {
+        "generation": 0.030254396493285228,
+        "ttft_roundtrip": 0.10660577493573335,
+        "tool_execution": 0.8624490875126046,
+        "harness_overhead": 0.0006907410583767501
+      },
+      "median_turn_share": {
+        "generation": 0.10853622724940444,
+        "ttft_roundtrip": 0.5640075898721664,
+        "tool_execution": 0.23604927822084415,
+        "harness_overhead": 0.002728603865479911
+      },
+      "median_run_share": {
+        "generation": 0.12488453703356305,
+        "ttft_roundtrip": 0.4276482792720388,
+        "tool_execution": 0.4329070122341282,
+        "harness_overhead": 0.002859962184894702
+      },
+      "median_task_share(task-pooled)": {
+        "generation": 0.12488453703356303,
+        "ttft_roundtrip": 0.4276482792720388,
+        "tool_execution": 0.43290701223412825,
+        "harness_overhead": 0.0028599621848947017
+      },
+      "rate_limit_wait_s": 0.0,
+      "rate_limit_wait_pct_of_span": 0.0,
+      "pooled_measured_gen_tok_s": 1776.1163483797113
+    }
+  },
+  "timed_out_runs": [
+    "db-wal-recovery/rep1",
+    "db-wal-recovery/rep2",
+    "db-wal-recovery/rep3",
+    "large-scale-text-editing/rep1",
+    "large-scale-text-editing/rep2"
+  ],
+  "tasks_with_timeouts": [
+    "db-wal-recovery",
+    "large-scale-text-editing"
+  ],
+  "winners": {
+    "all_runs": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution",
+      "median_run": "tool_execution"
+    },
+    "without_timed_out_runs": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution",
+      "median_run": "ttft_roundtrip"
+    },
+    "without_timed_out_tasks": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution",
+      "median_run": "ttft_roundtrip"
+    }
+  },
+  "winners_per_rep": {
+    "rep1": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution"
+    },
+    "rep2": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution"
+    },
+    "rep3": {
+      "registered_median_turn": "ttft_roundtrip",
+      "pooled_time": "tool_execution"
+    }
+  },
+  "provider_all_cerebras": true,
+  "passes": 14,
+  "timed_out_n": 5
+}

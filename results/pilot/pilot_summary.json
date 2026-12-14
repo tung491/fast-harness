@@ -1,0 +1,84 @@
+{
+  "task_id": "sqlite-with-gcov",
+  "date": "2026-11-30",
+  "pi_version": "1.7.0",
+  "model": "gpt-oss-120b",
+  "provider": "cerebras (direct, native speed, no proxy)",
+  "reported_run": "experiments/runs/pilot/live_003",
+  "turns": 26,
+  "llm_requests": 25,
+  "tool_calls": 24,
+  "parallel_tool_call_messages": 0,
+  "input_tokens_uncached": 82205,
+  "cache_read_tokens": 315520,
+  "output_tokens": 3518,
+  "total_tokens_processed": 401243,
+  "api_spend_usd": 0.14184,
+  "rate_limit_wait_s": 733.73,
+  "rate_limit_wait_share_of_agent_span": 0.816,
+  "agent_span_s": 899.65,
+  "agent_timed_out": true,
+  "net_bucket_time_s": 165.9,
+  "bucket_totals_s": {
+    "generation": 1.879,
+    "ttft_roundtrip": 17.813,
+    "tool_execution": 146.108,
+    "harness_overhead": 0.106
+  },
+  "bucket_check_pass": true,
+  "bucket_check_turns_passed": "26/26",
+  "bucket_check_tolerance_ms": 1,
+  "task_pass": false,
+  "verifier": "tests/test.sh reward=0 (sqlite3 not built before 900 s agent timeout)",
+  "attempts": [
+    {
+      "run": "live_001",
+      "harness": "v1 (client RPM 5 only)",
+      "turns": 6,
+      "requests": 6,
+      "in": 7044,
+      "cache_read": 24192,
+      "out": 847,
+      "usd": 0.01157,
+      "bucket_check_pass": true,
+      "task_pass": false,
+      "end": "429 token_quota_exceeded (TPM) ended agent; pi does not retry it"
+    },
+    {
+      "run": "live_002",
+      "harness": "v2 (+sliding-window TPM limiter)",
+      "turns": 4,
+      "requests": 4,
+      "in": 6205,
+      "cache_read": 11776,
+      "out": 518,
+      "usd": 0.00668,
+      "bucket_check_pass": true,
+      "task_pass": false,
+      "end": "429 TPM again: provider reserves min(max_tokens,16384) per request, pi default max_tokens 40960"
+    },
+    {
+      "run": "live_003",
+      "harness": "v3 (header-aware TPM pacing + modelOverrides maxTokens 4096)",
+      "turns": 26,
+      "requests": 25,
+      "in": 82205,
+      "cache_read": 315520,
+      "out": 3518,
+      "usd": 0.14184,
+      "bucket_check_pass": true,
+      "task_pass": false,
+      "end": "agent timeout 900 s, 82% of it rate-limit wait"
+    }
+  ],
+  "probes": "5 one-shot curl requests (~500 tokens) to measure TPM accounting, results/pilot/tpm_probe.md",
+  "totals_all_live_calls": {
+    "requests": 40,
+    "usd_approx": 0.1602
+  },
+  "harness_deviations": [
+    "pi modelOverrides gpt-oss-120b maxTokens=4096 (pi default 40960) in live_003; protocol section 2 says defaults: needs dated amendment",
+    "tools routed into the task container by experiments/tb2/docker-tools-ext.ts (built-in tool schemas, docker exec backend); pi runs on host",
+    "no record/replay proxy in the live path (RR-003 proxy not built yet); live_003 cannot be replayed"
+  ]
+}

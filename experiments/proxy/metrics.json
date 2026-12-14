@@ -1,0 +1,8 @@
+{
+  "tests_pass": true,
+  "pacing_err_pct_max": 0.165,
+  "modes": 2,
+  "pi_e2e_pass": true,
+  "pi_e2e_replay_divergences": 0,
+  "record_added_latency_ttft_path_ms_max": 2.454
+}

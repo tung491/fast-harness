@@ -1,0 +1,15 @@
+# RP-004 full analysis (both arms, 5 levels). Written 2026-12-01 by experiment-runner. No network, no API calls, .env never read.
+# Activation (workspace's own, recorded once): source /Users/tung491/orca/projects/fast_harness/experiments/env.sh   (python3 = /opt/homebrew/bin/python3, Python 3.14.6, stdlib only)
+# 1) Analysis + its self-test + report (writes results/final/*, log results/final/run.log, rc results/final/exit_code):
+/bin/zsh /Users/tung491/orca/projects/fast_harness/experiments/analysis/run_full.sh
+#    = python3 -B experiments/analysis/full_analysis.py && python3 -B experiments/analysis/selftest_full.py && python3 -B experiments/analysis/write_report.py
+# 2) Original analyze.py self-test (hard-coded output results/analysis_selftest/, rc experiments/analysis/exit_code):
+/bin/zsh /Users/tung491/orca/projects/fast_harness/experiments/analysis/run_selftest.sh
+# Inputs (read-only): results/{baseline,fix}_live/status.json, results/{baseline,fix}_replay/{status.json,records/,driver_waits.jsonl},
+#   experiments/runs/{baseline,fix}_live/<task>/rep<k>/, experiments/runs/{baseline,fix}_replay/<task>/<tps>/rep<k>/,
+#   results/baseline_native/profile.json (cross-check only), results/pilot/pilot_summary.json (SC-002).
+# Never read: experiments/runs/superseded_direct_cerebras/, results/superseded_direct_cerebras/, any _invalid/ (asserted in full_analysis.py guard()).
+# Outputs: results.json, run_records.csv (300 rows), per_turn.csv (7890 turns), cells_task_level.csv, paired_pairs.csv, validity_task_level.csv,
+#   levels_curve.csv (plot data: bucket times/shares vs speed per arm/subset), amdahl_task_fits.csv, analysis.md, spec_trace.md,
+#   selftest_full_report.json, checkpoint/run_rows.jsonl, run.log, exit_code.
+# Plot figures are NOT produced here: a results-plotter dispatch is owed (data: levels_curve.csv, per_turn.csv, paired_pairs.csv, run_records.csv).

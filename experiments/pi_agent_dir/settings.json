@@ -1,0 +1,12 @@
+{
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write"
+  ],
+  "extensions": [
+    "-builtin:codemode",
+    "-builtin:tool-search"
+  ]
+}

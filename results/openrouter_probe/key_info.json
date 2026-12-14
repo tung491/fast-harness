@@ -1,0 +1,61 @@
+{
+  "status": 200,
+  "body": {
+    "data": {
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 10,
+      "limit_reset": null,
+      "limit_remaining": 9.929798846,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 10,
+          "spend_usd": 0.070201154,
+          "remaining_usd": 9.929798846,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 10,
+        "spend_usd": 0.070201154,
+        "remaining_usd": 9.929798846,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0.070201154,
+      "usage_daily": 0.070201154,
+      "usage_weekly": 0.070201154,
+      "usage_monthly": 0.070201154,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": false,
+      "expires_at": null,
+      "organization_id": null,
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 3,
+        "limit": 1000,
+        "remaining": 997
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  }
+}

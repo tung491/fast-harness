@@ -1,0 +1,501 @@
+{
+  "schema": "fh-live-status/2",
+  "updated_utc": "2026-12-02T10:18:26.308325+00:00",
+  "arm": "opt6_protocol",
+  "route": "openrouter (pinned cerebras/fp16, no fallbacks)",
+  "reps": 3,
+  "runs": {
+    "sanitize-git-repo/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sanitize-git-repo/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 18,
+      "llm_requests": 18,
+      "recorded_requests": 18,
+      "input_tokens": 81678,
+      "output_tokens": 6679,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 17.98889923095703,
+      "active_s_pi_process": 17.98889923095703,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.093808,
+      "n_container_execs": 1
+    },
+    "sanitize-git-repo/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sanitize-git-repo/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 17,
+      "llm_requests": 17,
+      "recorded_requests": 17,
+      "input_tokens": 54552,
+      "output_tokens": 3440,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 20.272523164749146,
+      "active_s_pi_process": 20.272523164749146,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.149308,
+      "n_container_execs": 1
+    },
+    "sanitize-git-repo/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sanitize-git-repo/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "db-wal-recovery/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/db-wal-recovery/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 32,
+      "llm_requests": 31,
+      "recorded_requests": 31,
+      "input_tokens": 10291,
+      "output_tokens": 3813,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 900.1847891807556,
+      "active_s_pi_process": 900.1847891807556,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.026218,
+      "n_container_execs": 1
+    },
+    "db-wal-recovery/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/db-wal-recovery/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 56,
+      "llm_requests": 55,
+      "recorded_requests": 55,
+      "input_tokens": 21010,
+      "output_tokens": 10887,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 900.4804012775421,
+      "active_s_pi_process": 900.4804012775421,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.072952,
+      "n_container_execs": 1
+    },
+    "db-wal-recovery/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/db-wal-recovery/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "large-scale-text-editing/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/large-scale-text-editing/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 53,
+      "llm_requests": 53,
+      "recorded_requests": 53,
+      "input_tokens": 34951,
+      "output_tokens": 33292,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 341.70651292800903,
+      "active_s_pi_process": 341.70651292800903,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.123128,
+      "n_container_execs": 1
+    },
+    "large-scale-text-editing/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/large-scale-text-editing/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 9,
+      "llm_requests": 8,
+      "recorded_requests": 8,
+      "input_tokens": 3407,
+      "output_tokens": 3381,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 1200.2778868675232,
+      "active_s_pi_process": 1200.2778868675232,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.007178,
+      "n_container_execs": 1
+    },
+    "large-scale-text-editing/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/large-scale-text-editing/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "mailman/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/mailman/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 30,
+      "llm_requests": 30,
+      "recorded_requests": 30,
+      "input_tokens": 16046,
+      "output_tokens": 5841,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 38.48992204666138,
+      "active_s_pi_process": 38.48992204666138,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.057037,
+      "n_container_execs": 1
+    },
+    "mailman/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/mailman/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 12,
+      "llm_requests": 12,
+      "recorded_requests": 13,
+      "input_tokens": 7484,
+      "output_tokens": 1556,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 1800.320817232132,
+      "active_s_pi_process": 1800.320817232132,
+      "bucket_check_pass": false,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.019428,
+      "n_container_execs": 1
+    },
+    "mailman/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/mailman/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "modernize-scientific-stack/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/modernize-scientific-stack/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 5,
+      "llm_requests": 5,
+      "recorded_requests": 5,
+      "input_tokens": 3418,
+      "output_tokens": 1066,
+      "task_pass": true,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 4.334565877914429,
+      "active_s_pi_process": 4.334565877914429,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.004908,
+      "n_container_execs": 1
+    },
+    "modernize-scientific-stack/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/modernize-scientific-stack/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 5,
+      "llm_requests": 5,
+      "recorded_requests": 5,
+      "input_tokens": 2474,
+      "output_tokens": 1449,
+      "task_pass": true,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 4.557013988494873,
+      "active_s_pi_process": 4.557013988494873,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.005313,
+      "n_container_execs": 1
+    },
+    "modernize-scientific-stack/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/modernize-scientific-stack/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "extract-elf/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/extract-elf/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 1,
+      "llm_requests": 1,
+      "recorded_requests": 1,
+      "input_tokens": 235,
+      "output_tokens": 1835,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 2.2207627296447754,
+      "active_s_pi_process": 2.2207627296447754,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.001772,
+      "n_container_execs": 1
+    },
+    "extract-elf/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/extract-elf/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 16,
+      "llm_requests": 16,
+      "recorded_requests": 16,
+      "input_tokens": 9914,
+      "output_tokens": 6603,
+      "task_pass": true,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 16.32359290122986,
+      "active_s_pi_process": 16.32359290122986,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.020339,
+      "n_container_execs": 1
+    },
+    "extract-elf/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/extract-elf/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "pypi-server/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/pypi-server/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 24,
+      "llm_requests": 23,
+      "recorded_requests": 23,
+      "input_tokens": 16132,
+      "output_tokens": 6601,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 900.2637341022491,
+      "active_s_pi_process": 900.2637341022491,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.037387,
+      "n_container_execs": 1
+    },
+    "pypi-server/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/pypi-server/rep2",
+      "invalid_attempts": [
+        "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/_invalid/pypi-server__rep2/attempt1"
+      ],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 13,
+      "llm_requests": 12,
+      "recorded_requests": 12,
+      "input_tokens": 7147,
+      "output_tokens": 3960,
+      "task_pass": false,
+      "agent_timed_out": true,
+      "wall_s_pi_process": 900.4404051303864,
+      "active_s_pi_process": 900.4404051303864,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.011564,
+      "n_container_execs": 1
+    },
+    "pypi-server/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/pypi-server/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "prove-plus-comm/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/prove-plus-comm/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 6,
+      "llm_requests": 6,
+      "recorded_requests": 6,
+      "input_tokens": 2989,
+      "output_tokens": 5873,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 7.099196195602417,
+      "active_s_pi_process": 7.099196195602417,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.007243,
+      "n_container_execs": 1
+    },
+    "prove-plus-comm/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/prove-plus-comm/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 16,
+      "llm_requests": 16,
+      "recorded_requests": 16,
+      "input_tokens": 9925,
+      "output_tokens": 12182,
+      "task_pass": true,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 21.51535201072693,
+      "active_s_pi_process": 21.51535201072693,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.022197,
+      "n_container_execs": 1
+    },
+    "prove-plus-comm/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/prove-plus-comm/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-with-gcov/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-with-gcov/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 13,
+      "llm_requests": 13,
+      "recorded_requests": 13,
+      "input_tokens": 36391,
+      "output_tokens": 2085,
+      "task_pass": true,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 102.92025709152222,
+      "active_s_pi_process": 102.92025709152222,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.054352,
+      "n_container_execs": 1
+    },
+    "sqlite-with-gcov/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-with-gcov/rep2",
+      "invalid_attempts": [
+        "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/_invalid/sqlite-with-gcov__rep2/attempt1"
+      ],
+      "sleep_attempts": [],
+      "state": "INVALID_FINAL",
+      "invalid_reason": "agent ended on provider/transport error: 402: {\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests sett",
+      "turns": 1,
+      "llm_requests": 1,
+      "recorded_requests": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 1.316133975982666,
+      "active_s_pi_process": 1.316133975982666,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [],
+      "cost_usd_usage_sum": 0,
+      "n_container_execs": 1
+    },
+    "sqlite-with-gcov/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-with-gcov/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-db-truncate/rep1": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-db-truncate/rep1",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "valid",
+      "turns": 18,
+      "llm_requests": 18,
+      "recorded_requests": 18,
+      "input_tokens": 10392,
+      "output_tokens": 5074,
+      "task_pass": false,
+      "agent_timed_out": false,
+      "wall_s_pi_process": 20.217676162719727,
+      "active_s_pi_process": 20.217676162719727,
+      "bucket_check_pass": true,
+      "provider_pin_ok": true,
+      "providers_seen": [
+        "Cerebras"
+      ],
+      "cost_usd_usage_sum": 0.019404,
+      "n_container_execs": 1
+    },
+    "sqlite-db-truncate/rep2": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-db-truncate/rep2",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    },
+    "sqlite-db-truncate/rep3": {
+      "run_dir": "/Users/tung491/orca/projects/fast_harness/experiments/runs/opt6_protocol_live/sqlite-db-truncate/rep3",
+      "invalid_attempts": [],
+      "sleep_attempts": [],
+      "state": "pending"
+    }
+  },
+  "n_runs": 30,
+  "n_done": 19,
+  "n_valid": 18,
+  "cost_usd_usage_sum": 0.7335,
+  "credit_stop": "stopped_utc=2026-12-02T10:18:26Z\nreason=HTTP 402 during sqlite-with-gcov/rep2\nresume_cmd=/bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/record_all.sh opt6_protocol 3 >> /Users/tung491/orca/projects/fast_harness/results/opt6_protocol_live/driver.log 2>&1 < /dev/null"
+}

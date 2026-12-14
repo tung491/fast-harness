@@ -1,0 +1,292 @@
+[
+  {
+    "task_id": "db-wal-recovery",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1498",
+    "fit_a_tok": 9264.186870896607,
+    "fit_b_nongen_s": 893.8527128906251,
+    "predicted_crossover_tok_s": 10.364332666102458,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 0.007765601324946621,
+    "ols_total_a_tok": -2536.4275070348394,
+    "ols_total_b_s": 901.7607597581803,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1497.9041144980147,
+        "gen": 5.983694091796875,
+        "nongen": 894.1470991210937,
+        "total": 900.1073779296876,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "extract-elf",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1870",
+    "fit_a_tok": 12232.01717651865,
+    "fit_b_nongen_s": 22.425460693359376,
+    "predicted_crossover_tok_s": 545.4522136145365,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 10.476215765379264,
+    "ols_total_a_tok": 514827.2168916551,
+    "ols_total_b_s": -237.33985469480285,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1870.0434801508084,
+        "gen": 5.38825634765625,
+        "nongen": 20.8314091796875,
+        "total": 26.21966552734375,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "large-scale-text-editing",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1872",
+    "fit_a_tok": 8988.913406276246,
+    "fit_b_nongen_s": 845.908848063151,
+    "predicted_crossover_tok_s": 10.626338082238835,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 29.107259054678952,
+    "ols_total_a_tok": -13770103.893912645,
+    "ols_total_b_s": 8144.228121396048,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1871.9590746547938,
+        "gen": 5.216356201171875,
+        "nongen": 1194.780585205078,
+        "total": 1199.99694140625,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "mailman",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1697",
+    "fit_a_tok": 23140.887339228924,
+    "fit_b_nongen_s": 187.06133349609377,
+    "predicted_crossover_tok_s": 123.70748623852911,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 8.474486925897034,
+    "ols_total_a_tok": 4240277.809631183,
+    "ols_total_b_s": -2328.2885486833943,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1697.420512641188,
+        "gen": 16.84896240234375,
+        "nongen": 168.00636767578126,
+        "total": 185.0152158203125,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "modernize-scientific-stack",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@2292",
+    "fit_a_tok": 1255.8310620084803,
+    "fit_b_nongen_s": 3.1414842936197918,
+    "predicted_crossover_tok_s": 399.75723086027034,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 3.2632162367121444,
+    "ols_total_a_tok": 6289.813138271798,
+    "ols_total_b_s": 0.7728018082968289,
+    "ols_total_crossover_tok_s": 8138.973111532778,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 2291.7943167434096,
+        "gen": 0.546047119140625,
+        "nongen": 3.0268154296875,
+        "total": 3.572862548828125,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "prove-plus-comm",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1929",
+    "fit_a_tok": 3236.9430004786987,
+    "fit_b_nongen_s": 5.229778076171875,
+    "predicted_crossover_tok_s": 618.9446193189323,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 12.083516987190153,
+    "ols_total_a_tok": -160295.5416227479,
+    "ols_total_b_s": 91.37417447692357,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1929.1974539011744,
+        "gen": 1.48818359375,
+        "nongen": 4.674763916015625,
+        "total": 6.162947509765625,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "pypi-server",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1722",
+    "fit_a_tok": 4912.671232134358,
+    "fit_b_nongen_s": 20.261483235677083,
+    "predicted_crossover_tok_s": 242.46355387664642,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 5.037504877478603,
+    "ols_total_a_tok": 77217.42032118102,
+    "ols_total_b_s": -20.96808696331041,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1721.8820030370443,
+        "gen": 2.835269775390625,
+        "nongen": 19.466837646484375,
+        "total": 22.00601171875,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "sanitize-git-repo",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@2163",
+    "fit_a_tok": 4882.889335018614,
+    "fit_b_nongen_s": 13.944211669921875,
+    "predicted_crossover_tok_s": 350.17320810979703,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 10.211802872563352,
+    "ols_total_a_tok": -76517.11755754579,
+    "ols_total_b_s": 51.229497650436585,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 2162.8181620824325,
+        "gen": 2.2086923828125,
+        "nongen": 15.93067578125,
+        "total": 18.044535400390625,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "sqlite-db-truncate",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1611",
+    "fit_a_tok": 7643.809362973884,
+    "fit_b_nongen_s": 31.553579833984376,
+    "predicted_crossover_tok_s": 242.24856270480024,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 11.493158966939925,
+    "ols_total_a_tok": -323772.93151195155,
+    "ols_total_b_s": 231.94354847166616,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1611.1346444780636,
+        "gen": 3.93759765625,
+        "nongen": 28.618609619140628,
+        "total": 32.556207275390626,
+        "n": 3
+      }
+    ]
+  },
+  {
+    "task_id": "sqlite-with-gcov",
+    "arm": "baseline",
+    "n_runs": 3,
+    "n_levels": 1,
+    "levels_tested": "native@1749",
+    "fit_a_tok": 2248.5414085192097,
+    "fit_b_nongen_s": 109.4350048828125,
+    "predicted_crossover_tok_s": 20.54682056191289,
+    "measured_crossover_tok_s": null,
+    "measured_crossover_status": "not determinable: only 1 speed level tested",
+    "discrepancy_pct": null,
+    "max_level_fit_residual_pct": 5.121710213501922,
+    "ols_total_a_tok": 345207.9038357629,
+    "ols_total_b_s": -86.7227953969484,
+    "ols_total_crossover_tok_s": null,
+    "synthetic": false,
+    "source_run_dirs": "/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2;/Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3",
+    "level_medians": [
+      {
+        "level": "native",
+        "speed": 1749.0218439840744,
+        "gen": 1.49169091796875,
+        "nongen": 115.20582177734374,
+        "total": 116.6975126953125,
+        "n": 3
+      }
+    ]
+  }
+]

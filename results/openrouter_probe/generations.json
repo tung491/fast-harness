@@ -1,0 +1,47 @@
+[
+  {
+    "label": "latency_1",
+    "id": "gen-1796046524-FcVItGcFCr8MS9QInmUx",
+    "status": 404,
+    "error": {
+      "message": "Generation gen-1796046524-FcVItGcFCr8MS9QInmUx not found",
+      "code": 404
+    }
+  },
+  {
+    "label": "latency_2",
+    "id": "gen-1796046525-q6lUoAKKbjWNNkhOCmnG",
+    "status": 404,
+    "error": {
+      "message": "Generation gen-1796046525-q6lUoAKKbjWNNkhOCmnG not found",
+      "code": 404
+    }
+  },
+  {
+    "label": "latency_3",
+    "id": "gen-1796046525-zZ1yFuyu0pRqv121K7cT",
+    "status": 404,
+    "error": {
+      "message": "Generation gen-1796046525-zZ1yFuyu0pRqv121K7cT not found",
+      "code": 404
+    }
+  },
+  {
+    "label": "tools",
+    "id": "gen-1796046526-8ndWybWXK0HrxnIWaFXT",
+    "status": 404,
+    "error": {
+      "message": "Generation gen-1796046526-8ndWybWXK0HrxnIWaFXT not found",
+      "code": 404
+    }
+  },
+  {
+    "label": "max_tokens_40960",
+    "id": "gen-1796046527-DeRHCI0TYRpRwevlSJpq",
+    "status": 404,
+    "error": {
+      "message": "Generation gen-1796046527-DeRHCI0TYRpRwevlSJpq not found",
+      "code": 404
+    }
+  }
+]

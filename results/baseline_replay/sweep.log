@@ -1,0 +1,8 @@
+[2026-11-30T19:03:49Z] sweep: start pid=29130
+[2026-11-30T19:03:49Z] sweep: baseline driver session 1
+[2026-12-01T07:17:40Z] sweep: baseline driver session 1 exit rc=0
+[2026-12-01T07:17:40Z] sweep: baseline ALL_DONE
+[2026-12-01T07:17:40Z] sweep: fix driver session 1
+[2026-12-01T20:27:29Z] sweep: fix driver session 1 exit rc=0
+[2026-12-01T20:27:29Z] sweep: fix ALL_DONE
+[2026-12-01T20:27:29Z] sweep: end

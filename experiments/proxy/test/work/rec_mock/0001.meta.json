@@ -1,0 +1,44 @@
+{
+  "n": 1,
+  "status": 200,
+  "path": "/v1/chat/completions",
+  "content_type": "text/event-stream",
+  "providers": [],
+  "provider_required": null,
+  "provider_ok": null,
+  "injected": [],
+  "fwd_req_sha256": "7aa15a5995f4f6566b85e17e0b5f0dcd6535cb6f3481cb7667b7e7893ff4ae22",
+  "generation_id": null,
+  "ratelimit_headers": {
+    "x-ratelimit-remaining-requests-minute": "999"
+  },
+  "req_sha256": "7aa15a5995f4f6566b85e17e0b5f0dcd6535cb6f3481cb7667b7e7893ff4ae22",
+  "resp_sha256": "741b15b71f53f8966f24b722ce840308597ea1cd4d74a48677356297ed37d882",
+  "resp_bytes": 2665,
+  "n_events": 14,
+  "n_token_events": 10,
+  "usage": {
+    "prompt_tokens": 23,
+    "completion_tokens": 9,
+    "total_tokens": 32
+  },
+  "ttft_ms": 97.455,
+  "first_byte_ms": 96.729,
+  "stream_ms": 199.852,
+  "chunk_t_ms": [
+    96.729,
+    97.455,
+    109.475,
+    119.664,
+    131.032,
+    142.759,
+    152.564,
+    163.228,
+    163.372,
+    175.06,
+    186.528,
+    197.289,
+    197.441,
+    197.48
+  ]
+}

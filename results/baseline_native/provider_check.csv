@@ -1,0 +1,31 @@
+run,proxy_responses,status200,non200,status200_not_cerebras,sse_provider_counts,provider_check_seen,status_providers_seen,served_by_cerebras_only
+db-wal-recovery/rep1,55,55,[],0,"{""Cerebras"": 1536}",Cerebras,Cerebras,True
+db-wal-recovery/rep2,41,41,[],0,"{""Cerebras"": 1233}",Cerebras,Cerebras,True
+db-wal-recovery/rep3,40,40,[],0,"{""Cerebras"": 1136}",Cerebras,Cerebras,True
+extract-elf/rep1,8,8,[],0,"{""Cerebras"": 467}",Cerebras,Cerebras,True
+extract-elf/rep2,43,43,[],0,"{""Cerebras"": 2188}",Cerebras,Cerebras,True
+extract-elf/rep3,27,27,[],0,"{""Cerebras"": 1066}",Cerebras,Cerebras,True
+large-scale-text-editing/rep1,15,15,[],0,"{""Cerebras"": 1051}",Cerebras,Cerebras,True
+large-scale-text-editing/rep2,5,5,[],0,"{""Cerebras"": 178}",Cerebras,Cerebras,True
+large-scale-text-editing/rep3,28,28,[],0,"{""Cerebras"": 1679}",Cerebras,Cerebras,True
+mailman/rep1,91,91,[],0,"{""Cerebras"": 3545}",Cerebras,Cerebras,True
+mailman/rep2,87,86,"[[65, 429]]",0,"{""Cerebras"": 3363}",Cerebras,Cerebras,True
+mailman/rep3,65,65,[],0,"{""Cerebras"": 1606}",Cerebras,Cerebras,True
+modernize-scientific-stack/rep1,5,5,[],0,"{""Cerebras"": 113}",Cerebras,Cerebras,True
+modernize-scientific-stack/rep2,5,5,[],0,"{""Cerebras"": 130}",Cerebras,Cerebras,True
+modernize-scientific-stack/rep3,6,6,[],0,"{""Cerebras"": 148}",Cerebras,Cerebras,True
+prove-plus-comm/rep1,5,5,[],0,"{""Cerebras"": 172}",Cerebras,Cerebras,True
+prove-plus-comm/rep2,7,7,[],0,"{""Cerebras"": 289}",Cerebras,Cerebras,True
+prove-plus-comm/rep3,11,11,[],0,"{""Cerebras"": 560}",Cerebras,Cerebras,True
+pypi-server/rep1,15,15,[],0,"{""Cerebras"": 759}",Cerebras,Cerebras,True
+pypi-server/rep2,15,15,[],0,"{""Cerebras"": 411}",Cerebras,Cerebras,True
+pypi-server/rep3,19,19,[],0,"{""Cerebras"": 612}",Cerebras,Cerebras,True
+sanitize-git-repo/rep1,17,17,[],0,"{""Cerebras"": 447}",Cerebras,Cerebras,True
+sanitize-git-repo/rep2,8,8,[],0,"{""Cerebras"": 418}",Cerebras,Cerebras,True
+sanitize-git-repo/rep3,16,16,[],0,"{""Cerebras"": 517}",Cerebras,Cerebras,True
+sqlite-db-truncate/rep1,24,24,[],0,"{""Cerebras"": 805}",Cerebras,Cerebras,True
+sqlite-db-truncate/rep2,25,25,[],0,"{""Cerebras"": 662}",Cerebras,Cerebras,True
+sqlite-db-truncate/rep3,41,41,[],0,"{""Cerebras"": 1513}",Cerebras,Cerebras,True
+sqlite-with-gcov/rep1,20,20,[],0,"{""Cerebras"": 349}",Cerebras,Cerebras,True
+sqlite-with-gcov/rep2,22,21,"[[12, 429]]",0,"{""Cerebras"": 348}",Cerebras,Cerebras,True
+sqlite-with-gcov/rep3,14,14,[],0,"{""Cerebras"": 204}",Cerebras,Cerebras,True

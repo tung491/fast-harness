@@ -1,0 +1,523 @@
+[2026-11-30T19:03:49Z] driver start pid=29139 arm=baseline activation: colima status >/dev/null 2>&1 || colima start; source /Users/tung491/orca/projects/fast_harness/experiments/env.sh
+[2026-11-30T19:03:50Z] caffeinate -ims -w 29139 pid=29213
+[2026-11-30T19:03:50Z] tasks: sanitize-git-repo db-wal-recovery large-scale-text-editing mailman modernize-scientific-stack extract-elf pypi-server prove-plus-comm sqlite-with-gcov sqlite-db-truncate
+[2026-11-30T19:03:50Z] rep1 task sanitize-git-repo speed order: 30 100 300 1000
+[2026-11-30T19:03:50Z] sanitize-git-repo/30/rep1: start (load1=5.78) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1/recording
+[2026-11-30T19:06:59Z] sanitize-git-repo/30/rep1: run_task.sh rc=0
+[2026-11-30T19:07:05Z] sanitize-git-repo/30/rep1: record sanitize-git-repo__30__rep1.json: valid=True flags=- served_tps=30.0 req=17/17 body_div=16 pass=False pi_wall=174.4
+[2026-11-30T19:07:05Z] skip sanitize-git-repo/30/rep1 (exit_code present)
+[2026-11-30T19:07:05Z] sanitize-git-repo/100/rep1: start (load1=7.47) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1/recording
+[2026-11-30T19:08:21Z] sanitize-git-repo/100/rep1: run_task.sh rc=0
+[2026-11-30T19:08:27Z] sanitize-git-repo/100/rep1: record sanitize-git-repo__100__rep1.json: valid=True flags=- served_tps=100.0 req=17/17 body_div=16 pass=False pi_wall=63.5
+[2026-11-30T19:08:27Z] skip sanitize-git-repo/100/rep1 (exit_code present)
+[2026-11-30T19:08:27Z] sanitize-git-repo/300/rep1: start (load1=6.34) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1/recording
+[2026-11-30T19:09:12Z] sanitize-git-repo/300/rep1: run_task.sh rc=0
+[2026-11-30T19:09:17Z] sanitize-git-repo/300/rep1: record sanitize-git-repo__300__rep1.json: valid=True flags=- served_tps=299.7 req=17/17 body_div=16 pass=False pi_wall=32.0
+[2026-11-30T19:09:17Z] skip sanitize-git-repo/300/rep1 (exit_code present)
+[2026-11-30T19:09:18Z] sanitize-git-repo/1000/rep1: guard wait 1 s
+[2026-11-30T19:09:18Z] sanitize-git-repo/1000/rep1: start (load1=5.15) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep1/recording
+[2026-11-30T19:09:53Z] sanitize-git-repo/1000/rep1: run_task.sh rc=0
+[2026-11-30T19:09:58Z] sanitize-git-repo/1000/rep1: record sanitize-git-repo__1000__rep1.json: valid=True flags=- served_tps=992.0 req=17/17 body_div=16 pass=False pi_wall=20.9
+[2026-11-30T19:09:58Z] skip sanitize-git-repo/1000/rep1 (exit_code present)
+[2026-11-30T19:09:58Z] rep1 task db-wal-recovery speed order: 100 300 1000 30
+[2026-11-30T19:09:58Z] db-wal-recovery/100/rep1: start (load1=7.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1/recording
+[2026-11-30T19:25:18Z] db-wal-recovery/100/rep1: run_task.sh rc=0
+[2026-11-30T19:25:24Z] db-wal-recovery/100/rep1: record db-wal-recovery__100__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=99.9 req=55/55 body_div=40 pass=False pi_wall=900.7
+[2026-11-30T19:25:24Z] skip db-wal-recovery/100/rep1 (exit_code present)
+[2026-11-30T19:25:24Z] db-wal-recovery/300/rep1: start (load1=1.70) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1/recording
+[2026-11-30T19:40:44Z] db-wal-recovery/300/rep1: run_task.sh rc=0
+[2026-11-30T19:40:49Z] db-wal-recovery/300/rep1: record db-wal-recovery__300__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=299.9 req=55/55 body_div=40 pass=False pi_wall=900.4
+[2026-11-30T19:40:49Z] skip db-wal-recovery/300/rep1 (exit_code present)
+[2026-11-30T19:40:49Z] db-wal-recovery/1000/rep1: start (load1=5.12) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1/recording
+[2026-11-30T19:56:07Z] db-wal-recovery/1000/rep1: run_task.sh rc=0
+[2026-11-30T19:56:13Z] db-wal-recovery/1000/rep1: record db-wal-recovery__1000__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=995.9 req=55/55 body_div=40 pass=False pi_wall=900.3
+[2026-11-30T19:56:13Z] skip db-wal-recovery/1000/rep1 (exit_code present)
+[2026-11-30T19:56:13Z] db-wal-recovery/30/rep1: start (load1=1.62) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep1/recording
+[2026-11-30T20:11:31Z] db-wal-recovery/30/rep1: run_task.sh rc=0
+[2026-11-30T20:11:36Z] db-wal-recovery/30/rep1: record db-wal-recovery__30__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=30.0 req=55/55 body_div=40 pass=False pi_wall=900.6
+[2026-11-30T20:11:36Z] skip db-wal-recovery/30/rep1 (exit_code present)
+[2026-11-30T20:11:36Z] rep1 task large-scale-text-editing speed order: 300 1000 30 100
+[2026-11-30T20:11:36Z] large-scale-text-editing/300/rep1: start (load1=1.91) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1/recording
+[2026-11-30T20:42:06Z] large-scale-text-editing/300/rep1: run_task.sh rc=0
+[2026-11-30T20:42:11Z] large-scale-text-editing/300/rep1: record large-scale-text-editing__300__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=300.0 req=15/15 body_div=0 pass=False pi_wall=1200.2
+[2026-11-30T20:42:11Z] skip large-scale-text-editing/300/rep1 (exit_code present)
+[2026-11-30T20:42:11Z] large-scale-text-editing/1000/rep1: start (load1=1.88) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1/recording
+[2026-11-30T21:12:40Z] large-scale-text-editing/1000/rep1: run_task.sh rc=0
+[2026-11-30T21:12:46Z] large-scale-text-editing/1000/rep1: record large-scale-text-editing__1000__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=1000.2 req=15/15 body_div=0 pass=False pi_wall=1200.1
+[2026-11-30T21:12:46Z] skip large-scale-text-editing/1000/rep1 (exit_code present)
+[2026-11-30T21:12:46Z] large-scale-text-editing/30/rep1: start (load1=1.85) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1/recording
+[2026-11-30T21:43:16Z] large-scale-text-editing/30/rep1: run_task.sh rc=0
+[2026-11-30T21:43:21Z] large-scale-text-editing/30/rep1: record large-scale-text-editing__30__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=30.0 req=15/15 body_div=0 pass=False pi_wall=1200.4
+[2026-11-30T21:43:21Z] skip large-scale-text-editing/30/rep1 (exit_code present)
+[2026-11-30T21:43:21Z] large-scale-text-editing/100/rep1: start (load1=2.98) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep1/recording
+[2026-11-30T22:13:51Z] large-scale-text-editing/100/rep1: run_task.sh rc=0
+[2026-11-30T22:13:57Z] large-scale-text-editing/100/rep1: record large-scale-text-editing__100__rep1.json: valid=True flags=AGENT_TIMEOUT served_tps=100.0 req=15/15 body_div=0 pass=False pi_wall=1200.5
+[2026-11-30T22:13:57Z] skip large-scale-text-editing/100/rep1 (exit_code present)
+[2026-11-30T22:13:57Z] rep1 task mailman speed order: 1000 30 100 300
+[2026-11-30T22:13:57Z] mailman/1000/rep1: start (load1=2.66) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1/recording
+[2026-11-30T22:20:01Z] mailman/1000/rep1: run_task.sh rc=0
+[2026-11-30T22:20:06Z] mailman/1000/rep1: record mailman__1000__rep1.json: valid=True flags=- served_tps=999.8 req=91/91 body_div=87 pass=False pi_wall=272.0
+[2026-11-30T22:20:06Z] skip mailman/1000/rep1 (exit_code present)
+[2026-11-30T22:20:06Z] mailman/30/rep1: start (load1=2.81) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1/recording
+[2026-11-30T22:40:07Z] mailman/30/rep1: run_task.sh rc=0
+[2026-11-30T22:40:12Z] mailman/30/rep1: record mailman__30__rep1.json: valid=True flags=- served_tps=30.0 req=91/91 body_div=87 pass=False pi_wall=1145.6
+[2026-11-30T22:40:13Z] skip mailman/30/rep1 (exit_code present)
+[2026-11-30T22:40:13Z] mailman/100/rep1: start (load1=2.56) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1/recording
+[2026-11-30T22:50:13Z] mailman/100/rep1: run_task.sh rc=0
+[2026-11-30T22:50:18Z] mailman/100/rep1: record mailman__100__rep1.json: valid=True flags=- served_tps=100.0 req=91/91 body_div=87 pass=False pi_wall=513.2
+[2026-11-30T22:50:18Z] skip mailman/100/rep1 (exit_code present)
+[2026-11-30T22:50:18Z] mailman/300/rep1: start (load1=1.14) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep1/recording
+[2026-11-30T22:57:25Z] mailman/300/rep1: run_task.sh rc=0
+[2026-11-30T22:57:31Z] mailman/300/rep1: record mailman__300__rep1.json: valid=True flags=- served_tps=300.0 req=91/91 body_div=87 pass=False pi_wall=336.4
+[2026-11-30T22:57:31Z] skip mailman/300/rep1 (exit_code present)
+[2026-11-30T22:57:31Z] rep1 task modernize-scientific-stack speed order: 30 100 300 1000
+[2026-11-30T22:57:31Z] modernize-scientific-stack/30/rep1: start (load1=1.99) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1/recording
+[2026-11-30T22:58:25Z] modernize-scientific-stack/30/rep1: run_task.sh rc=0
+[2026-11-30T22:58:30Z] modernize-scientific-stack/30/rep1: record modernize-scientific-stack__30__rep1.json: valid=True flags=- served_tps=30.0 req=5/5 body_div=0 pass=True pi_wall=40.0
+[2026-11-30T22:58:31Z] skip modernize-scientific-stack/30/rep1 (exit_code present)
+[2026-11-30T22:58:31Z] modernize-scientific-stack/100/rep1: start (load1=1.98) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1/recording
+[2026-11-30T22:59:00Z] modernize-scientific-stack/100/rep1: run_task.sh rc=0
+[2026-11-30T22:59:05Z] modernize-scientific-stack/100/rep1: record modernize-scientific-stack__100__rep1.json: valid=True flags=- served_tps=100.0 req=5/5 body_div=0 pass=True pi_wall=14.3
+[2026-11-30T22:59:05Z] skip modernize-scientific-stack/100/rep1 (exit_code present)
+[2026-11-30T22:59:05Z] modernize-scientific-stack/300/rep1: start (load1=2.00) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1/recording
+[2026-11-30T22:59:27Z] modernize-scientific-stack/300/rep1: run_task.sh rc=0
+[2026-11-30T22:59:33Z] modernize-scientific-stack/300/rep1: record modernize-scientific-stack__300__rep1.json: valid=True flags=- served_tps=300.1 req=5/5 body_div=0 pass=True pi_wall=7.0
+[2026-11-30T22:59:33Z] skip modernize-scientific-stack/300/rep1 (exit_code present)
+[2026-11-30T22:59:33Z] modernize-scientific-stack/1000/rep1: start (load1=2.58) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep1/recording
+[2026-11-30T22:59:52Z] modernize-scientific-stack/1000/rep1: run_task.sh rc=0
+[2026-11-30T22:59:57Z] modernize-scientific-stack/1000/rep1: record modernize-scientific-stack__1000__rep1.json: valid=True flags=- served_tps=1000.9 req=5/5 body_div=0 pass=True pi_wall=4.4
+[2026-11-30T22:59:57Z] skip modernize-scientific-stack/1000/rep1 (exit_code present)
+[2026-11-30T22:59:57Z] rep1 task extract-elf speed order: 100 300 1000 30
+[2026-11-30T22:59:57Z] extract-elf/100/rep1: start (load1=2.22) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1/recording
+[2026-11-30T23:01:06Z] extract-elf/100/rep1: run_task.sh rc=0
+[2026-11-30T23:01:12Z] extract-elf/100/rep1: record extract-elf__100__rep1.json: valid=True flags=- served_tps=100.0 req=8/8 body_div=0 pass=True pi_wall=52.5
+[2026-11-30T23:01:12Z] skip extract-elf/100/rep1 (exit_code present)
+[2026-11-30T23:01:12Z] extract-elf/300/rep1: start (load1=3.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1/recording
+[2026-11-30T23:01:50Z] extract-elf/300/rep1: run_task.sh rc=0
+[2026-11-30T23:01:55Z] extract-elf/300/rep1: record extract-elf__300__rep1.json: valid=True flags=- served_tps=299.9 req=8/8 body_div=0 pass=True pi_wall=21.9
+[2026-11-30T23:01:55Z] skip extract-elf/300/rep1 (exit_code present)
+[2026-11-30T23:01:55Z] extract-elf/1000/rep1: start (load1=2.54) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1/recording
+[2026-11-30T23:02:22Z] extract-elf/1000/rep1: run_task.sh rc=0
+[2026-11-30T23:02:28Z] extract-elf/1000/rep1: record extract-elf__1000__rep1.json: valid=True flags=- served_tps=999.1 req=8/8 body_div=0 pass=True pi_wall=11.0
+[2026-11-30T23:02:28Z] skip extract-elf/1000/rep1 (exit_code present)
+[2026-11-30T23:02:28Z] extract-elf/30/rep1: start (load1=2.42) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep1/recording
+[2026-11-30T23:05:24Z] extract-elf/30/rep1: run_task.sh rc=0
+[2026-11-30T23:05:30Z] extract-elf/30/rep1: record extract-elf__30__rep1.json: valid=True flags=- served_tps=30.0 req=8/8 body_div=0 pass=True pi_wall=160.0
+[2026-11-30T23:05:30Z] skip extract-elf/30/rep1 (exit_code present)
+[2026-11-30T23:05:30Z] rep1 task pypi-server speed order: 300 1000 30 100
+[2026-11-30T23:05:30Z] pypi-server/300/rep1: start (load1=1.61) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1/recording
+[2026-11-30T23:06:24Z] pypi-server/300/rep1: run_task.sh rc=0
+[2026-11-30T23:06:29Z] pypi-server/300/rep1: record pypi-server__300__rep1.json: valid=True flags=- served_tps=300.0 req=15/15 body_div=5 pass=True pi_wall=41.5
+[2026-11-30T23:06:29Z] skip pypi-server/300/rep1 (exit_code present)
+[2026-11-30T23:06:29Z] pypi-server/1000/rep1: start (load1=1.69) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1/recording
+[2026-11-30T23:07:08Z] pypi-server/1000/rep1: run_task.sh rc=0
+[2026-11-30T23:07:13Z] pypi-server/1000/rep1: record pypi-server__1000__rep1.json: valid=True flags=- served_tps=1000.7 req=15/15 body_div=5 pass=True pi_wall=26.6
+[2026-11-30T23:07:13Z] skip pypi-server/1000/rep1 (exit_code present)
+[2026-11-30T23:07:13Z] pypi-server/30/rep1: start (load1=1.68) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1/recording
+[2026-11-30T23:11:17Z] pypi-server/30/rep1: run_task.sh rc=0
+[2026-11-30T23:11:22Z] pypi-server/30/rep1: record pypi-server__30__rep1.json: valid=True flags=- served_tps=30.0 req=15/15 body_div=5 pass=True pi_wall=231.6
+[2026-11-30T23:11:23Z] skip pypi-server/30/rep1 (exit_code present)
+[2026-11-30T23:11:23Z] pypi-server/100/rep1: start (load1=2.14) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep1/recording
+[2026-11-30T23:12:58Z] pypi-server/100/rep1: run_task.sh rc=0
+[2026-11-30T23:13:04Z] pypi-server/100/rep1: record pypi-server__100__rep1.json: valid=True flags=- served_tps=100.0 req=15/15 body_div=5 pass=True pi_wall=83.6
+[2026-11-30T23:13:04Z] skip pypi-server/100/rep1 (exit_code present)
+[2026-11-30T23:13:04Z] rep1 task prove-plus-comm speed order: 1000 30 100 300
+[2026-11-30T23:13:04Z] prove-plus-comm/1000/rep1: start (load1=1.88) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1/recording
+[2026-11-30T23:13:26Z] prove-plus-comm/1000/rep1: run_task.sh rc=0
+[2026-11-30T23:13:32Z] prove-plus-comm/1000/rep1: record prove-plus-comm__1000__rep1.json: valid=True flags=- served_tps=1001.7 req=5/5 body_div=0 pass=True pi_wall=5.1
+[2026-11-30T23:13:32Z] skip prove-plus-comm/1000/rep1 (exit_code present)
+[2026-11-30T23:13:32Z] prove-plus-comm/30/rep1: start (load1=2.48) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1/recording
+[2026-11-30T23:14:46Z] prove-plus-comm/30/rep1: run_task.sh rc=0
+[2026-11-30T23:14:51Z] prove-plus-comm/30/rep1: record prove-plus-comm__30__rep1.json: valid=True flags=- served_tps=30.0 req=5/5 body_div=0 pass=True pi_wall=56.2
+[2026-11-30T23:14:51Z] skip prove-plus-comm/30/rep1 (exit_code present)
+[2026-11-30T23:14:51Z] prove-plus-comm/100/rep1: start (load1=2.33) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1/recording
+[2026-11-30T23:15:28Z] prove-plus-comm/100/rep1: run_task.sh rc=0
+[2026-11-30T23:15:33Z] prove-plus-comm/100/rep1: record prove-plus-comm__100__rep1.json: valid=True flags=- served_tps=100.0 req=5/5 body_div=0 pass=True pi_wall=19.4
+[2026-11-30T23:15:33Z] skip prove-plus-comm/100/rep1 (exit_code present)
+[2026-11-30T23:15:34Z] prove-plus-comm/300/rep1: guard wait 1 s
+[2026-11-30T23:15:34Z] prove-plus-comm/300/rep1: start (load1=1.97) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep1/recording
+[2026-11-30T23:16:00Z] prove-plus-comm/300/rep1: run_task.sh rc=0
+[2026-11-30T23:16:05Z] prove-plus-comm/300/rep1: record prove-plus-comm__300__rep1.json: valid=True flags=- served_tps=299.8 req=5/5 body_div=0 pass=True pi_wall=8.8
+[2026-11-30T23:16:05Z] skip prove-plus-comm/300/rep1 (exit_code present)
+[2026-11-30T23:16:05Z] rep1 task sqlite-with-gcov speed order: 30 100 300 1000
+[2026-11-30T23:16:06Z] sqlite-with-gcov/30/rep1: guard wait 1 s
+[2026-11-30T23:16:06Z] sqlite-with-gcov/30/rep1: start (load1=2.22) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1/recording
+[2026-11-30T23:19:39Z] sqlite-with-gcov/30/rep1: run_task.sh rc=0
+[2026-11-30T23:19:45Z] sqlite-with-gcov/30/rep1: record sqlite-with-gcov__30__rep1.json: valid=True flags=- served_tps=30.0 req=20/20 body_div=8 pass=True pi_wall=181.3
+[2026-11-30T23:19:45Z] skip sqlite-with-gcov/30/rep1 (exit_code present)
+[2026-11-30T23:19:45Z] sqlite-with-gcov/100/rep1: start (load1=2.55) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1/recording
+[2026-11-30T23:22:19Z] sqlite-with-gcov/100/rep1: run_task.sh rc=0
+[2026-11-30T23:22:25Z] sqlite-with-gcov/100/rep1: record sqlite-with-gcov__100__rep1.json: valid=True flags=- served_tps=100.0 req=20/20 body_div=8 pass=True pi_wall=122.3
+[2026-11-30T23:22:25Z] skip sqlite-with-gcov/100/rep1 (exit_code present)
+[2026-11-30T23:22:25Z] sqlite-with-gcov/300/rep1: start (load1=2.01) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1/recording
+[2026-11-30T23:24:43Z] sqlite-with-gcov/300/rep1: run_task.sh rc=0
+[2026-11-30T23:24:48Z] sqlite-with-gcov/300/rep1: record sqlite-with-gcov__300__rep1.json: valid=True flags=- served_tps=300.0 req=20/20 body_div=8 pass=True pi_wall=105.5
+[2026-11-30T23:24:48Z] skip sqlite-with-gcov/300/rep1 (exit_code present)
+[2026-11-30T23:24:48Z] sqlite-with-gcov/1000/rep1: start (load1=2.44) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep1/recording
+[2026-11-30T23:26:59Z] sqlite-with-gcov/1000/rep1: run_task.sh rc=0
+[2026-11-30T23:27:05Z] sqlite-with-gcov/1000/rep1: record sqlite-with-gcov__1000__rep1.json: valid=True flags=- served_tps=1001.7 req=20/20 body_div=8 pass=True pi_wall=98.9
+[2026-11-30T23:27:05Z] skip sqlite-with-gcov/1000/rep1 (exit_code present)
+[2026-11-30T23:27:05Z] rep1 task sqlite-db-truncate speed order: 100 300 1000 30
+[2026-11-30T23:27:05Z] sqlite-db-truncate/100/rep1: start (load1=1.83) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/100/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1/recording
+[2026-11-30T23:28:47Z] sqlite-db-truncate/100/rep1: run_task.sh rc=0
+[2026-11-30T23:28:52Z] sqlite-db-truncate/100/rep1: record sqlite-db-truncate__100__rep1.json: valid=True flags=- served_tps=100.0 req=24/24 body_div=19 pass=False pi_wall=90.3
+[2026-11-30T23:28:52Z] skip sqlite-db-truncate/100/rep1 (exit_code present)
+[2026-11-30T23:28:53Z] sqlite-db-truncate/300/rep1: start (load1=2.31) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/300/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1/recording
+[2026-11-30T23:29:52Z] sqlite-db-truncate/300/rep1: run_task.sh rc=0
+[2026-11-30T23:29:57Z] sqlite-db-truncate/300/rep1: record sqlite-db-truncate__300__rep1.json: valid=True flags=- served_tps=299.9 req=24/24 body_div=19 pass=False pi_wall=47.7
+[2026-11-30T23:29:57Z] skip sqlite-db-truncate/300/rep1 (exit_code present)
+[2026-11-30T23:29:58Z] sqlite-db-truncate/1000/rep1: start (load1=1.83) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/1000/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1/recording
+[2026-11-30T23:30:42Z] sqlite-db-truncate/1000/rep1: run_task.sh rc=0
+[2026-11-30T23:30:48Z] sqlite-db-truncate/1000/rep1: record sqlite-db-truncate__1000__rep1.json: valid=True flags=- served_tps=999.0 req=24/24 body_div=19 pass=False pi_wall=33.0
+[2026-11-30T23:30:48Z] skip sqlite-db-truncate/1000/rep1 (exit_code present)
+[2026-11-30T23:30:48Z] sqlite-db-truncate/30/rep1: start (load1=1.90) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=1 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/30/rep1 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep1/recording
+[2026-11-30T23:34:58Z] sqlite-db-truncate/30/rep1: run_task.sh rc=0
+[2026-11-30T23:35:03Z] sqlite-db-truncate/30/rep1: record sqlite-db-truncate__30__rep1.json: valid=True flags=- served_tps=30.0 req=24/24 body_div=19 pass=False pi_wall=238.2
+[2026-11-30T23:35:03Z] skip sqlite-db-truncate/30/rep1 (exit_code present)
+[2026-11-30T23:35:03Z] repeat 1 pass complete
+[2026-11-30T23:35:03Z] rep2 task sanitize-git-repo speed order: 100 300 1000 30
+[2026-11-30T23:35:03Z] sanitize-git-repo/100/rep2: start (load1=2.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2/recording
+[2026-11-30T23:36:12Z] sanitize-git-repo/100/rep2: run_task.sh rc=0
+[2026-11-30T23:36:18Z] sanitize-git-repo/100/rep2: record sanitize-git-repo__100__rep2.json: valid=True flags=- served_tps=100.0 req=8/8 body_div=7 pass=False pi_wall=56.7
+[2026-11-30T23:36:18Z] skip sanitize-git-repo/100/rep2 (exit_code present)
+[2026-11-30T23:36:18Z] sanitize-git-repo/300/rep2: start (load1=1.67) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2/recording
+[2026-11-30T23:36:55Z] sanitize-git-repo/300/rep2: run_task.sh rc=0
+[2026-11-30T23:37:00Z] sanitize-git-repo/300/rep2: record sanitize-git-repo__300__rep2.json: valid=True flags=- served_tps=300.0 req=8/8 body_div=7 pass=False pi_wall=24.7
+[2026-11-30T23:37:00Z] skip sanitize-git-repo/300/rep2 (exit_code present)
+[2026-11-30T23:37:00Z] sanitize-git-repo/1000/rep2: start (load1=1.61) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2/recording
+[2026-11-30T23:37:25Z] sanitize-git-repo/1000/rep2: run_task.sh rc=0
+[2026-11-30T23:37:31Z] sanitize-git-repo/1000/rep2: record sanitize-git-repo__1000__rep2.json: valid=True flags=- served_tps=1000.2 req=8/8 body_div=7 pass=False pi_wall=13.5
+[2026-11-30T23:37:31Z] skip sanitize-git-repo/1000/rep2 (exit_code present)
+[2026-11-30T23:37:31Z] sanitize-git-repo/30/rep2: start (load1=1.62) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep2/recording
+[2026-11-30T23:40:31Z] sanitize-git-repo/30/rep2: run_task.sh rc=0
+[2026-11-30T23:40:36Z] sanitize-git-repo/30/rep2: record sanitize-git-repo__30__rep2.json: valid=True flags=- served_tps=30.0 req=8/8 body_div=7 pass=False pi_wall=168.1
+[2026-11-30T23:40:37Z] skip sanitize-git-repo/30/rep2 (exit_code present)
+[2026-11-30T23:40:37Z] rep2 task db-wal-recovery speed order: 300 1000 30 100
+[2026-11-30T23:40:37Z] db-wal-recovery/300/rep2: start (load1=1.68) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2/recording
+[2026-11-30T23:55:54Z] db-wal-recovery/300/rep2: run_task.sh rc=0
+[2026-11-30T23:56:00Z] db-wal-recovery/300/rep2: record db-wal-recovery__300__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=299.9 req=41/41 body_div=15 pass=False pi_wall=900.6
+[2026-11-30T23:56:00Z] skip db-wal-recovery/300/rep2 (exit_code present)
+[2026-11-30T23:56:00Z] db-wal-recovery/1000/rep2: start (load1=2.00) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2/recording
+[2026-12-01T00:11:18Z] db-wal-recovery/1000/rep2: run_task.sh rc=0
+[2026-12-01T00:11:23Z] db-wal-recovery/1000/rep2: record db-wal-recovery__1000__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=1000.4 req=41/41 body_div=15 pass=False pi_wall=900.6
+[2026-12-01T00:11:23Z] skip db-wal-recovery/1000/rep2 (exit_code present)
+[2026-12-01T00:11:23Z] db-wal-recovery/30/rep2: start (load1=2.37) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2/recording
+[2026-12-01T00:26:42Z] db-wal-recovery/30/rep2: run_task.sh rc=0
+[2026-12-01T00:26:47Z] db-wal-recovery/30/rep2: record db-wal-recovery__30__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=30.0 req=41/41 body_div=15 pass=False pi_wall=900.5
+[2026-12-01T00:26:48Z] skip db-wal-recovery/30/rep2 (exit_code present)
+[2026-12-01T00:26:48Z] db-wal-recovery/100/rep2: start (load1=1.85) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep2/recording
+[2026-12-01T00:42:05Z] db-wal-recovery/100/rep2: run_task.sh rc=0
+[2026-12-01T00:42:10Z] db-wal-recovery/100/rep2: record db-wal-recovery__100__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=100.0 req=41/41 body_div=15 pass=False pi_wall=900.2
+[2026-12-01T00:42:10Z] skip db-wal-recovery/100/rep2 (exit_code present)
+[2026-12-01T00:42:10Z] rep2 task large-scale-text-editing speed order: 1000 30 100 300
+[2026-12-01T00:42:11Z] large-scale-text-editing/1000/rep2: guard wait 1 s
+[2026-12-01T00:42:11Z] large-scale-text-editing/1000/rep2: start (load1=2.36) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2/recording
+[2026-12-01T01:12:40Z] large-scale-text-editing/1000/rep2: run_task.sh rc=0
+[2026-12-01T01:12:46Z] large-scale-text-editing/1000/rep2: record large-scale-text-editing__1000__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=999.3 req=5/5 body_div=0 pass=False pi_wall=1200.4
+[2026-12-01T01:12:46Z] skip large-scale-text-editing/1000/rep2 (exit_code present)
+[2026-12-01T01:12:46Z] large-scale-text-editing/30/rep2: start (load1=7.09) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2/recording
+[2026-12-01T01:43:20Z] large-scale-text-editing/30/rep2: run_task.sh rc=0
+[2026-12-01T01:43:25Z] large-scale-text-editing/30/rep2: record large-scale-text-editing__30__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=30.0 req=5/5 body_div=0 pass=False pi_wall=1200.6
+[2026-12-01T01:43:26Z] skip large-scale-text-editing/30/rep2 (exit_code present)
+[2026-12-01T01:43:26Z] large-scale-text-editing/100/rep2: start (load1=4.93) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2/recording
+[2026-12-01T02:13:56Z] large-scale-text-editing/100/rep2: run_task.sh rc=0
+[2026-12-01T02:14:01Z] large-scale-text-editing/100/rep2: record large-scale-text-editing__100__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=100.0 req=5/5 body_div=0 pass=False pi_wall=1200.2
+[2026-12-01T02:14:01Z] skip large-scale-text-editing/100/rep2 (exit_code present)
+[2026-12-01T02:14:02Z] large-scale-text-editing/300/rep2: start (load1=2.29) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep2/recording
+[2026-12-01T02:44:32Z] large-scale-text-editing/300/rep2: run_task.sh rc=0
+[2026-12-01T02:44:38Z] large-scale-text-editing/300/rep2: record large-scale-text-editing__300__rep2.json: valid=True flags=AGENT_TIMEOUT served_tps=300.2 req=5/5 body_div=0 pass=False pi_wall=1200.6
+[2026-12-01T02:44:38Z] skip large-scale-text-editing/300/rep2 (exit_code present)
+[2026-12-01T02:44:38Z] rep2 task mailman speed order: 30 100 300 1000
+[2026-12-01T02:44:38Z] mailman/30/rep2: start (load1=3.28) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2/recording
+[2026-12-01T03:05:15Z] mailman/30/rep2: run_task.sh rc=0
+[2026-12-01T03:05:21Z] mailman/30/rep2: record mailman__30__rep2.json: valid=True flags=- served_tps=30.0 req=87/87 body_div=75 pass=False pi_wall=1179.2
+[2026-12-01T03:05:21Z] skip mailman/30/rep2 (exit_code present)
+[2026-12-01T03:05:21Z] mailman/100/rep2: start (load1=2.56) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2/recording
+[2026-12-01T03:14:55Z] mailman/100/rep2: run_task.sh rc=0
+[2026-12-01T03:15:01Z] mailman/100/rep2: record mailman__100__rep2.json: valid=True flags=- served_tps=100.0 req=87/87 body_div=75 pass=False pi_wall=516.8
+[2026-12-01T03:15:01Z] skip mailman/100/rep2 (exit_code present)
+[2026-12-01T03:15:01Z] mailman/300/rep2: start (load1=4.58) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2/recording
+[2026-12-01T03:21:27Z] mailman/300/rep2: run_task.sh rc=0
+[2026-12-01T03:21:33Z] mailman/300/rep2: record mailman__300__rep2.json: valid=True flags=- served_tps=299.9 req=87/87 body_div=75 pass=False pi_wall=327.8
+[2026-12-01T03:21:33Z] skip mailman/300/rep2 (exit_code present)
+[2026-12-01T03:21:33Z] mailman/1000/rep2: start (load1=3.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep2/recording
+[2026-12-01T03:26:50Z] mailman/1000/rep2: run_task.sh rc=0
+[2026-12-01T03:26:56Z] mailman/1000/rep2: record mailman__1000__rep2.json: valid=True flags=- served_tps=998.3 req=87/87 body_div=75 pass=False pi_wall=259.8
+[2026-12-01T03:26:56Z] skip mailman/1000/rep2 (exit_code present)
+[2026-12-01T03:26:56Z] rep2 task modernize-scientific-stack speed order: 100 300 1000 30
+[2026-12-01T03:26:56Z] modernize-scientific-stack/100/rep2: start (load1=2.35) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2/recording
+[2026-12-01T03:27:27Z] modernize-scientific-stack/100/rep2: run_task.sh rc=0
+[2026-12-01T03:27:32Z] modernize-scientific-stack/100/rep2: record modernize-scientific-stack__100__rep2.json: valid=True flags=- served_tps=100.0 req=5/5 body_div=0 pass=True pi_wall=16.2
+[2026-12-01T03:27:33Z] skip modernize-scientific-stack/100/rep2 (exit_code present)
+[2026-12-01T03:27:33Z] modernize-scientific-stack/300/rep2: start (load1=2.31) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2/recording
+[2026-12-01T03:27:55Z] modernize-scientific-stack/300/rep2: run_task.sh rc=0
+[2026-12-01T03:28:01Z] modernize-scientific-stack/300/rep2: record modernize-scientific-stack__300__rep2.json: valid=True flags=- served_tps=300.0 req=5/5 body_div=0 pass=True pi_wall=7.8
+[2026-12-01T03:28:01Z] skip modernize-scientific-stack/300/rep2 (exit_code present)
+[2026-12-01T03:28:01Z] modernize-scientific-stack/1000/rep2: start (load1=2.37) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2/recording
+[2026-12-01T03:28:20Z] modernize-scientific-stack/1000/rep2: run_task.sh rc=0
+[2026-12-01T03:28:26Z] modernize-scientific-stack/1000/rep2: record modernize-scientific-stack__1000__rep2.json: valid=True flags=- served_tps=1002.1 req=5/5 body_div=0 pass=True pi_wall=4.7
+[2026-12-01T03:28:26Z] skip modernize-scientific-stack/1000/rep2 (exit_code present)
+[2026-12-01T03:28:26Z] modernize-scientific-stack/30/rep2: start (load1=2.23) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep2/recording
+[2026-12-01T03:29:27Z] modernize-scientific-stack/30/rep2: run_task.sh rc=0
+[2026-12-01T03:29:32Z] modernize-scientific-stack/30/rep2: record modernize-scientific-stack__30__rep2.json: valid=True flags=- served_tps=30.0 req=5/5 body_div=0 pass=True pi_wall=46.0
+[2026-12-01T03:29:32Z] skip modernize-scientific-stack/30/rep2 (exit_code present)
+[2026-12-01T03:29:32Z] rep2 task extract-elf speed order: 300 1000 30 100
+[2026-12-01T03:29:32Z] extract-elf/300/rep2: start (load1=2.38) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2/recording
+[2026-12-01T03:31:38Z] extract-elf/300/rep2: run_task.sh rc=0
+[2026-12-01T03:31:43Z] extract-elf/300/rep2: record extract-elf__300__rep2.json: valid=True flags=- served_tps=299.9 req=43/43 body_div=0 pass=True pi_wall=109.3
+[2026-12-01T03:31:43Z] skip extract-elf/300/rep2 (exit_code present)
+[2026-12-01T03:31:43Z] extract-elf/1000/rep2: start (load1=2.35) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2/recording
+[2026-12-01T03:33:01Z] extract-elf/1000/rep2: run_task.sh rc=0
+[2026-12-01T03:33:06Z] extract-elf/1000/rep2: record extract-elf__1000__rep2.json: valid=True flags=- served_tps=1000.8 req=43/43 body_div=0 pass=True pi_wall=61.2
+[2026-12-01T03:33:06Z] skip extract-elf/1000/rep2 (exit_code present)
+[2026-12-01T03:33:07Z] extract-elf/30/rep2: start (load1=5.63) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2/recording
+[2026-12-01T03:45:29Z] extract-elf/30/rep2: run_task.sh rc=0
+[2026-12-01T03:45:34Z] extract-elf/30/rep2: record extract-elf__30__rep2.json: valid=True flags=- served_tps=30.0 req=43/43 body_div=0 pass=True pi_wall=725.9
+[2026-12-01T03:45:34Z] skip extract-elf/30/rep2 (exit_code present)
+[2026-12-01T03:45:34Z] extract-elf/100/rep2: start (load1=2.03) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep2/recording
+[2026-12-01T03:49:57Z] extract-elf/100/rep2: run_task.sh rc=0
+[2026-12-01T03:50:02Z] extract-elf/100/rep2: record extract-elf__100__rep2.json: valid=True flags=- served_tps=100.0 req=43/43 body_div=0 pass=True pi_wall=245.9
+[2026-12-01T03:50:02Z] skip extract-elf/100/rep2 (exit_code present)
+[2026-12-01T03:50:02Z] rep2 task pypi-server speed order: 1000 30 100 300
+[2026-12-01T03:50:02Z] pypi-server/1000/rep2: start (load1=5.51) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2/recording
+[2026-12-01T03:50:37Z] pypi-server/1000/rep2: run_task.sh rc=0
+[2026-12-01T03:50:43Z] pypi-server/1000/rep2: record pypi-server__1000__rep2.json: valid=True flags=- served_tps=1002.6 req=15/15 body_div=11 pass=True pi_wall=23.2
+[2026-12-01T03:50:43Z] skip pypi-server/1000/rep2 (exit_code present)
+[2026-12-01T03:50:43Z] pypi-server/30/rep2: start (load1=3.97) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2/recording
+[2026-12-01T03:53:05Z] pypi-server/30/rep2: run_task.sh rc=0
+[2026-12-01T03:53:10Z] pypi-server/30/rep2: record pypi-server__30__rep2.json: valid=True flags=- served_tps=30.0 req=15/15 body_div=11 pass=True pi_wall=129.7
+[2026-12-01T03:53:10Z] skip pypi-server/30/rep2 (exit_code present)
+[2026-12-01T03:53:10Z] pypi-server/100/rep2: start (load1=1.77) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2/recording
+[2026-12-01T03:54:15Z] pypi-server/100/rep2: run_task.sh rc=0
+[2026-12-01T03:54:20Z] pypi-server/100/rep2: record pypi-server__100__rep2.json: valid=True flags=- served_tps=100.0 req=15/15 body_div=11 pass=True pi_wall=52.2
+[2026-12-01T03:54:20Z] skip pypi-server/100/rep2 (exit_code present)
+[2026-12-01T03:54:20Z] pypi-server/300/rep2: start (load1=2.01) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep2/recording
+[2026-12-01T03:55:02Z] pypi-server/300/rep2: run_task.sh rc=0
+[2026-12-01T03:55:08Z] pypi-server/300/rep2: record pypi-server__300__rep2.json: valid=True flags=- served_tps=299.8 req=15/15 body_div=11 pass=True pi_wall=30.1
+[2026-12-01T03:55:08Z] skip pypi-server/300/rep2 (exit_code present)
+[2026-12-01T03:55:08Z] rep2 task prove-plus-comm speed order: 30 100 300 1000
+[2026-12-01T03:55:08Z] prove-plus-comm/30/rep2: start (load1=2.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2/recording
+[2026-12-01T03:57:06Z] prove-plus-comm/30/rep2: run_task.sh rc=0
+[2026-12-01T03:57:12Z] prove-plus-comm/30/rep2: record prove-plus-comm__30__rep2.json: valid=True flags=- served_tps=30.0 req=7/7 body_div=0 pass=True pi_wall=100.9
+[2026-12-01T03:57:12Z] skip prove-plus-comm/30/rep2 (exit_code present)
+[2026-12-01T03:57:12Z] prove-plus-comm/100/rep2: start (load1=3.03) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2/recording
+[2026-12-01T03:58:03Z] prove-plus-comm/100/rep2: run_task.sh rc=0
+[2026-12-01T03:58:09Z] prove-plus-comm/100/rep2: record prove-plus-comm__100__rep2.json: valid=True flags=- served_tps=100.0 req=7/7 body_div=0 pass=True pi_wall=33.9
+[2026-12-01T03:58:09Z] skip prove-plus-comm/100/rep2 (exit_code present)
+[2026-12-01T03:58:09Z] prove-plus-comm/300/rep2: start (load1=2.71) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2/recording
+[2026-12-01T03:58:41Z] prove-plus-comm/300/rep2: run_task.sh rc=0
+[2026-12-01T03:58:47Z] prove-plus-comm/300/rep2: record prove-plus-comm__300__rep2.json: valid=True flags=- served_tps=299.9 req=7/7 body_div=0 pass=True pi_wall=14.7
+[2026-12-01T03:58:47Z] skip prove-plus-comm/300/rep2 (exit_code present)
+[2026-12-01T03:58:47Z] prove-plus-comm/1000/rep2: start (load1=2.68) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep2/recording
+[2026-12-01T03:59:13Z] prove-plus-comm/1000/rep2: run_task.sh rc=0
+[2026-12-01T03:59:18Z] prove-plus-comm/1000/rep2: record prove-plus-comm__1000__rep2.json: valid=True flags=- served_tps=1000.7 req=7/7 body_div=0 pass=True pi_wall=8.0
+[2026-12-01T03:59:18Z] skip prove-plus-comm/1000/rep2 (exit_code present)
+[2026-12-01T03:59:18Z] rep2 task sqlite-with-gcov speed order: 100 300 1000 30
+[2026-12-01T03:59:18Z] sqlite-with-gcov/100/rep2: start (load1=2.11) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2/recording
+[2026-12-01T04:03:14Z] sqlite-with-gcov/100/rep2: run_task.sh rc=0
+[2026-12-01T04:03:20Z] sqlite-with-gcov/100/rep2: record sqlite-with-gcov__100__rep2.json: valid=True flags=- served_tps=100.0 req=22/22 body_div=13 pass=True pi_wall=204.0
+[2026-12-01T04:03:20Z] skip sqlite-with-gcov/100/rep2 (exit_code present)
+[2026-12-01T04:03:20Z] sqlite-with-gcov/300/rep2: start (load1=2.04) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2/recording
+[2026-12-01T04:06:58Z] sqlite-with-gcov/300/rep2: run_task.sh rc=0
+[2026-12-01T04:07:04Z] sqlite-with-gcov/300/rep2: record sqlite-with-gcov__300__rep2.json: valid=True flags=- served_tps=300.0 req=22/22 body_div=13 pass=True pi_wall=186.0
+[2026-12-01T04:07:04Z] skip sqlite-with-gcov/300/rep2 (exit_code present)
+[2026-12-01T04:07:04Z] sqlite-with-gcov/1000/rep2: start (load1=2.77) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2/recording
+[2026-12-01T04:10:35Z] sqlite-with-gcov/1000/rep2: run_task.sh rc=0
+[2026-12-01T04:10:41Z] sqlite-with-gcov/1000/rep2: record sqlite-with-gcov__1000__rep2.json: valid=True flags=- served_tps=1001.3 req=22/22 body_div=13 pass=True pi_wall=179.5
+[2026-12-01T04:10:41Z] skip sqlite-with-gcov/1000/rep2 (exit_code present)
+[2026-12-01T04:10:41Z] sqlite-with-gcov/30/rep2: start (load1=2.82) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep2/recording
+[2026-12-01T04:15:45Z] sqlite-with-gcov/30/rep2: run_task.sh rc=0
+[2026-12-01T04:15:51Z] sqlite-with-gcov/30/rep2: record sqlite-with-gcov__30__rep2.json: valid=True flags=- served_tps=30.0 req=22/22 body_div=13 pass=True pi_wall=268.5
+[2026-12-01T04:15:51Z] skip sqlite-with-gcov/30/rep2 (exit_code present)
+[2026-12-01T04:15:51Z] rep2 task sqlite-db-truncate speed order: 300 1000 30 100
+[2026-12-01T04:15:51Z] sqlite-db-truncate/300/rep2: start (load1=3.85) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/300/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2/recording
+[2026-12-01T04:16:47Z] sqlite-db-truncate/300/rep2: run_task.sh rc=0
+[2026-12-01T04:16:52Z] sqlite-db-truncate/300/rep2: record sqlite-db-truncate__300__rep2.json: valid=True flags=- served_tps=299.7 req=25/25 body_div=21 pass=False pi_wall=41.7
+[2026-12-01T04:16:52Z] skip sqlite-db-truncate/300/rep2 (exit_code present)
+[2026-12-01T04:16:52Z] sqlite-db-truncate/1000/rep2: start (load1=3.43) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/1000/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2/recording
+[2026-12-01T04:17:36Z] sqlite-db-truncate/1000/rep2: run_task.sh rc=0
+[2026-12-01T04:17:42Z] sqlite-db-truncate/1000/rep2: record sqlite-db-truncate__1000__rep2.json: valid=True flags=- served_tps=997.2 req=25/25 body_div=21 pass=False pi_wall=30.3
+[2026-12-01T04:17:42Z] skip sqlite-db-truncate/1000/rep2 (exit_code present)
+[2026-12-01T04:17:42Z] sqlite-db-truncate/30/rep2: start (load1=5.62) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/30/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2/recording
+[2026-12-01T04:21:04Z] sqlite-db-truncate/30/rep2: run_task.sh rc=0
+[2026-12-01T04:21:09Z] sqlite-db-truncate/30/rep2: record sqlite-db-truncate__30__rep2.json: valid=True flags=- served_tps=30.0 req=25/25 body_div=21 pass=False pi_wall=189.3
+[2026-12-01T04:21:09Z] skip sqlite-db-truncate/30/rep2 (exit_code present)
+[2026-12-01T04:21:09Z] sqlite-db-truncate/100/rep2: start (load1=2.59) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=2 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/100/rep2 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep2/recording
+[2026-12-01T04:22:35Z] sqlite-db-truncate/100/rep2: run_task.sh rc=0
+[2026-12-01T04:22:40Z] sqlite-db-truncate/100/rep2: record sqlite-db-truncate__100__rep2.json: valid=True flags=- served_tps=100.0 req=25/25 body_div=21 pass=False pi_wall=73.5
+[2026-12-01T04:22:40Z] skip sqlite-db-truncate/100/rep2 (exit_code present)
+[2026-12-01T04:22:40Z] repeat 2 pass complete
+[2026-12-01T04:22:40Z] rep3 task sanitize-git-repo speed order: 300 1000 30 100
+[2026-12-01T04:22:41Z] sanitize-git-repo/300/rep3: guard wait 1 s
+[2026-12-01T04:22:41Z] sanitize-git-repo/300/rep3: start (load1=3.16) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3/recording
+[2026-12-01T04:23:28Z] sanitize-git-repo/300/rep3: run_task.sh rc=0
+[2026-12-01T04:23:33Z] sanitize-git-repo/300/rep3: record sanitize-git-repo__300__rep3.json: valid=True flags=- served_tps=300.1 req=16/16 body_div=0 pass=False pi_wall=35.0
+[2026-12-01T04:23:33Z] skip sanitize-git-repo/300/rep3 (exit_code present)
+[2026-12-01T04:23:33Z] sanitize-git-repo/1000/rep3: start (load1=2.82) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3/recording
+[2026-12-01T04:24:08Z] sanitize-git-repo/1000/rep3: run_task.sh rc=0
+[2026-12-01T04:24:13Z] sanitize-git-repo/1000/rep3: record sanitize-git-repo__1000__rep3.json: valid=True flags=- served_tps=995.2 req=16/16 body_div=0 pass=False pi_wall=22.9
+[2026-12-01T04:24:14Z] skip sanitize-git-repo/1000/rep3 (exit_code present)
+[2026-12-01T04:24:14Z] sanitize-git-repo/30/rep3: start (load1=4.38) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3/recording
+[2026-12-01T04:27:35Z] sanitize-git-repo/30/rep3: run_task.sh rc=0
+[2026-12-01T04:27:40Z] sanitize-git-repo/30/rep3: record sanitize-git-repo__30__rep3.json: valid=True flags=- served_tps=30.0 req=16/16 body_div=0 pass=False pi_wall=188.5
+[2026-12-01T04:27:40Z] skip sanitize-git-repo/30/rep3 (exit_code present)
+[2026-12-01T04:27:40Z] sanitize-git-repo/100/rep3: start (load1=3.70) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sanitize-git-repo /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sanitize-git-repo/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sanitize-git-repo/rep3/recording
+[2026-12-01T04:29:03Z] sanitize-git-repo/100/rep3: run_task.sh rc=0
+[2026-12-01T04:29:08Z] sanitize-git-repo/100/rep3: record sanitize-git-repo__100__rep3.json: valid=True flags=- served_tps=100.0 req=16/16 body_div=0 pass=False pi_wall=69.1
+[2026-12-01T04:29:08Z] skip sanitize-git-repo/100/rep3 (exit_code present)
+[2026-12-01T04:29:08Z] rep3 task db-wal-recovery speed order: 1000 30 100 300
+[2026-12-01T04:29:08Z] db-wal-recovery/1000/rep3: start (load1=3.60) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3/recording
+[2026-12-01T04:44:28Z] db-wal-recovery/1000/rep3: run_task.sh rc=0
+[2026-12-01T04:44:34Z] db-wal-recovery/1000/rep3: record db-wal-recovery__1000__rep3.json: valid=True flags=AGENT_TIMEOUT served_tps=999.3 req=40/40 body_div=23 pass=False pi_wall=900.4
+[2026-12-01T04:44:34Z] skip db-wal-recovery/1000/rep3 (exit_code present)
+[2026-12-01T04:44:34Z] db-wal-recovery/30/rep3: start (load1=4.31) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3/recording
+[2026-12-01T04:59:54Z] db-wal-recovery/30/rep3: run_task.sh rc=0
+[2026-12-01T04:59:59Z] db-wal-recovery/30/rep3: record db-wal-recovery__30__rep3.json: valid=True flags=AGENT_TIMEOUT served_tps=30.0 req=40/40 body_div=23 pass=False pi_wall=900.5
+[2026-12-01T04:59:59Z] skip db-wal-recovery/30/rep3 (exit_code present)
+[2026-12-01T04:59:59Z] db-wal-recovery/100/rep3: start (load1=3.79) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3/recording
+[2026-12-01T05:15:19Z] db-wal-recovery/100/rep3: run_task.sh rc=0
+[2026-12-01T05:15:24Z] db-wal-recovery/100/rep3: record db-wal-recovery__100__rep3.json: valid=True flags=AGENT_TIMEOUT served_tps=99.9 req=40/40 body_div=23 pass=False pi_wall=900.4
+[2026-12-01T05:15:24Z] skip db-wal-recovery/100/rep3 (exit_code present)
+[2026-12-01T05:15:24Z] db-wal-recovery/300/rep3: start (load1=4.78) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 db-wal-recovery /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/db-wal-recovery/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/db-wal-recovery/rep3/recording
+[2026-12-01T05:30:45Z] db-wal-recovery/300/rep3: run_task.sh rc=0
+[2026-12-01T05:30:51Z] db-wal-recovery/300/rep3: record db-wal-recovery__300__rep3.json: valid=True flags=AGENT_TIMEOUT served_tps=299.7 req=40/40 body_div=23 pass=False pi_wall=900.5
+[2026-12-01T05:30:51Z] skip db-wal-recovery/300/rep3 (exit_code present)
+[2026-12-01T05:30:51Z] rep3 task large-scale-text-editing speed order: 30 100 300 1000
+[2026-12-01T05:30:51Z] large-scale-text-editing/30/rep3: start (load1=3.79) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3/recording
+[2026-12-01T05:43:08Z] large-scale-text-editing/30/rep3: run_task.sh rc=0
+[2026-12-01T05:43:13Z] large-scale-text-editing/30/rep3: record large-scale-text-editing__30__rep3.json: valid=True flags=- served_tps=30.0 req=28/28 body_div=0 pass=False pi_wall=652.9
+[2026-12-01T05:43:13Z] skip large-scale-text-editing/30/rep3 (exit_code present)
+[2026-12-01T05:43:13Z] large-scale-text-editing/100/rep3: start (load1=3.71) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3/recording
+[2026-12-01T05:49:39Z] large-scale-text-editing/100/rep3: run_task.sh rc=0
+[2026-12-01T05:49:45Z] large-scale-text-editing/100/rep3: record large-scale-text-editing__100__rep3.json: valid=True flags=- served_tps=100.0 req=28/28 body_div=0 pass=False pi_wall=297.8
+[2026-12-01T05:49:45Z] skip large-scale-text-editing/100/rep3 (exit_code present)
+[2026-12-01T05:49:45Z] large-scale-text-editing/300/rep3: start (load1=4.84) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3/recording
+[2026-12-01T05:54:38Z] large-scale-text-editing/300/rep3: run_task.sh rc=0
+[2026-12-01T05:54:44Z] large-scale-text-editing/300/rep3: record large-scale-text-editing__300__rep3.json: valid=True flags=- served_tps=299.9 req=28/28 body_div=0 pass=False pi_wall=197.2
+[2026-12-01T05:54:45Z] skip large-scale-text-editing/300/rep3 (exit_code present)
+[2026-12-01T05:54:45Z] large-scale-text-editing/1000/rep3: start (load1=4.34) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 large-scale-text-editing /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/large-scale-text-editing/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/large-scale-text-editing/rep3/recording
+[2026-12-01T05:58:58Z] large-scale-text-editing/1000/rep3: run_task.sh rc=0
+[2026-12-01T05:59:03Z] large-scale-text-editing/1000/rep3: record large-scale-text-editing__1000__rep3.json: valid=True flags=- served_tps=998.9 req=28/28 body_div=0 pass=False pi_wall=166.4
+[2026-12-01T05:59:03Z] skip large-scale-text-editing/1000/rep3 (exit_code present)
+[2026-12-01T05:59:03Z] rep3 task mailman speed order: 100 300 1000 30
+[2026-12-01T05:59:03Z] mailman/100/rep3: start (load1=3.26) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3/recording
+[2026-12-01T06:05:07Z] mailman/100/rep3: run_task.sh rc=0
+[2026-12-01T06:05:12Z] mailman/100/rep3: record mailman__100__rep3.json: valid=True flags=- served_tps=100.0 req=65/65 body_div=55 pass=False pi_wall=275.6
+[2026-12-01T06:05:12Z] skip mailman/100/rep3 (exit_code present)
+[2026-12-01T06:05:13Z] mailman/300/rep3: start (load1=4.63) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3/recording
+[2026-12-01T06:09:52Z] mailman/300/rep3: run_task.sh rc=0
+[2026-12-01T06:09:57Z] mailman/300/rep3: record mailman__300__rep3.json: valid=True flags=- served_tps=299.9 req=65/65 body_div=53 pass=False pi_wall=191.3
+[2026-12-01T06:09:57Z] skip mailman/300/rep3 (exit_code present)
+[2026-12-01T06:09:57Z] mailman/1000/rep3: start (load1=5.86) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3/recording
+[2026-12-01T06:14:07Z] mailman/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:14:13Z] mailman/1000/rep3: record mailman__1000__rep3.json: valid=True flags=- served_tps=998.0 req=65/65 body_div=46 pass=False pi_wall=161.9
+[2026-12-01T06:14:13Z] skip mailman/1000/rep3 (exit_code present)
+[2026-12-01T06:14:13Z] mailman/30/rep3: start (load1=5.11) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 mailman /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/mailman/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/mailman/rep3/recording
+[2026-12-01T06:25:12Z] mailman/30/rep3: run_task.sh rc=0
+[2026-12-01T06:25:18Z] mailman/30/rep3: record mailman__30__rep3.json: valid=True flags=- served_tps=30.0 req=65/65 body_div=46 pass=False pi_wall=568.9
+[2026-12-01T06:25:18Z] skip mailman/30/rep3 (exit_code present)
+[2026-12-01T06:25:18Z] rep3 task modernize-scientific-stack speed order: 300 1000 30 100
+[2026-12-01T06:25:18Z] modernize-scientific-stack/300/rep3: start (load1=5.40) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3/recording
+[2026-12-01T06:25:43Z] modernize-scientific-stack/300/rep3: run_task.sh rc=0
+[2026-12-01T06:25:49Z] modernize-scientific-stack/300/rep3: record modernize-scientific-stack__300__rep3.json: valid=True flags=- served_tps=299.5 req=6/6 body_div=0 pass=True pi_wall=8.5
+[2026-12-01T06:25:49Z] skip modernize-scientific-stack/300/rep3 (exit_code present)
+[2026-12-01T06:25:49Z] modernize-scientific-stack/1000/rep3: start (load1=10.10) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3/recording
+[2026-12-01T06:26:12Z] modernize-scientific-stack/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:26:18Z] modernize-scientific-stack/1000/rep3: record modernize-scientific-stack__1000__rep3.json: valid=True flags=- served_tps=993.4 req=6/6 body_div=0 pass=True pi_wall=5.4
+[2026-12-01T06:26:18Z] skip modernize-scientific-stack/1000/rep3 (exit_code present)
+[2026-12-01T06:26:18Z] modernize-scientific-stack/30/rep3: start (load1=9.00) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3/recording
+[2026-12-01T06:27:24Z] modernize-scientific-stack/30/rep3: run_task.sh rc=0
+[2026-12-01T06:27:29Z] modernize-scientific-stack/30/rep3: record modernize-scientific-stack__30__rep3.json: valid=True flags=- served_tps=30.0 req=6/6 body_div=0 pass=True pi_wall=48.9
+[2026-12-01T06:27:29Z] skip modernize-scientific-stack/30/rep3 (exit_code present)
+[2026-12-01T06:27:29Z] modernize-scientific-stack/100/rep3: start (load1=4.19) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 modernize-scientific-stack /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/modernize-scientific-stack/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/modernize-scientific-stack/rep3/recording
+[2026-12-01T06:28:03Z] modernize-scientific-stack/100/rep3: run_task.sh rc=0
+[2026-12-01T06:28:09Z] modernize-scientific-stack/100/rep3: record modernize-scientific-stack__100__rep3.json: valid=True flags=- served_tps=99.9 req=6/6 body_div=0 pass=True pi_wall=17.5
+[2026-12-01T06:28:09Z] skip modernize-scientific-stack/100/rep3 (exit_code present)
+[2026-12-01T06:28:09Z] rep3 task extract-elf speed order: 1000 30 100 300
+[2026-12-01T06:28:09Z] extract-elf/1000/rep3: start (load1=4.63) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3/recording
+[2026-12-01T06:28:59Z] extract-elf/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:29:04Z] extract-elf/1000/rep3: record extract-elf__1000__rep3.json: valid=True flags=- served_tps=999.0 req=27/27 body_div=25 pass=True pi_wall=31.9
+[2026-12-01T06:29:05Z] skip extract-elf/1000/rep3 (exit_code present)
+[2026-12-01T06:29:05Z] extract-elf/30/rep3: start (load1=4.26) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3/recording
+[2026-12-01T06:35:19Z] extract-elf/30/rep3: run_task.sh rc=0
+[2026-12-01T06:35:24Z] extract-elf/30/rep3: record extract-elf__30__rep3.json: valid=True flags=- served_tps=30.0 req=27/27 body_div=25 pass=True pi_wall=356.5
+[2026-12-01T06:35:25Z] skip extract-elf/30/rep3 (exit_code present)
+[2026-12-01T06:35:25Z] extract-elf/100/rep3: start (load1=3.38) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3/recording
+[2026-12-01T06:37:45Z] extract-elf/100/rep3: run_task.sh rc=0
+[2026-12-01T06:37:51Z] extract-elf/100/rep3: record extract-elf__100__rep3.json: valid=True flags=- served_tps=100.0 req=27/27 body_div=25 pass=True pi_wall=122.3
+[2026-12-01T06:37:51Z] skip extract-elf/100/rep3 (exit_code present)
+[2026-12-01T06:37:51Z] extract-elf/300/rep3: start (load1=4.31) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 extract-elf /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/extract-elf/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/extract-elf/rep3/recording
+[2026-12-01T06:39:04Z] extract-elf/300/rep3: run_task.sh rc=0
+[2026-12-01T06:39:10Z] extract-elf/300/rep3: record extract-elf__300__rep3.json: valid=True flags=- served_tps=299.8 req=27/27 body_div=25 pass=True pi_wall=55.3
+[2026-12-01T06:39:10Z] skip extract-elf/300/rep3 (exit_code present)
+[2026-12-01T06:39:10Z] rep3 task pypi-server speed order: 30 100 300 1000
+[2026-12-01T06:39:10Z] pypi-server/30/rep3: start (load1=4.48) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3/recording
+[2026-12-01T06:42:26Z] pypi-server/30/rep3: run_task.sh rc=0
+[2026-12-01T06:42:31Z] pypi-server/30/rep3: record pypi-server__30__rep3.json: valid=True flags=- served_tps=30.0 req=19/19 body_div=12 pass=True pi_wall=182.7
+[2026-12-01T06:42:31Z] skip pypi-server/30/rep3 (exit_code present)
+[2026-12-01T06:42:31Z] pypi-server/100/rep3: start (load1=5.14) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3/recording
+[2026-12-01T06:43:54Z] pypi-server/100/rep3: run_task.sh rc=0
+[2026-12-01T06:44:00Z] pypi-server/100/rep3: record pypi-server__100__rep3.json: valid=True flags=- served_tps=100.0 req=19/19 body_div=13 pass=True pi_wall=69.0
+[2026-12-01T06:44:00Z] skip pypi-server/100/rep3 (exit_code present)
+[2026-12-01T06:44:00Z] pypi-server/300/rep3: start (load1=4.92) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3/recording
+[2026-12-01T06:44:50Z] pypi-server/300/rep3: run_task.sh rc=0
+[2026-12-01T06:44:56Z] pypi-server/300/rep3: record pypi-server__300__rep3.json: valid=True flags=- served_tps=299.5 req=19/19 body_div=12 pass=True pi_wall=36.8
+[2026-12-01T06:44:56Z] skip pypi-server/300/rep3 (exit_code present)
+[2026-12-01T06:44:56Z] pypi-server/1000/rep3: start (load1=5.14) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 pypi-server /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/pypi-server/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/pypi-server/rep3/recording
+[2026-12-01T06:45:35Z] pypi-server/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:45:40Z] pypi-server/1000/rep3: record pypi-server__1000__rep3.json: valid=True flags=- served_tps=993.3 req=19/19 body_div=13 pass=True pi_wall=25.2
+[2026-12-01T06:45:41Z] skip pypi-server/1000/rep3 (exit_code present)
+[2026-12-01T06:45:41Z] rep3 task prove-plus-comm speed order: 100 300 1000 30
+[2026-12-01T06:45:41Z] prove-plus-comm/100/rep3: start (load1=4.22) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3/recording
+[2026-12-01T06:47:04Z] prove-plus-comm/100/rep3: run_task.sh rc=0
+[2026-12-01T06:47:09Z] prove-plus-comm/100/rep3: record prove-plus-comm__100__rep3.json: valid=True flags=- served_tps=100.0 req=11/11 body_div=0 pass=True pi_wall=63.0
+[2026-12-01T06:47:09Z] skip prove-plus-comm/100/rep3 (exit_code present)
+[2026-12-01T06:47:09Z] prove-plus-comm/300/rep3: start (load1=5.57) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3/recording
+[2026-12-01T06:47:55Z] prove-plus-comm/300/rep3: run_task.sh rc=0
+[2026-12-01T06:48:01Z] prove-plus-comm/300/rep3: record prove-plus-comm__300__rep3.json: valid=True flags=- served_tps=299.8 req=11/11 body_div=8 pass=True pi_wall=26.5
+[2026-12-01T06:48:01Z] skip prove-plus-comm/300/rep3 (exit_code present)
+[2026-12-01T06:48:01Z] prove-plus-comm/1000/rep3: start (load1=5.52) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3/recording
+[2026-12-01T06:48:35Z] prove-plus-comm/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:48:41Z] prove-plus-comm/1000/rep3: record prove-plus-comm__1000__rep3.json: valid=True flags=- served_tps=998.6 req=11/11 body_div=8 pass=True pi_wall=13.8
+[2026-12-01T06:48:41Z] skip prove-plus-comm/1000/rep3 (exit_code present)
+[2026-12-01T06:48:41Z] prove-plus-comm/30/rep3: start (load1=5.80) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 prove-plus-comm /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/prove-plus-comm/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/prove-plus-comm/rep3/recording
+[2026-12-01T06:52:12Z] prove-plus-comm/30/rep3: run_task.sh rc=0
+[2026-12-01T06:52:18Z] prove-plus-comm/30/rep3: record prove-plus-comm__30__rep3.json: valid=True flags=- served_tps=30.0 req=11/11 body_div=8 pass=True pi_wall=190.5
+[2026-12-01T06:52:18Z] skip prove-plus-comm/30/rep3 (exit_code present)
+[2026-12-01T06:52:18Z] rep3 task sqlite-with-gcov speed order: 300 1000 30 100
+[2026-12-01T06:52:18Z] sqlite-with-gcov/300/rep3: start (load1=4.68) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3/recording
+[2026-12-01T06:54:42Z] sqlite-with-gcov/300/rep3: run_task.sh rc=0
+[2026-12-01T06:54:48Z] sqlite-with-gcov/300/rep3: record sqlite-with-gcov__300__rep3.json: valid=True flags=- served_tps=299.1 req=14/14 body_div=5 pass=False pi_wall=108.5
+[2026-12-01T06:54:48Z] skip sqlite-with-gcov/300/rep3 (exit_code present)
+[2026-12-01T06:54:48Z] sqlite-with-gcov/1000/rep3: start (load1=5.19) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3/recording
+[2026-12-01T06:57:07Z] sqlite-with-gcov/1000/rep3: run_task.sh rc=0
+[2026-12-01T06:57:13Z] sqlite-with-gcov/1000/rep3: record sqlite-with-gcov__1000__rep3.json: valid=True flags=- served_tps=994.5 req=14/14 body_div=5 pass=False pi_wall=104.6
+[2026-12-01T06:57:13Z] skip sqlite-with-gcov/1000/rep3 (exit_code present)
+[2026-12-01T06:57:13Z] sqlite-with-gcov/30/rep3: start (load1=4.02) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3/recording
+[2026-12-01T07:00:23Z] sqlite-with-gcov/30/rep3: run_task.sh rc=0
+[2026-12-01T07:00:29Z] sqlite-with-gcov/30/rep3: record sqlite-with-gcov__30__rep3.json: valid=True flags=- served_tps=30.0 req=14/14 body_div=5 pass=False pi_wall=153.9
+[2026-12-01T07:00:29Z] skip sqlite-with-gcov/30/rep3 (exit_code present)
+[2026-12-01T07:00:29Z] sqlite-with-gcov/100/rep3: start (load1=3.65) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-with-gcov /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-with-gcov/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-with-gcov/rep3/recording
+[2026-12-01T07:03:10Z] sqlite-with-gcov/100/rep3: run_task.sh rc=0
+[2026-12-01T07:03:15Z] sqlite-with-gcov/100/rep3: record sqlite-with-gcov__100__rep3.json: valid=True flags=- served_tps=99.9 req=14/14 body_div=5 pass=False pi_wall=124.1
+[2026-12-01T07:03:16Z] skip sqlite-with-gcov/100/rep3 (exit_code present)
+[2026-12-01T07:03:16Z] rep3 task sqlite-db-truncate speed order: 1000 30 100 300
+[2026-12-01T07:03:16Z] sqlite-db-truncate/1000/rep3: start (load1=3.96) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 1000 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/1000/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3/recording
+[2026-12-01T07:04:27Z] sqlite-db-truncate/1000/rep3: run_task.sh rc=0
+[2026-12-01T07:04:33Z] sqlite-db-truncate/1000/rep3: record sqlite-db-truncate__1000__rep3.json: valid=True flags=- served_tps=998.7 req=41/41 body_div=38 pass=False pi_wall=57.6
+[2026-12-01T07:04:33Z] skip sqlite-db-truncate/1000/rep3 (exit_code present)
+[2026-12-01T07:04:34Z] sqlite-db-truncate/30/rep3: guard wait 1 s
+[2026-12-01T07:04:34Z] sqlite-db-truncate/30/rep3: start (load1=5.91) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 30 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/30/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3/recording
+[2026-12-01T07:12:37Z] sqlite-db-truncate/30/rep3: run_task.sh rc=0
+[2026-12-01T07:12:42Z] sqlite-db-truncate/30/rep3: record sqlite-db-truncate__30__rep3.json: valid=True flags=- served_tps=30.0 req=41/41 body_div=38 pass=False pi_wall=467.4
+[2026-12-01T07:12:42Z] skip sqlite-db-truncate/30/rep3 (exit_code present)
+[2026-12-01T07:12:42Z] sqlite-db-truncate/100/rep3: start (load1=3.65) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 100 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/100/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3/recording
+[2026-12-01T07:15:46Z] sqlite-db-truncate/100/rep3: run_task.sh rc=0
+[2026-12-01T07:15:52Z] sqlite-db-truncate/100/rep3: record sqlite-db-truncate__100__rep3.json: valid=True flags=- served_tps=100.0 req=41/41 body_div=38 pass=False pi_wall=171.2
+[2026-12-01T07:15:52Z] skip sqlite-db-truncate/100/rep3 (exit_code present)
+[2026-12-01T07:15:52Z] sqlite-db-truncate/300/rep3: start (load1=3.82) cmd: FH_TIMEOUT_POLICY=active FH_PROXY_TTFT=recorded REP=3 /bin/bash /Users/tung491/orca/projects/fast_harness/experiments/tb2/run_task.sh replay 300 sqlite-db-truncate /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_replay/sqlite-db-truncate/300/rep3 /Users/tung491/orca/projects/fast_harness/experiments/runs/baseline_live/sqlite-db-truncate/rep3/recording
+[2026-12-01T07:17:34Z] sqlite-db-truncate/300/rep3: run_task.sh rc=0
+[2026-12-01T07:17:40Z] sqlite-db-truncate/300/rep3: record sqlite-db-truncate__300__rep3.json: valid=True flags=- served_tps=299.9 req=41/41 body_div=38 pass=False pi_wall=86.3
+[2026-12-01T07:17:40Z] skip sqlite-db-truncate/300/rep3 (exit_code present)
+[2026-12-01T07:17:40Z] repeat 3 pass complete
+[2026-12-01T07:17:40Z] ALL_DONE (120/120)
